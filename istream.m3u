@@ -1,0 +1,13 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="Live.Event.us" group-title="NFL",[NFL] NFL Network (iSTRMEAST)
+#EXTVLCOPT:http-referrer=https://gooz.aapmains.net/new-stream-embed/54923?ad=111
+https://chatgpt.hereisman.net/playlist/54923/load-playlist
+#EXTINF:-1 tvg-id="Live.Event.us" group-title="Formula 1",[Formula 1] Formula 1 2026 - Qatar GP (iSTRMEAST)
+#EXTVLCOPT:http-referrer=https://gooz.aapmains.net/new-stream-embed/61118?ad=111
+https://chatgpt.hereisman.net/playlist/61118/load-playlist-multi
+#EXTINF:-1 tvg-id="Live.Event.us" group-title="Serie A",[Serie A] Udinese vs Fiorentina (iSTRMEAST)
+#EXTVLCOPT:http-referrer=https://gooz.aapmains.net/new-stream-embed/61382?ad=111
+https://chatgpt.hereisman.net/playlist/61382/load-playlist-multi
+#EXTINF:-1 tvg-id="Live.Event.us" group-title="Premier League",[Premier League] Everton vs Liverpool FC (iSTRMEAST)
+#EXTVLCOPT:http-referrer=https://gooz.aapmains.net/new-stream-embed/61384?ad=111
+https://chatgpt.hereisman.net/playlist/61384/load-playlist-multi
