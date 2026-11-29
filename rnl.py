@@ -1,212 +1,363 @@
+
 import asyncio
 import json
 import logging
 import re
+import html
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
-from typing import Any
-from urllib.parse import quote, urlencode, urljoin
+from urllib.parse import urljoin
 
 import httpx
 
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(message)s",
-    datefmt="%H:%M:%S",
+    format="%(asctime)s - %(levelname)s - %(message)s",
 )
-log = logging.getLogger("STRMFREE")
+log = logging.getLogger("iSTRMEAST")
 
-BASE_URL = "https://streamfree.top"
-OUTPUT_FILE = "strmfree.m3u"
-TAG = "STRMFREE"
+TAG = "iSTRMEAST"
+BASE_URL = "https://streameast.cool"
+OUTPUT_FILE = "istream.m3u"
+
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/131.0.0.0 Safari/537.36"
+)
+
+MAX_CONCURRENT = 5
+REQUEST_TIMEOUT = 15.0
 
 
-@dataclass(slots=True)
-class STFEvent:
+@dataclass(kw_only=True, slots=True)
+class Event:
     sport: str
     name: str
-    category: str
-    stream_key: str
-    logo: str | None = None
+    link: str
 
 
-async def fetch_json(
-    client: httpx.AsyncClient, url: str, params: dict[str, Any] | None = None
-) -> dict[str, Any] | None:
-    try:
-        r = await client.get(url, params=params, headers={"Referer": BASE_URL})
-        r.raise_for_status()
-        return r.json()
-    except Exception as e:
-        log.debug(f"İstek hatası ({url}): {e}")
-        return None
+def clean_text(value: str) -> str:
+    value = re.sub(r"<[^>]+>", " ", value)
+    value = html.unescape(value)
+    return " ".join(value.split())
 
 
-async def process_event(
+def get_attribute(tag: str, attribute: str) -> str | None:
+    match = re.search(
+        rf'\b{re.escape(attribute)}\s*=\s*(["\'])(.*?)\1',
+        tag,
+        re.I | re.S,
+    )
+    return match.group(2) if match else None
+
+
+async def get_events(
     client: httpx.AsyncClient,
-    semaphore: asyncio.Semaphore,
-    ev: STFEvent,
-    url_num: int,
-) -> dict[str, str] | None:
-    async with semaphore:
-        quality_info = await fetch_json(
-            client, urljoin(BASE_URL, f"api/stream-status/{ev.stream_key}")
-        )
-        if not quality_info or not quality_info.get("available"):
-            log.warning(f"URL {url_num}) Yayın aktif değil: {ev.name}")
-            return None
+) -> list[Event]:
 
-        sources = quality_info.get("sources")
-        if not sources:
-            log.warning(f"URL {url_num}) Kaynak bulunamadı: {ev.name}")
-            return None
+    events = []
 
-        quality_sources = {
-            f"{quality}{source_num}": value
-            for source_num, source_data in sources.items()
-            for quality, value in source_data.get("qualities", {}).items()
-        }
-
-        available_quals = sorted(
-            [qual.split("p") for qual, flag in quality_sources.items() if flag],
-            key=lambda x: int(x[-1]),
-        )
-
-        if not available_quals:
-            log.warning(f"URL {url_num}) Uygun kalite bulunamadı: {ev.name}")
-            return None
-
-        qual, num = f"{available_quals[0][0]}p", available_quals[0][-1]
-        num = "" if num == "1" else num
-
-        server_name = "cdn"
-        server_info = await fetch_json(
-            client, urljoin(BASE_URL, f"get-stream-key/{ev.stream_key}")
-        )
-        if server_info:
-            server_name = server_info.get("server_name", "cdn")
-
-        try:
-            stream_res = await client.get(
-                urljoin(BASE_URL, f"embed/{ev.category}/{ev.stream_key}{num}"),
-                params={"quality": qual, "category": ev.category},
-                timeout=25.0,
-            )
-            stream_res.raise_for_status()
-        except Exception as e:
-            log.warning(f"URL {url_num}) Embed sayfası alınamadı: {e}")
-            return None
-
-        ptrn = re.compile(r"_0x\s+=\s+(.*?);", re.S)
-        match = ptrn.search(stream_res.text)
-        if not match:
-            log.warning(f"URL {url_num}) Yayın token bilgisi bulunamadı.")
-            return None
-
-        try:
-            m3u_info = json.loads(match[1])[f"{ev.stream_key}{qual}"]
-            query = urlencode(m3u_info)
-        except Exception as e:
-            log.warning(f"URL {url_num}) JSON ayrıştırma hatası: {e}")
-            return None
-
-        m3u8_url = urljoin(
+    try:
+        response = await client.get(
             BASE_URL,
-            f"live-{server_name}/{ev.stream_key}{qual}{num}/index.m3u8?{query}",
+            timeout=REQUEST_TIMEOUT,
         )
-        log.info(f"URL {url_num}) M3U8 yakalandı: [{ev.sport}] {ev.name}")
+        response.raise_for_status()
 
-        return {
-            "title": f"[{ev.sport}] {ev.name} ({TAG})",
-            "group": ev.sport,
-            "logo": ev.logo or "",
-            "url": m3u8_url,
-        }
+    except Exception as e:
+        log.error(f"Main page failed: {e}")
+        return events
 
+    li_blocks = re.findall(
+        r'<li\b[^>]*class=["\'][^"\']*f1-podium--item'
+        r'[^"\']*["\'][^>]*>(.*?)</li>',
+        response.text,
+        re.S | re.I,
+    )
 
-async def get_events(client: httpx.AsyncClient) -> list[STFEvent]:
-    now = datetime.now(timezone.utc)
-    start_ts = (now - timedelta(hours=2)).timestamp()
-    now_ts = now.timestamp()
+    log.info(f"Found {len(li_blocks)} event cards")
 
-    api_data = await fetch_json(client, urljoin(BASE_URL, "api/v1/streams"))
-    if not api_data:
-        log.error("API verisi çekilemedi.")
-        return []
+    seen = set()
 
-    events: list[STFEvent] = []
-    for stream_info in api_data.get("streams", []):
-        values = [
-            stream_info.get(k)
-            for k in ("league", "category", "name", "match_timestamp", "stream_key")
-        ]
-        if not all(values):
+    for block in li_blocks:
+
+        # LIVE şartı kaldırıldı.
+        # Canlı ve yaklaşan etkinlikler birlikte işlenir.
+
+        link_match = None
+
+        for anchor in re.findall(
+            r"<a\b[^>]*>",
+            block,
+            re.I,
+        ):
+            classes = get_attribute(anchor, "class") or ""
+
+            if "f1-podium--link" in classes.split():
+                href = get_attribute(anchor, "href")
+
+                if href:
+                    link_match = href
+                    break
+
+        if not link_match:
             continue
 
-        sport, category, name, event_time, stream_key = values
+        rank_match = re.search(
+            r'class=["\'][^"\']*f1-podium--rank'
+            r'[^"\']*["\'][^>]*>(.*?)</',
+            block,
+            re.S | re.I,
+        )
 
-        if not (start_ts <= (event_time + 1800) <= now_ts):
+        driver_match = re.search(
+            r'class=["\'][^"\']*f1-podium--driver'
+            r'[^"\']*["\'][^>]*>(.*?)</(?:div|span|p|a)>',
+            block,
+            re.S | re.I,
+        )
+
+        if not (rank_match and driver_match):
             continue
+
+        sport = clean_text(rank_match.group(1))
+
+        driver_html = driver_match.group(1)
+
+        inner_match = re.search(
+            r'<span[^>]*class=["\'][^"\']*d-md-inline'
+            r'[^"\']*["\'][^>]*>(.*?)</span>',
+            driver_html,
+            re.S | re.I,
+        )
+
+        event_name = clean_text(
+            inner_match.group(1)
+            if inner_match
+            else driver_html
+        )
+
+        if not event_name:
+            continue
+
+        event_url = urljoin(BASE_URL, link_match)
+
+        if event_url in seen:
+            continue
+
+        seen.add(event_url)
 
         events.append(
-            STFEvent(
-                sport=sport,
-                name=name,
-                category=category,
-                stream_key=quote(stream_key),
-                logo=stream_info.get("thumbnail_url"),
+            Event(
+                sport=sport or "Sports",
+                name=event_name,
+                link=event_url,
             )
         )
+
+    log.info(f"Total unique events: {len(events)}")
 
     return events
 
 
-def write_m3u(streams: list[dict[str, str]], filename: str) -> None:
-    lines = ["#EXTM3U"]
-    for s in streams:
-        extinf = (
-            f'#EXTINF:-1 tvg-id="Live.Event.us" '
-            f'tvg-logo="{s["logo"]}" '
-            f'group-title="{s["group"]}",{s["title"]}'
+async def process_event(
+    client: httpx.AsyncClient,
+    sem: asyncio.Semaphore,
+    event: Event,
+    url_num: int,
+) -> tuple[str | None, str | None]:
+
+    async with sem:
+
+        try:
+            response = await client.get(
+                event.link,
+                headers={"Referer": BASE_URL + "/"},
+                timeout=REQUEST_TIMEOUT,
+            )
+            response.raise_for_status()
+
+        except Exception as e:
+            log.warning(
+                f"URL {url_num}) Event request failed: {e}"
+            )
+            return None, None
+
+        # Iframe sırası değişse bile id ve src bulunur.
+
+        iframe_src = None
+
+        iframe_tags = re.findall(
+            r"<iframe\b[^>]*>",
+            response.text,
+            re.I | re.S,
         )
-        lines.append(extinf)
-        lines.append(f"#EXTVLCOPT:http-referrer={BASE_URL}/")
-        lines.append(s["url"])
 
-    with open(filename, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+        for iframe_tag in iframe_tags:
 
-    log.info(f"Toplam {len(streams)} yayın '{filename}' dosyasına yazıldı.")
+            iframe_id = get_attribute(
+                iframe_tag,
+                "id",
+            )
+
+            if iframe_id == "wp_player":
+
+                iframe_src = get_attribute(
+                    iframe_tag,
+                    "src",
+                )
+                break
+
+        if not iframe_src:
+            log.info(
+                f"URL {url_num}) Player not ready: {event.name}"
+            )
+            return None, None
+
+        iframe_url = urljoin(
+            event.link,
+            html.unescape(iframe_src),
+        )
+
+        try:
+            iframe_response = await client.get(
+                iframe_url,
+                headers={"Referer": event.link},
+                timeout=REQUEST_TIMEOUT,
+            )
+            iframe_response.raise_for_status()
+
+        except Exception as e:
+            log.warning(
+                f"URL {url_num}) Iframe failed: {e}"
+            )
+            return None, None
+
+        # JavaScript source adresini yakala.
+
+        source_match = re.search(
+            r'\b(?:const|let|var)\s+source\s*=\s*'
+            r'("(?:\\.|[^"\\])*")',
+            iframe_response.text,
+            re.I | re.S,
+        )
+
+        if not source_match:
+            log.info(
+                f"URL {url_num}) Stream not ready: {event.name}"
+            )
+            return None, None
+
+        try:
+            source = json.loads(source_match.group(1))
+
+        except (json.JSONDecodeError, TypeError):
+            log.warning(
+                f"URL {url_num}) Invalid source"
+            )
+            return None, None
+
+        if not source or not isinstance(source, str):
+            return None, None
+
+        if not re.match(
+            r"^https?://",
+            source,
+            re.I,
+        ):
+            return None, None
+
+        log.info(
+            f"URL {url_num}) M3U8 captured: {event.name}"
+        )
+
+        return source, iframe_url
 
 
-async def main() -> None:
+async def scrape():
+
+    log.info(f'Scraping from "{BASE_URL}"')
+
     headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-        )
+        "User-Agent": USER_AGENT,
+        "Accept": (
+            "text/html,application/xhtml+xml,"
+            "application/xml;q=0.9,*/*;q=0.8"
+        ),
+        "Accept-Language": "en-US,en;q=0.9",
     }
-    semaphore = asyncio.Semaphore(10)
 
-    async with httpx.AsyncClient(headers=headers, timeout=15.0, follow_redirects=True) as client:
-        log.info(f'"{BASE_URL}" üzerinden aktif maçlar taranıyor...')
+    lines = ["#EXTM3U"]
+
+    valid_count = 0
+
+    async with httpx.AsyncClient(
+        headers=headers,
+        follow_redirects=True,
+    ) as client:
+
         events = await get_events(client)
 
         if not events:
-            log.info("Şu an aktif yayın bulunamadı.")
-            write_m3u([], OUTPUT_FILE)
-            return
+            log.warning("No events found")
 
-        log.info(f"{len(events)} aktif yayın bulundu, linkler çekiliyor...")
-        tasks = [
-            process_event(client, semaphore, ev, i)
-            for i, ev in enumerate(events, start=1)
-        ]
-        results = await asyncio.gather(*tasks)
+        else:
 
-        valid_streams = [res for res in results if res is not None]
-        write_m3u(valid_streams, OUTPUT_FILE)
+            log.info(
+                f"Processing {len(events)} live/upcoming events"
+            )
+
+            sem = asyncio.Semaphore(MAX_CONCURRENT)
+
+            tasks = [
+                process_event(
+                    client,
+                    sem,
+                    event,
+                    i,
+                )
+                for i, event in enumerate(events, start=1)
+            ]
+
+            results = await asyncio.gather(*tasks)
+
+            for event, result in zip(events, results):
+
+                source, iframe = result
+
+                if not source:
+                    continue
+
+                valid_count += 1
+
+                sport = event.sport.replace('"', "")
+                name = event.name.replace('"', "")
+
+                title = f"[{sport}] {name} ({TAG})"
+
+                lines.append(
+                    f'#EXTINF:-1 tvg-id="Live.Event.us" '
+                    f'group-title="{sport}",{title}'
+                )
+
+                lines.append(
+                    f"#EXTVLCOPT:http-referrer={iframe}"
+                )
+
+                lines.append(source)
+
+    with open(
+        OUTPUT_FILE,
+        "w",
+        encoding="utf-8",
+    ) as file:
+        file.write("\n".join(lines) + "\n")
+
+    log.info("--------------------------------")
+    log.info(f"Total captured: {valid_count}")
+    log.info(f"Saved to: {OUTPUT_FILE}")
+    log.info("--------------------------------")
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(scrape())
