@@ -1,0 +1,53 @@
+
+name: RNL StreamEast Test
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rnl-stream-test
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install httpx
+
+      - name: Run RNL scraper
+        run: python rnl.py
+
+      - name: Show generated playlist
+        run: |
+          echo "Playlist information:"
+          ls -lh istream.m3u
+          echo "Total channels:"
+          grep -c "#EXTINF" istream.m3u || true
+          echo "Playlist preview:"
+          head -30 istream.m3u
+
+      - name: Commit playlist
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add istream.m3u
+          git diff --cached --quiet || git commit -m "Update StreamEast playlist"
+          git push
