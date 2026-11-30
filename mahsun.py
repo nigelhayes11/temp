@@ -1,5 +1,4 @@
 import asyncio
-import base64
 import json
 import logging
 import re
@@ -18,6 +17,7 @@ log = logging.getLogger("MAHSUN")
 TAG = "MAHSUN"
 FALLBACK_TEMPLATE = "https://mahsunsports{num}.xyz/"
 START_NUM = 63
+DEFAULT_CDN = "https://andro.evrenesoglu243.click"
 OUTPUT_M3U = "mahsun.m3u"
 
 GROUP_TV = "⚽MAHSUN SPOR PANEL⚽"
@@ -33,6 +33,38 @@ HEADERS = {
     "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
+# Bilinen sabit spor TV kanalları (sayfada eksik yakalanırsa yedek olarak taranır)
+KNOWN_TV_CHANNELS = [
+    ("bs1", "beIN Sports 1"),
+    ("bs2", "beIN Sports 2"),
+    ("bs3", "beIN Sports 3"),
+    ("bs4", "beIN Sports 4"),
+    ("bs5", "beIN Sports 5"),
+    ("bsmax1", "beIN Sports Max 1"),
+    ("bsmax2", "beIN Sports Max 2"),
+    ("ss1", "S Sport 1"),
+    ("ss2", "S Sport 2"),
+    ("ssplus1", "S Sport Plus 1"),
+    ("ssplus2", "S Sport Plus 2"),
+    ("tivibu1", "Tivibu Spor 1"),
+    ("tivibu2", "Tivibu Spor 2"),
+    ("tivibu3", "Tivibu Spor 3"),
+    ("tivibu4", "Tivibu Spor 4"),
+    ("smarts", "Smart Spor 1"),
+    ("smarts2", "Smart Spor 2"),
+    ("trtspor", "TRT Spor"),
+    ("trtspor2", "TRT Spor Yıldız"),
+    ("trt1", "TRT 1"),
+    ("aspor", "A Spor"),
+    ("atv", "ATV"),
+    ("tv8", "TV8"),
+    ("tv85", "TV8.5"),
+    ("htspor", "HT Spor"),
+    ("eurosport1", "Eurosport 1"),
+    ("eurosport2", "Eurosport 2"),
+    ("nbatv", "NBA TV"),
+]
+
 
 async def find_active_domain(client: httpx.AsyncClient) -> str | None:
     for num in range(START_NUM, START_NUM + 25):
@@ -41,59 +73,70 @@ async def find_active_domain(client: httpx.AsyncClient) -> str | None:
             resp = await client.get(url, headers=HEADERS, timeout=10.0)
             if resp.status_code == 200 and len(resp.text) > 1000:
                 active = str(resp.url)
-                log.info(f"Aktif domain bulundu: {active}")
+                log.info(f"Aktif site domaini bulundu: {active}")
                 return active
         except Exception:
             continue
     return None
 
 
-def find_m3u8_in_text(text: str) -> str | None:
-    if m := re.search(r'["\'](https?://[^"\'\s<>]+\.m3u8[^"\'\s<>]*)["\']', text, re.I):
-        return m.group(1).replace(r"\/", "/").strip()
+async def discover_active_cdn(client: httpx.AsyncClient, active_url: str) -> str:
+    """event.html, ana sayfa ve JS dosyalarından o anki aktif 'andro....click' CDN adresini bulur."""
+    pages_to_scan = [active_url, urljoin(active_url, "event.html")]
 
-    if m := re.search(r'["\'](https?:\\/\\/[^"\'\s<>]+\.m3u8[^"\'\s<>]*)["\']', text, re.I):
-        return m.group(1).replace(r"\/", "/").strip()
-
-    for b64_m in re.finditer(r'["\'](aHR0c[A-Za-z0-9+/=]{20,})["\']', text):
+    for page_url in pages_to_scan:
         try:
-            decoded = base64.b64decode(b64_m.group(1)).decode("utf-8", errors="ignore")
-            if ".m3u8" in decoded:
-                if m2 := re.search(r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*', decoded):
-                    return m2.group(0).strip()
+            r = await client.get(page_url, headers=HEADERS, timeout=10.0)
+            if r.status_code != 200:
+                continue
+            html = r.text
+
+            # Doğrudan androstreamlive veya checklist geçen domaini yakala
+            if m := re.search(r'(https?://[a-zA-Z0-9.-]+/checklist)', html, re.I):
+                cdn = m.group(1).replace("/checklist", "")
+                log.info(f"Güncel CDN bulundu: {cdn}")
+                return cdn
+
+            if m := re.search(r'(https?://andro\.[a-zA-Z0-9.-]+)', html, re.I):
+                cdn = m.group(1).rstrip("/")
+                log.info(f"Güncel CDN bulundu: {cdn}")
+                return cdn
+
+            # event.html içinde başka bir iframe/player sayfasına yönlendirme varsa onu da tara
+            soup = HTMLParser(html)
+            for script in soup.css("script[src]"):
+                src = script.attributes.get("src")
+                if src and not any(x in src.lower() for x in ("jquery", "bootstrap", "swiper", "analytics", "gtag")):
+                    try:
+                        rj = await client.get(urljoin(page_url, src), headers=HEADERS, timeout=8.0)
+                        if mj := re.search(r'(https?://[a-zA-Z0-9.-]+/checklist)', rj.text, re.I):
+                            cdn = mj.group(1).replace("/checklist", "")
+                            log.info(f"JS içinden güncel CDN bulundu: {cdn}")
+                            return cdn
+                    except Exception:
+                        pass
         except Exception:
-            pass
+            continue
 
-    return None
-
-
-async def extract_channels_and_player(
-    client: httpx.AsyncClient, active_url: str
-) -> tuple[list[dict[str, str]], str | None]:
+    log.warning(f"Yeni CDN bulunamadı, varsayılan kullanılıyor: {DEFAULT_CDN}")
+    return DEFAULT_CDN
+async def extract_items(client: httpx.AsyncClient, active_url: str) -> list[dict[str, str]]:
     resp = await client.get(active_url, headers=HEADERS, timeout=15.0)
     resp.raise_for_status()
     html = resp.text
     soup = HTMLParser(html)
 
-    player_url = None
-    for iframe in soup.css("iframe"):
-        src = iframe.attributes.get("src") or iframe.attributes.get("data-src")
-        if src and not any(x in src.lower() for x in ("google", "facebook", "ads", "about:blank")):
-            player_url = urljoin(active_url, src)
-            break
-
     items: list[dict[str, str]] = []
-    seen: set[str] = set()
+    seen_ids: set[str] = set()
 
-    for el in soup.css("[data-url], [data-id], [data-stream], [data-channel], [data-src], [onclick], a[href*='id='], a[href*='stream']"):
+    # 1. Sayfadaki tüm maç ve TV kanalı linklerini (event.html?id=...) topla
+    for el in soup.css("a[href*='event.html'], a[href*='id='], [data-id], [data-url], [data-stream], [onclick]"):
         attrs = el.attributes
         raw_val = (
-            attrs.get("data-url")
+            attrs.get("href")
             or attrs.get("data-id")
+            or attrs.get("data-url")
             or attrs.get("data-stream")
-            or attrs.get("data-channel")
-            or attrs.get("data-src")
-            or attrs.get("href")
             or ""
         ).strip()
 
@@ -104,157 +147,100 @@ async def extract_channels_and_player(
         if not raw_val or raw_val.startswith(("#", "javascript:")):
             continue
 
+        if "id=" in raw_val:
+            cid = raw_val.split("id=")[-1].split("&").strip()
+        else:
+            cid = raw_val.strip()
+
+        # androstreamlive ön eki zaten varsa temizle
+        cid = cid.replace("androstreamlive", "").replace(".m3u8", "")
+
         text = " ".join(el.text(strip=True).split())
-        if not text or len(text) < 2:
+        if not cid or not text or len(text) < 2 or cid in seen_ids:
             continue
 
-        cat_attr = (
-            attrs.get("data-category")
-            or attrs.get("data-type")
-            or attrs.get("data-sport")
-            or attrs.get("class")
-            or ""
-        ).lower()
-
-        is_tv = (
-            "tv" in cat_attr
-            or "kanal" in cat_attr
-            or (" vs " not in text.lower() and " - " not in text)
-        )
-
-        key = f"{raw_val}|{text}"
-        if key in seen:
-            continue
-        seen.add(key)
+        seen_ids.add(cid)
+        is_tv = not cid.isdigit() and (" vs " not in text.lower() and " - " not in text)
 
         items.append({
-            "val": raw_val,
+            "id": cid,
             "name": text,
             "group": GROUP_TV if is_tv else GROUP_MATCHES,
         })
-    js_texts: list[str] = [s.text() for s in soup.css("script") if s.text()]
+
+    # 2. Harici JS dosyalarındaki JSON listeleri varsa onları da ekle
     for script in soup.css("script[src]"):
         js_src = script.attributes.get("src")
         if js_src and not any(x in js_src.lower() for x in ("jquery", "bootstrap", "swiper", "analytics", "gtag")):
             try:
                 r_js = await client.get(urljoin(active_url, js_src), headers=HEADERS, timeout=10.0)
                 if r_js.status_code == 200:
-                    js_texts.append(r_js.text)
+                    for m in re.finditer(r"(?:const|let|var)\s+\w+\s*=\s*(\[\s*\{.*?\}\s*\])\s*;", r_js.text, re.S):
+                        arr = json.loads(m.group(1))
+                        for obj in arr:
+                            if not isinstance(obj, dict):
+                                continue
+                            cid = str(obj.get("channel") or obj.get("id") or obj.get("stream") or "").strip()
+                            cid = cid.replace("androstreamlive", "").replace(".m3u8", "")
+                            cname = str(obj.get("title") or obj.get("name") or obj.get("home_name") or "").strip()
+                            away = str(obj.get("away_name") or "").strip()
+                            if away:
+                                cname = f"{cname} vs {away}"
+                            sport = str(obj.get("sport") or obj.get("category") or "").lower()
+                            if cid and cname and cid not in seen_ids:
+                                seen_ids.add(cid)
+                                is_tv = ("tv" in sport or "kanal" in sport) and not away
+                                items.append({
+                                    "id": cid,
+                                    "name": cname,
+                                    "group": GROUP_TV if is_tv else GROUP_MATCHES,
+                                })
             except Exception:
                 pass
 
-    full_js = "\n".join(js_texts)
+    # 3. Bilinen sabit TV kanallarını da listeye dahil et
+    for tv_id, tv_name in KNOWN_TV_CHANNELS:
+        if tv_id not in seen_ids:
+            seen_ids.add(tv_id)
+            items.append({
+                "id": tv_id,
+                "name": tv_name,
+                "group": GROUP_TV,
+            })
 
-    for m in re.finditer(r"(?:const|let|var)\s+\w+\s*=\s*(\[\s*\{.*?\}\s*\])\s*;", full_js, re.S):
-        try:
-            arr = json.loads(m.group(1))
-            if isinstance(arr, list):
-                for obj in arr:
-                    if not isinstance(obj, dict):
-                        continue
-                    cid = str(obj.get("channel") or obj.get("id") or obj.get("stream") or obj.get("url") or "").strip()
-                    cname = str(obj.get("title") or obj.get("name") or obj.get("home_name") or "").strip()
-                    away = str(obj.get("away_name") or "").strip()
-                    if away:
-                        cname = f"{cname} vs {away}"
-                    sport = str(obj.get("sport") or obj.get("category") or obj.get("type") or "").lower()
-
-                    if cid and cname and f"{cid}|{cname}" not in seen:
-                        seen.add(f"{cid}|{cname}")
-                        is_tv = ("tv" in sport or "kanal" in sport) and not away
-                        items.append({
-                            "val": cid,
-                            "name": cname,
-                            "group": GROUP_TV if is_tv else GROUP_MATCHES,
-                        })
-        except Exception:
-            continue
-
-    if not items:
-        log.warning(f"Player: {player_url} | HTML özeti: {' '.join(html.split())[:800]}")
-
-    return items, player_url
+    return items
 
 
-async def resolve_stream(
+async def check_and_build_stream(
     client: httpx.AsyncClient,
     sem: asyncio.Semaphore,
     item: dict[str, str],
+    cdn_base: str,
     active_url: str,
-    player_url: str | None,
     idx: int,
 ) -> dict[str, str] | None:
-    val = item["val"]
-
-    if val.startswith("http") and ".m3u8" in val:
-        parsed = urlparse(val)
-        return {
-            "name": item["name"],
-            "group": item["group"],
-            "source": val,
-            "refer": f"{parsed.scheme}://{parsed.netloc}/",
-        }
-
-    if val.startswith("http"):
-        target_url = val
-    elif player_url and "?" in player_url:
-        base_part = player_url[: player_url.find("?")]
-        target_url = f"{base_part}?id={val}" if "=" not in val else f"{base_part}?{val.lstrip('?')}"
-    elif player_url:
-        target_url = urljoin(player_url, val)
-    else:
-        target_url = urljoin(active_url, val)
-
-    parsed_t = urlparse(target_url)
-    origin_refer = f"{parsed_t.scheme}://{parsed_t.netloc}/"
+    cid = item["id"]
+    m3u8_url = f"{cdn_base}/checklist/androstreamlive{cid}.m3u8"
 
     async with sem:
         try:
             resp = await client.get(
-                target_url,
+                m3u8_url,
                 headers={**HEADERS, "Referer": active_url},
-                timeout=15.0,
+                timeout=10.0,
             )
-            if resp.status_code != 200:
-                return None
-            text = resp.text
+            if resp.status_code == 200 and "#EXTM3U" in resp.text:
+                log.info(f"URL {idx}) [{item['group']}] {item['name']} ({cid})")
+                return {
+                    "name": item["name"],
+                    "group": item["group"],
+                    "source": m3u8_url,
+                    "refer": active_url,
+                }
         except Exception:
-            return None
+            pass
 
-        if m3u8_url := find_m3u8_in_text(text):
-            log.info(f"URL {idx}) [{item['group']}] {item['name']}")
-            return {
-                "name": item["name"],
-                "group": item["group"],
-                "source": m3u8_url,
-                "refer": origin_refer,
-            }
-
-        soup = HTMLParser(text)
-        if iframe := soup.css_first("iframe[src]"):
-            inner_url = urljoin(target_url, iframe.attributes["src"])
-            try:
-                r2 = await client.get(
-                    inner_url,
-                    headers={**HEADERS, "Referer": target_url},
-                    timeout=15.0,
-                )
-                if m2 := find_m3u8_in_text(r2.text):
-                    p2 = urlparse(inner_url)
-                    log.info(f"URL {idx}) [{item['group']}] {item['name']} (iframe)")
-                    return {
-                        "name": item["name"],
-                        "group": item["group"],
-                        "source": m2,
-                        "refer": f"{p2.scheme}://{p2.netloc}/",
-                    }
-            except Exception:
-                pass
-
-        if idx == 1:
-            log.warning(f"URL 1 Player özeti ({target_url}):\n{text[-1500:]}")
-
-        return None
+    return None
 
 
 def write_m3u(entries: list[dict[str, str]], filename: str = OUTPUT_M3U) -> None:
@@ -288,20 +274,17 @@ async def scrape() -> None:
             log.error("Aktif domain bulunamadı.")
             return
 
-        try:
-            items, player_url = await extract_channels_and_player(client, active_url)
-        except Exception as e:
-            log.error(f"Sayfa ayrıştırılamadı: {e}")
-            return
+        cdn_base = await discover_active_cdn(client, active_url)
+        items = await extract_items(client, active_url)
 
-        log.info(f"Found {len(items)} item(s) | Player: {player_url}")
+        log.info(f"Test edilecek toplam {len(items)} kanal/maç bulundu | CDN: {cdn_base}")
 
         if not items:
             return
 
-        sem = asyncio.Semaphore(10)
+        sem = asyncio.Semaphore(15)
         tasks = [
-            resolve_stream(client, sem, it, active_url, player_url, i)
+            check_and_build_stream(client, sem, it, cdn_base, active_url, i)
             for i, it in enumerate(items, start=1)
         ]
 
