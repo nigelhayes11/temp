@@ -1,4 +1,4 @@
-name: Update LeoTV M3U
+name: Update M3U Playlists
 
 on:
   schedule:
@@ -9,11 +9,11 @@ permissions:
   contents: write
 
 jobs:
-  scrape:
+  update:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Depoyu çek (Checkout)
+      - name: Depoyu çek
         uses: actions/checkout@v4
 
       - name: Python 3.12 kur
@@ -21,17 +21,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Gerekli kütüphaneleri yükle
+      - name: Kütüphaneleri yükle
         run: |
           python -m pip install --upgrade pip
           pip install httpx selectolax
 
-      - name: Scraper scriptini çalıştır
-        run: python mahsun.py
+      - name: LeoTV ve Mahsun Sports çalıştır
+        run: |
+          python leo.py
+          python mahsun.py
 
-      - name: Güncellenen leo.m3u dosyasını kaydet (Commit & Push)
+      - name: M3U dosyalarını kaydet
         run: |
           git config --local user.email "github-actions[bot]@://github.com"
           git config --local user.name "github-actions[bot]"
-          git add leo.m3u
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update leo.m3u" && git push)
+          git add *.m3u
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update M3U playlists" && git push)
