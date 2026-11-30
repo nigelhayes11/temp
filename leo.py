@@ -19,6 +19,7 @@ log = logging.getLogger("LEOTV")
 TAG = "LEOTV"
 BASE_URL = "https://leograndtv11.com"
 PLAYER_DOMAIN = "https://bc4liveiframe1001.shop"
+CDN_DOMAIN = "https://bc4livecdn1001.shop"
 OUTPUT_M3U = "leo.m3u"
 
 HEADERS = {
@@ -31,15 +32,17 @@ HEADERS = {
     "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
-DEBUG_LOGGED = False
 
-
-def extract_m3u8_from_html(text: str) -> str | None:
-    # 1. Standart tırnak içi .m3u8
+def find_m3u8_in_player(text: str) -> str | None:
+    # 1. Doğrudan tırnak içi .m3u8 (imzalı veya düz)
     if m := re.search(r'["\'](https?://[^"\'\s<>]+\.m3u8[^"\'\s<>]*)["\']', text, re.I):
         return m.group(1).replace(r"\/", "/").strip()
 
-    # 2. Base64 kodlu (aHR0c...) .m3u8
+    # 2. Kaçış karakterli (https:\/\/...) .m3u8
+    if m := re.search(r'["\'](https?:\\/\\/[^"\'\s<>]+\.m3u8[^"\'\s<>]*)["\']', text, re.I):
+        return m.group(1).replace(r"\/", "/").strip()
+
+    # 3. Base64 kodlu (atob("aHR0c...")) .m3u8
     for b64_m in re.finditer(r'["\'](aHR0c[A-Za-z0-9+/=]{20,})["\']', text):
         try:
             decoded = base64.b64decode(b64_m.group(1)).decode("utf-8", errors="ignore")
@@ -49,12 +52,6 @@ def extract_m3u8_from_html(text: str) -> str | None:
         except Exception:
             pass
 
-    # 3. Parçalı JS birleştirme (örn: "https://bc4livecdn1001.shop" + id + "/tracks-v1a1/mono.m3u8?..." )
-    if cdn_m := re.search(r'["\'](https?://[^"\'\s<>]+cdn[^"\'\s<>]*)["\']', text, re.I):
-        base_cdn = cdn_m.group(1).rstrip("/")
-        if tok_m := re.search(r'["\'](\?expires=[^"\'\s<>]+|tracks-v1a1/mono\.m3u8[^"\'\s<>]*)["\']', text, re.I):
-            return f"{base_cdn}/{tok_m.group(1).lstrip('/')}"
-
     return None
 
 
@@ -62,8 +59,7 @@ async def get_server_data(client: httpx.AsyncClient) -> tuple[str, list[dict[str
     resp = await client.get(BASE_URL, headers=HEADERS, timeout=15.0)
     resp.raise_for_status()
     active_url = str(resp.url)
-    html = resp.text
-    soup = HTMLParser(html)
+    soup = HTMLParser(resp.text)
 
     player_domain = PLAYER_DOMAIN
     for iframe in soup.css("iframe"):
@@ -105,8 +101,6 @@ async def resolve_stream(
     player_domain: str,
     idx: int,
 ) -> dict[str, str] | None:
-    global DEBUG_LOGGED
-
     channel = str(item.get("channel") or "").strip()
     if not channel:
         return None
@@ -135,23 +129,37 @@ async def resolve_stream(
         except Exception:
             return None
 
-        if m3u8_url := extract_m3u8_from_html(text):
-            log.info(f"URL {idx}) Captured M3U8 -> {title_name} ({channel})")
-            return {
-                "name": title_name,
-                "group": league,
-                "logo": logo,
-                "source": m3u8_url,
-                "refer": origin_refer,
-            }
+        m3u8_url = find_m3u8_in_player(text)
 
-        # İlk başarısız HTML yanıtının içeriğini teşhis için loga yazdır
-        if not DEBUG_LOGGED and len(text.strip()) > 0:
-            DEBUG_LOGGED = True
-            clean_snippet = " ".join(text.split())
-            log.warning(f"ÖRNEK PLAYER HTML ({target_url}): {clean_snippet[:1500]}")
+        # İlk kanalda player içinde link bulunamazsa script kısmını loga bas
+        if not m3u8_url and idx == 1:
+            log.warning(f"URL 1 SCRIPT BLOĞU ({target_url}):\n{text[-2500:]}")
 
-        return None
+        # Yedek: Doğrudan CDN kalıbını kontrol et
+        if not m3u8_url and player_type == "player2":
+            direct_cdn = f"{CDN_DOMAIN}/{channel}/tracks-v1a1/mono.m3u8"
+            try:
+                chk = await client.head(
+                    direct_cdn,
+                    headers={**HEADERS, "Referer": origin_refer},
+                    timeout=8.0,
+                )
+                if chk.status_code == 200:
+                    m3u8_url = direct_cdn
+            except Exception:
+                pass
+
+        if not m3u8_url:
+            return None
+
+        log.info(f"URL {idx}) Captured M3U8 -> {title_name} ({channel})")
+        return {
+            "name": title_name,
+            "group": league,
+            "logo": logo,
+            "source": m3u8_url,
+            "refer": origin_refer,
+        }
 
 
 def write_m3u(entries: list[dict[str, str]], filename: str = OUTPUT_M3U) -> None:
