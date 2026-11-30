@@ -1,4 +1,5 @@
 import asyncio
+import base64
 import json
 import logging
 import re
@@ -16,7 +17,7 @@ logging.basicConfig(
 log = logging.getLogger("LEOTV")
 
 TAG = "LEOTV"
-BASE_URL = "https://leograndtv11.com/"
+BASE_URL = "https://leograndtv11.com"
 PLAYER_DOMAIN = "https://bc4liveiframe1001.shop"
 OUTPUT_M3U = "leo.m3u"
 
@@ -30,6 +31,32 @@ HEADERS = {
     "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
+DEBUG_LOGGED = False
+
+
+def extract_m3u8_from_html(text: str) -> str | None:
+    # 1. Standart tırnak içi .m3u8
+    if m := re.search(r'["\'](https?://[^"\'\s<>]+\.m3u8[^"\'\s<>]*)["\']', text, re.I):
+        return m.group(1).replace(r"\/", "/").strip()
+
+    # 2. Base64 kodlu (aHR0c...) .m3u8
+    for b64_m in re.finditer(r'["\'](aHR0c[A-Za-z0-9+/=]{20,})["\']', text):
+        try:
+            decoded = base64.b64decode(b64_m.group(1)).decode("utf-8", errors="ignore")
+            if ".m3u8" in decoded:
+                if m2 := re.search(r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*', decoded):
+                    return m2.group(0).strip()
+        except Exception:
+            pass
+
+    # 3. Parçalı JS birleştirme (örn: "https://bc4livecdn1001.shop" + id + "/tracks-v1a1/mono.m3u8?..." )
+    if cdn_m := re.search(r'["\'](https?://[^"\'\s<>]+cdn[^"\'\s<>]*)["\']', text, re.I):
+        base_cdn = cdn_m.group(1).rstrip("/")
+        if tok_m := re.search(r'["\'](\?expires=[^"\'\s<>]+|tracks-v1a1/mono\.m3u8[^"\'\s<>]*)["\']', text, re.I):
+            return f"{base_cdn}/{tok_m.group(1).lstrip('/')}"
+
+    return None
+
 
 async def get_server_data(client: httpx.AsyncClient) -> tuple[str, list[dict[str, Any]], str]:
     resp = await client.get(BASE_URL, headers=HEADERS, timeout=15.0)
@@ -38,7 +65,6 @@ async def get_server_data(client: httpx.AsyncClient) -> tuple[str, list[dict[str
     html = resp.text
     soup = HTMLParser(html)
 
-    # Player domainini otomatik yakala
     player_domain = PLAYER_DOMAIN
     for iframe in soup.css("iframe"):
         src = iframe.attributes.get("src") or iframe.attributes.get("data-src")
@@ -48,7 +74,6 @@ async def get_server_data(client: httpx.AsyncClient) -> tuple[str, list[dict[str
                 player_domain = f"{parsed.scheme}://{parsed.netloc}"
             break
 
-    # Sayfa içi scriptleri ve harici script.js dosyasını topla
     js_texts: list[str] = [s.text() for s in soup.css("script") if s.text()]
     for script in soup.css("script[src]"):
         js_src = script.attributes.get("src")
@@ -62,7 +87,6 @@ async def get_server_data(client: httpx.AsyncClient) -> tuple[str, list[dict[str
 
     full_js = "\n".join(js_texts)
 
-    # const serverData = [...] dizisini JSON olarak çek
     items: list[dict[str, Any]] = []
     if m := re.search(r"const\s+serverData\s*=\s*(\[.*?\])\s*;", full_js, re.S):
         try:
@@ -81,6 +105,8 @@ async def resolve_stream(
     player_domain: str,
     idx: int,
 ) -> dict[str, str] | None:
+    global DEBUG_LOGGED
+
     channel = str(item.get("channel") or "").strip()
     if not channel:
         return None
@@ -95,37 +121,36 @@ async def resolve_stream(
     if not title_name:
         title_name = channel
 
-    # Önce belirtilen player_type'ı, bulamazsa alternatifi dene
-    player_types = list(dict.fromkeys([player_type, "player2", "onexbet"]))
+    target_url = f"{player_domain}/player/{player_type}.php?id={channel}"
     origin_refer = f"{player_domain}/"
 
     async with sem:
-        for p_type in player_types:
-            target_url = f"{player_domain}/player/{p_type}.php?id={channel}"
-            try:
-                resp = await client.get(
-                    target_url,
-                    headers={**HEADERS, "Referer": active_url},
-                    timeout=15.0,
-                )
-                if resp.status_code != 200:
-                    continue
-                text = resp.text
-            except Exception:
-                continue
+        try:
+            resp = await client.get(
+                target_url,
+                headers={**HEADERS, "Referer": active_url},
+                timeout=15.0,
+            )
+            text = resp.text
+        except Exception:
+            return None
 
-            if m := re.search(r'["\'](https?://[^"\'\s<>]+\.m3u8[^"\'\s<>]*)["\']', text, re.I):
-                m3u8_url = m.group(1).replace(r"\/", "/").strip()
-                log.info(f"URL {idx}) Captured M3U8 -> {title_name} ({channel})")
-                return {
-                    "name": title_name,
-                    "group": league,
-                    "logo": logo,
-                    "source": m3u8_url,
-                    "refer": origin_refer,
-                }
+        if m3u8_url := extract_m3u8_from_html(text):
+            log.info(f"URL {idx}) Captured M3U8 -> {title_name} ({channel})")
+            return {
+                "name": title_name,
+                "group": league,
+                "logo": logo,
+                "source": m3u8_url,
+                "refer": origin_refer,
+            }
 
-        log.warning(f"URL {idx}) M3U8 bulunamadı -> {title_name} ({channel})")
+        # İlk başarısız HTML yanıtının içeriğini teşhis için loga yazdır
+        if not DEBUG_LOGGED and len(text.strip()) > 0:
+            DEBUG_LOGGED = True
+            clean_snippet = " ".join(text.split())
+            log.warning(f"ÖRNEK PLAYER HTML ({target_url}): {clean_snippet[:1500]}")
+
         return None
 
 
@@ -162,7 +187,6 @@ async def scrape() -> None:
             write_m3u([])
             return
 
-        # "info" bilgi kanalını hariç tut, gerçek yayınları filtrele
         valid_items = [
             it for it in raw_items
             if isinstance(it, dict) and it.get("channel") and it.get("channel") != "info"
