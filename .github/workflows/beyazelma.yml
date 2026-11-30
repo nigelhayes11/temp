@@ -27,7 +27,7 @@ jobs:
           pip install httpx selectolax
 
       - name: Scraper scriptini çalıştır
-        run: python leo.py
+        run: python mahsun.py
 
       - name: Güncellenen leo.m3u dosyasını kaydet (Commit & Push)
         run: |
