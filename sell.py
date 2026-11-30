@@ -28,25 +28,23 @@ HEADERS = {
 }
 
 
-async def find_active_domain(client: httpx.AsyncClient, start_url: str) -> str:
-    try:
-        resp = await client.get(start_url, headers=HEADERS, timeout=15.0)
-        resp.raise_for_status()
-        final_url = str(resp.url)
+async def find_active_domain(client: httpx.AsyncClient, start_url: str) -> tuple[str, str]:
+    resp = await client.get(start_url, headers=HEADERS, timeout=15.0)
+    resp.raise_for_status()
+    final_url = str(resp.url)
+    html = resp.text
 
-        # Sayfa içinde meta refresh veya JS yönlendirmesi varsa yakala
-        if m := re.search(
-            r'(?:window\.location(?:\.href)?|location\.replace)\s*=?\s*\(?["\'](https?://[^"\']+)["\']',
-            resp.text,
-            re.I,
-        ):
-            final_url = m.group(1)
+    if m := re.search(
+        r'(?:window\.location(?:\.href)?|location\.replace)\s*=?\s*\(?["\'](https?://[^"\']+)["\']',
+        html,
+        re.I,
+    ):
+        final_url = m.group(1)
+        resp = await client.get(final_url, headers=HEADERS, timeout=15.0)
+        html = resp.text
 
-        parsed = urlparse(final_url)
-        return f"{parsed.scheme}://{parsed.netloc}/"
-    except Exception as e:
-        log.error(f"Ana siteye erişilemedi ({start_url}): {e}")
-        return start_url
+    parsed = urlparse(final_url)
+    return f"{parsed.scheme}://{parsed.netloc}/", html
 
 
 async def extract_stream_base(
@@ -55,47 +53,60 @@ async def extract_stream_base(
     html_text: str,
 ) -> tuple[str | None, str]:
     soup = HTMLParser(html_text)
-    iframe_url = active_url
+    iframe_url = None
 
-    # Sayfadaki ana player iframe'ini bul
+    # 1. HTML içindeki iframe etiketlerini tara
     for iframe in soup.css("iframe"):
         src = iframe.attributes.get("src") or iframe.attributes.get("data-src")
-        if src and not any(x in src.lower() for x in ("google", "facebook", "ads", "chat")):
+        if src and not any(x in src.lower() for x in ("google", "facebook", "ads", "chat", "about:blank")):
             iframe_url = urljoin(active_url, src)
             break
 
-    try:
-        player_resp = await client.get(
-            iframe_url,
-            headers={**HEADERS, "Referer": active_url},
-            timeout=15.0,
-        )
-        player_resp.raise_for_status()
-        player_html = player_resp.text
-    except Exception as e:
-        log.warning(f"Player iframe sayfası açılamadı ({iframe_url}): {e}")
-        return None, iframe_url
+    # 2. Iframe etiketi yoksa JS kodları içinde player/embed URL'si ara
+    if not iframe_url:
+        if m := re.search(
+            r'["\'](https?://[^"\']+(?:player|embed|yayin|live|stream)[^"\']*)["\']',
+            html_text,
+            re.I,
+        ):
+            iframe_url = m.group(1)
 
-    # 1. Yöntem: JS içindeki baseStreamUrl veya sunucu kök adresini yakala
+    search_targets = [(active_url, html_text)]
+
+    if iframe_url and iframe_url != active_url:
+        log.info(f"Found player URL: {iframe_url}")
+        try:
+            player_resp = await client.get(
+                iframe_url,
+                headers={**HEADERS, "Referer": active_url},
+                timeout=15.0,
+            )
+            player_resp.raise_for_status()
+            search_targets.insert(0, (iframe_url, player_resp.text))
+        except Exception as e:
+            log.warning(f"Player sayfası açılamadı ({iframe_url}): {e}")
+
     base_patterns = [
         r'this\.baseStreamUrl\s*=\s*["\'](https?://[^"\']+)["\']',
         r'baseStreamUrl\s*[:=]\s*["\'](https?://[^"\']+)["\']',
         r'streamUrl\s*[:=]\s*["\'](https?://[^"\']+)["\']',
         r'["\'](https?://[a-zA-Z0-9.-]+/(?:live|hls|stream|yayin)/?)["\']',
+        r'["\'](https?://[^"\']+/)[a-zA-Z0-9_-]+/(?:playlist|index|mono)\.m3u8',
     ]
 
-    for pat in base_patterns:
-        if m := re.search(pat, player_html, re.I):
-            base_url = m.group(1)
-            if not base_url.endswith("/"):
-                base_url += "/"
-            return base_url, iframe_url
+    for target_url, content in search_targets:
+        for pat in base_patterns:
+            if m := re.search(pat, content, re.I):
+                base_url = m.group(1)
+                if not base_url.endswith("/"):
+                    base_url += "/"
+                return base_url, target_url
 
-    # 2. Yöntem: Doğrudan tam .m3u8 linki gömülüyse kök dizinini çıkar
-    if m := re.search(r'["\'](https?://[^"\']+/)[a-zA-Z0-9_-]+/playlist\.m3u8[^"\']*["\']', player_html, re.I):
-        return m.group(1), iframe_url
-
-    return None, iframe_url
+    # Bulunamazsa teşhis bilgisi yazdır
+    title_el = soup.css_first("title")
+    page_title = title_el.text(strip=True) if title_el else "Başlık yok"
+    log.warning(f"Sayfa Başlığı: '{page_title}' | HTML Boyutu: {len(html_text)} byte")
+    return None, active_url
 
 
 async def get_channels(html_text: str) -> list[dict[str, str]]:
@@ -103,73 +114,43 @@ async def get_channels(html_text: str) -> list[dict[str, str]]:
     channels: list[dict[str, str]] = []
     seen_ids: set[str] = set()
 
-    # Sitedeki kanal/maç butonlarını (data-url, data-id, data-stream vb.) tara
-    selectors = [
-        "[data-url]",
-        "[data-id]",
-        "[data-stream]",
-        "a.channel-item",
-        ".channel-list li",
-        ".tab-content a",
-    ]
+    for item in soup.css("[data-url], [data-id], [data-stream], a[href*='id='], a[href*='yayin']"):
+        attrs = item.attributes
+        raw_val = (
+            attrs.get("data-url")
+            or attrs.get("data-id")
+            or attrs.get("data-stream")
+            or attrs.get("href")
+            or ""
+        ).strip()
 
-    for sel in selectors:
-        for item in soup.css(sel):
-            attrs = item.attributes
-            raw_val = (
-                attrs.get("data-url")
-                or attrs.get("data-id")
-                or attrs.get("data-stream")
-                or attrs.get("href")
-                or ""
-            ).strip()
+        if not raw_val or raw_val.startswith(("#", "javascript:")):
+            continue
 
-            if not raw_val or raw_val.startswith(("#", "javascript:")):
-                continue
+        stream_id = raw_val
+        if "id=" in raw_val:
+            stream_id = raw_val.split("id=")[-1].split("&")
+        elif "/" in raw_val:
+            stream_id = raw_val.rstrip("/").split("/")[-1].replace(".php", "").replace(".html", "")
 
-            # URL içinden kanal ID'sini (ör. id=yayin1 veya /yayin1) ayıkla
-            stream_id = raw_val
-            if "id=" in raw_val:
-                stream_id = raw_val.split("id=")[-1].split("&")
-            elif "/" in raw_val:
-                stream_id = raw_val.rstrip("/").split("/")[-1].replace(".php", "").replace(".html", "")
+        if not stream_id or stream_id in seen_ids:
+            continue
 
-            if not stream_id or stream_id in seen_ids:
-                continue
+        raw_text = " ".join(item.text(strip=True).split())
+        if not raw_text or len(raw_text) < 2:
+            continue
 
-            # Kanal adını ve kategori bilgisini temizle
-            raw_text = " ".join(item.text(strip=True).split())
-            if not raw_text or len(raw_text) < 2:
-                continue
-
-            seen_ids.add(stream_id)
-
-            # Eğer saat bilgisi varsa (ör. "20:00 Fenerbahçe - Galatasaray") kategori ayır
-            group = "Canlı Yayın"
-            if re.match(r"^\d{1,2}:\d{2}", raw_text):
-                group = "Maç Yayınları"
-            elif any(k in raw_text.lower() for k in ("bein", "s sport", "tivibu", "smart", "trt", "nba")):
-                group = "7/24 Spor Kanalları"
-
-            channels.append(
-                {
-                    "id": stream_id,
-                    "name": raw_text,
-                    "group": group,
-                }
-            )
+        seen_ids.add(stream_id)
+        channels.append({"id": stream_id, "name": raw_text, "group": "SelcukSports"})
 
     return channels
 
 
 def write_m3u(entries: list[dict[str, str]], filename: str = OUTPUT_M3U) -> None:
     lines = ["#EXTM3U"]
-
     for item in entries:
         title = f"{item['name']} ({TAG})"
-        lines.append(
-            f'#EXTINF:-1 tvg-id="Live.Event.tr" group-title="{item["group"]}",{title}'
-        )
+        lines.append(f'#EXTINF:-1 tvg-id="Live.Event.tr" group-title="{item["group"]}",{title}')
         lines.append(f'#EXTVLCOPT:http-referrer={item["refer"]}')
         lines.append(f'#EXTVLCOPT:http-user-agent={HEADERS["User-Agent"]}')
         lines.append(item["source"])
@@ -184,45 +165,34 @@ async def scrape() -> None:
     log.info(f'Scraping from "{BASE_URL}"')
 
     async with httpx.AsyncClient(follow_redirects=True) as client:
-        active_url = await find_active_domain(client, BASE_URL)
-        log.info(f"Active domain: {active_url}")
-
         try:
-            main_resp = await client.get(active_url, headers=HEADERS, timeout=15.0)
-            main_resp.raise_for_status()
-            main_html = main_resp.text
+            active_url, main_html = await find_active_domain(client, BASE_URL)
         except Exception as e:
-            log.error(f"Ana sayfa içeriği alınamadı: {e}")
+            log.error(f"Siteye bağlanılamadı: {e}")
             write_m3u([])
             return
 
+        log.info(f"Active domain: {active_url}")
         stream_base, player_refer = await extract_stream_base(client, active_url, main_html)
 
         if not stream_base:
-            log.warning("Base stream URL tespit edilemedi. Site yapısı değişmiş veya koruma aktif olabilir.")
+            log.warning("Base stream URL tespit edilemedi.")
             write_m3u([])
             return
 
         log.info(f"Captured stream base: {stream_base}")
-
         channels = await get_channels(main_html)
-        if not channels:
-            log.warning("Kanal listesi bulunamadı.")
-            write_m3u([])
-            return
+        log.info(f"Found {len(channels)} channel(s)")
 
-        entries: list[dict[str, str]] = []
-        for ch in channels:
-            # Standart yayın yolu: {baseStreamUrl}{stream_id}/playlist.m3u8
-            m3u8_url = f"{stream_base}{ch['id']}/playlist.m3u8"
-            entries.append(
-                {
-                    "group": ch["group"],
-                    "name": ch["name"],
-                    "source": m3u8_url,
-                    "refer": player_refer,
-                }
-            )
+        entries = [
+            {
+                "group": ch["group"],
+                "name": ch["name"],
+                "source": f"{stream_base}{ch['id']}/playlist.m3u8",
+                "refer": player_refer,
+            }
+            for ch in channels
+        ]
 
     write_m3u(entries)
 
