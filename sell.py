@@ -1,4 +1,5 @@
 import asyncio
+import base64
 import logging
 import re
 from urllib.parse import parse_qs, urljoin, urlparse
@@ -51,7 +52,8 @@ async def extract_stream_base(
     client: httpx.AsyncClient,
     active_url: str,
     html_text: str,
-) -> tuple[str | None, str]:
+) -> tuple[str | None, str, str]:
+    """Dönüş: (stream_base_url, m3u8_suffix, player_origin)"""
     soup = HTMLParser(html_text)
     iframe_url = None
 
@@ -70,10 +72,9 @@ async def extract_stream_base(
             iframe_url = m.group(1)
 
     if not iframe_url:
-        return None, active_url
+        return None, "playlist.m3u8", active_url
 
-    # '#' sonrasını temizleyip ilk elemanı ([0]) al
-    clean_player_url = iframe_url.split("#")[0]
+    clean_player_url = iframe_url.split("#")
     parsed_player = urlparse(clean_player_url)
     player_origin = f"{parsed_player.scheme}://{parsed_player.netloc}/"
 
@@ -89,24 +90,51 @@ async def extract_stream_base(
         player_html = player_resp.text
     except Exception as e:
         log.warning(f"Player sayfası açılamadı: {e}")
-        return None, player_origin
+        return None, "playlist.m3u8", player_origin
 
+    # Base64 gömülü string varsa çözüp metne ekle
+    decoded_chunks = [player_html]
+    for b64_m in re.finditer(r'atob\(["\']([A-Za-z0-9+/=]{20,})["\']\)', player_html):
+        try:
+            decoded_chunks.append(base64.b64decode(b64_m.group(1)).decode("utf-8", errors="ignore"))
+        except Exception:
+            pass
+
+    full_text = "\n".join(decoded_chunks)
+
+    # 1. Tam m3u8 linki varsa (ör: https://xxx.com)
+    if m := re.search(
+        r'["\'](https?://[^"\']+/)selcuktivibuspor1/([^"\']+\.m3u8[^"\']*)["\']',
+        full_text,
+        re.I,
+    ):
+        return m.group(1), m.group(2), player_origin
+
+    # 2. Genel m3u8 veya baseStreamUrl desenleri
     base_patterns = [
-        r'this\.baseStreamUrl\s*=\s*["\'](https?://[^"\']+)["\']',
-        r'baseStreamUrl\s*[:=]\s*["\'](https?://[^"\']+)["\']',
-        r'streamUrl\s*[:=]\s*["\'](https?://[^"\']+)["\']',
-        r'["\'](https?://[a-zA-Z0-9.-]+/(?:live|hls|stream|yayin)/?)["\']',
-        r'["\'](https?://[^"\']+/)[a-zA-Z0-9_-]+/(?:playlist|index|mono)\.m3u8',
+        r'(?:baseStreamUrl|streamUrl|hlsUrl|serverUrl|cdnUrl|sourceUrl)\s*[:=]\s*["\'](https?://[^"\']+)["\']',
+        r'["\'](https?://[^"\']+/)[^"\'\s/]+/(playlist\.m3u8|index\.m3u8|mono\.m3u8|master\.m3u8)',
+        r'["\'](https?://[a-zA-Z0-9.-]+/(?:live|hls|stream|yayin|tv)/?)["\']',
     ]
 
     for pat in base_patterns:
-        if m := re.search(pat, player_html, re.I):
+        if m := re.search(pat, full_text, re.I):
             base_url = m.group(1)
+            suffix = m.group(2) if m.lastindex and m.lastindex >= 2 else "playlist.m3u8"
             if not base_url.endswith("/"):
                 base_url += "/"
-            return base_url, player_origin
+            return base_url, suffix, player_origin
 
-    return None, player_origin
+    # Bulunamazsa player sayfasındaki tüm harici domain/URL ipuçlarını logla
+    found_urls = list(
+        dict.fromkeys(
+            u
+            for u in re.findall(r'https?://[^\s"\'<>\\]+', full_text)
+            if not any(skip in u for skip in ("blogger.com", "googleusercontent", "rebrand.ly", "w3.org", "jquery", "bootstrap", "jsdelivr", "cloudflare"))
+        )
+    )
+    log.warning(f"Player içindeki URL adayları: {found_urls[:10]}")
+    return None, "playlist.m3u8", player_origin
 
 
 async def get_channels(html_text: str) -> list[dict[str, str]]:
@@ -127,13 +155,13 @@ async def get_channels(html_text: str) -> list[dict[str, str]]:
         if not raw_val or raw_val.startswith(("#", "javascript:")):
             continue
 
-        clean_val = raw_val.split("#")[0]
+        clean_val = raw_val.split("#")
         stream_id = ""
 
         if "id=" in clean_val:
             qs = parse_qs(urlparse(clean_val).query)
             if "id" in qs and qs["id"]:
-                stream_id = qs["id"][0]
+                stream_id = qs["id"]
         else:
             stream_id = clean_val.rstrip("/").split("/")[-1].replace(".php", "").replace(".html", "")
 
@@ -177,14 +205,14 @@ async def scrape() -> None:
             return
 
         log.info(f"Active domain: {active_url}")
-        stream_base, player_refer = await extract_stream_base(client, active_url, main_html)
+        stream_base, suffix, player_refer = await extract_stream_base(client, active_url, main_html)
 
         if not stream_base:
             log.warning("Base stream URL tespit edilemedi.")
             write_m3u([])
             return
 
-        log.info(f"Captured stream base: {stream_base}")
+        log.info(f"Captured stream base: {stream_base} (suffix: {suffix})")
         channels = await get_channels(main_html)
         log.info(f"Found {len(channels)} channel(s)")
 
@@ -192,7 +220,7 @@ async def scrape() -> None:
             {
                 "group": ch["group"],
                 "name": ch["name"],
-                "source": f"{stream_base}{ch['id']}/playlist.m3u8",
+                "source": f"{stream_base}{ch['id']}/{suffix}",
                 "refer": player_refer,
             }
             for ch in channels
