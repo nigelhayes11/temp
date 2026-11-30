@@ -28,7 +28,7 @@ HEADERS = {
 }
 
 
-async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str, str]]]:
+async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str, str | bool]]]:
     async with httpx.AsyncClient(follow_redirects=True) as client:
         resp = await client.get(start_url, headers=HEADERS, timeout=15.0)
         resp.raise_for_status()
@@ -62,7 +62,7 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
             p = urlparse(m.group(1))
             player_base = f"{p.scheme}://{p.netloc}{p.path}"
 
-    channels: list[dict[str, str]] = []
+    channels: list[dict[str, str | bool]] = []
     seen_ids: set[str] = set()
 
     for item in soup.css("[data-url], [data-id], [data-stream], a[href*='id=']"):
@@ -92,10 +92,9 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
             continue
 
         seen_ids.add(stream_id)
-        is_247 = not re.search(r"\d{1,2}:\d{2}$", raw_text)
+        is_247 = not bool(re.search(r"\d{1,2}:\d{2}$", raw_text))
         channels.append({"id": stream_id, "name": raw_text, "is_247": is_247})
 
-    # Saat bilgisi olmayan 7/24 kanalları (beIN, S Sport, Tivibu vb.) en başa al
     channels.sort(key=lambda x: not x["is_247"])
     return active_url, player_base, channels
 
@@ -139,7 +138,7 @@ async def capture_m3u8_with_browser(
     return (captured_m3u8 if captured_m3u8 else None), player_origin
 
 
-def write_m3u(entries: list[dict[str, str]], filename: str = OUTPUT_M3U) -> None:
+def write_m3u(entries: list[dict[str, str | bool]], filename: str = OUTPUT_M3U) -> None:
     lines = ["#EXTM3U"]
     for item in entries:
         group = "7/24 Spor" if item.get("is_247") else "Maç Yayınları"
@@ -147,7 +146,7 @@ def write_m3u(entries: list[dict[str, str]], filename: str = OUTPUT_M3U) -> None
         lines.append(f'#EXTINF:-1 tvg-id="Live.Event.tr" group-title="{group}",{title}')
         lines.append(f'#EXTVLCOPT:http-referrer={item["refer"]}')
         lines.append(f'#EXTVLCOPT:http-user-agent={HEADERS["User-Agent"]}')
-        lines.append(item["source"])
+        lines.append(str(item["source"]))
 
     with open(filename, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
@@ -172,7 +171,7 @@ async def scrape() -> None:
         write_m3u([])
         return
 
-    entries: list[dict[str, str]] = []
+    entries: list[dict[str, str | bool]] = []
     sem = asyncio.Semaphore(6)
 
     async with async_playwright() as p:
@@ -182,7 +181,6 @@ async def scrape() -> None:
             locale="tr-TR",
         )
 
-        # İlk 3 açık kanalı deneyerek yayın şablonunu hızlıca bul
         template_m3u8 = None
         template_id = None
         player_origin = f"{urlparse(player_base).scheme}://{urlparse(player_base).netloc}/"
@@ -192,12 +190,11 @@ async def scrape() -> None:
             m3u8_url, player_origin = await capture_m3u8_with_browser(context, sem, probe_url, active_url)
             if m3u8_url:
                 template_m3u8 = m3u8_url
-                template_id = probe_ch["id"]
+                template_id = str(probe_ch["id"])
                 log.info(f"Probe captured ({probe_ch['name']}): {m3u8_url}")
                 break
 
         if template_m3u8 and template_id and template_id in template_m3u8 and "?" not in template_m3u8:
-            # İmzalı değilse tek şablonla 90 kanalı anında üret
             prefix, suffix = template_m3u8.split(template_id, 1)
             log.info(f"Using fast stream template: {prefix}<ID>{suffix}")
             for ch in channels:
@@ -210,8 +207,7 @@ async def scrape() -> None:
                     }
                 )
         else:
-            # İmzalı veya farklı yapıdaysa tüm kanalları 6 paralel sekmede hızlıca tara
-            async def fetch_one(idx: int, ch: dict[str, str]):
+            async def fetch_one(idx: int, ch: dict[str, str | bool]):
                 p_url = f"{player_base}?id={ch['id']}"
                 m_url, p_orig = await capture_m3u8_with_browser(context, sem, p_url, active_url)
                 if m_url:
