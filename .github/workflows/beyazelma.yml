@@ -21,10 +21,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Gerekli kütüphaneleri yükle
+      - name: Gerekli kütüphaneleri ve Chromium'u yükle
         run: |
           python -m pip install --upgrade pip
-          pip install httpx selectolax
+          pip install httpx selectolax playwright
+          playwright install chromium
 
       - name: Scraper scriptini çalıştır
         run: python sell.py
