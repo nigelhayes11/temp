@@ -1,9 +1,9 @@
-name: SportsBite M3U
+name: Update SelcukSports M3U
 
 on:
-  workflow_dispatch:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,19 +13,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Depoyu çek (Checkout)
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
-      - name: Run SportsBite
-        run: python sportsbite.py
-
-      - name: Commit M3U
+      - name: Gerekli kütüphaneleri yükle
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add sportsbite.m3u
-          git commit -m "Update SportsBite M3U" || true
-          git push
+          python -m pip install --upgrade pip
+          pip install httpx selectolax
+
+      - name: Scraper scriptini çalıştır
+        run: python sell.py
+
+      - name: Güncellenen sell.m3u dosyasını kaydet (Commit & Push)
+        run: |
+          git config --local user.email "github-actions[bot]@://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add sell.m3u
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update sell.m3u" && git push)
