@@ -35,7 +35,6 @@ HEADERS = {
 
 
 async def find_active_domain(client: httpx.AsyncClient) -> str | None:
-    # Doğrudan 63'ten itibaren aktif numarayı bul
     for num in range(START_NUM, START_NUM + 25):
         url = FALLBACK_TEMPLATE.format(num=num)
         try:
@@ -46,7 +45,6 @@ async def find_active_domain(client: httpx.AsyncClient) -> str | None:
                 return active
         except Exception:
             continue
-
     return None
 
 
@@ -134,7 +132,6 @@ async def extract_channels_and_player(
             "name": text,
             "group": GROUP_TV if is_tv else GROUP_MATCHES,
         })
-
     js_texts: list[str] = [s.text() for s in soup.css("script") if s.text()]
     for script in soup.css("script[src]"):
         js_src = script.attributes.get("src")
@@ -282,8 +279,37 @@ def write_m3u(entries: list[dict[str, str]], filename: str = OUTPUT_M3U) -> None
 
 
 async def scrape() -> None:
-    write_m3u([])  # Dosyayı en başta mutlaka oluştur
+    write_m3u([])
     log.info("Aktif Mahsun Sports domaini aranıyor...")
 
     async with httpx.AsyncClient(follow_redirects=True) as client:
         active_url = await find_active_domain(client)
+        if not active_url:
+            log.error("Aktif domain bulunamadı.")
+            return
+
+        try:
+            items, player_url = await extract_channels_and_player(client, active_url)
+        except Exception as e:
+            log.error(f"Sayfa ayrıştırılamadı: {e}")
+            return
+
+        log.info(f"Found {len(items)} item(s) | Player: {player_url}")
+
+        if not items:
+            return
+
+        sem = asyncio.Semaphore(10)
+        tasks = [
+            resolve_stream(client, sem, it, active_url, player_url, i)
+            for i, it in enumerate(items, start=1)
+        ]
+
+        results = await asyncio.gather(*tasks)
+        valid_entries = [r for r in results if r is not None]
+
+    write_m3u(valid_entries)
+
+
+if __name__ == "__main__":
+    asyncio.run(scrape())
