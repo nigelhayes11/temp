@@ -15,7 +15,7 @@ logging.basicConfig(
 log = logging.getLogger("SELCUK")
 
 TAG = "SELCUK"
-BASE_URL = "https://selcuksportshd34d51bc052.xyz"
+BASE_URL = "https://www.selcuksportshd34d51bc052.xyz/"
 OUTPUT_M3U = "sell.m3u"
 
 HEADERS = {
@@ -48,12 +48,11 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
     active_url = f"{parsed.scheme}://{parsed.netloc}/"
     soup = HTMLParser(html)
 
-    # Player ana adresini bul (örn: https://main.uxsyplayer.../index.php)
     player_base = None
     for iframe in soup.css("iframe"):
         src = iframe.attributes.get("src") or iframe.attributes.get("data-src")
         if src and not any(x in src.lower() for x in ("google", "facebook", "ads", "chat", "about:blank")):
-            clean_src = urljoin(active_url, src).split("#")[0]
+            clean_src = urljoin(active_url, src).split("#")
             p = urlparse(clean_src)
             player_base = f"{p.scheme}://{p.netloc}{p.path}"
             break
@@ -63,7 +62,6 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
             p = urlparse(m.group(1))
             player_base = f"{p.scheme}://{p.netloc}{p.path}"
 
-    # Sayfadaki kanal butonlarını topla
     channels: list[dict[str, str]] = []
     seen_ids: set[str] = set()
 
@@ -80,9 +78,9 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
         if not raw_val or raw_val.startswith(("#", "javascript:")):
             continue
 
-        clean_val = raw_val.split("#")[0]
+        clean_val = raw_val.split("#")
         if "id=" in clean_val:
-            stream_id = clean_val.split("id=")[-1].split("&")[0]
+            stream_id = clean_val.split("id=")[-1].split("&")
         else:
             stream_id = clean_val.rstrip("/").split("/")[-1].replace(".php", "").replace(".html", "")
 
@@ -94,54 +92,59 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
             continue
 
         seen_ids.add(stream_id)
-        channels.append({"id": stream_id, "name": raw_text})
+        is_247 = not re.search(r"\d{1,2}:\d{2}$", raw_text)
+        channels.append({"id": stream_id, "name": raw_text, "is_247": is_247})
 
+    # Saat bilgisi olmayan 7/24 kanalları (beIN, S Sport, Tivibu vb.) en başa al
+    channels.sort(key=lambda x: not x["is_247"])
     return active_url, player_base, channels
 
 
 async def capture_m3u8_with_browser(
     context,
+    sem: asyncio.Semaphore,
     player_url: str,
     active_url: str,
 ) -> tuple[str | None, str]:
-    page = await context.new_page()
-    captured_m3u8: list[str] = []
-
-    def handle_request(request):
-        url = request.url
-        if ".m3u8" in url and not captured_m3u8:
-            captured_m3u8.append(url)
-
-    page.on("request", handle_request)
-
     parsed_p = urlparse(player_url)
     player_origin = f"{parsed_p.scheme}://{parsed_p.netloc}/"
 
-    try:
-        await page.goto(
-            player_url,
-            referer=active_url,
-            wait_until="domcontentloaded",
-            timeout=15000,
-        )
-        # JS'in m3u8 isteğini başlatması için kısa bekleme
-        for _ in range(15):
-            if captured_m3u8:
-                break
-            await asyncio.sleep(0.3)
-    except Exception:
-        pass
-    finally:
-        await page.close()
+    async with sem:
+        page = await context.new_page()
+        captured_m3u8: list[str] = []
 
-    return (captured_m3u8[0] if captured_m3u8 else None), player_origin
+        def handle_request(request):
+            url = request.url
+            if ".m3u8" in url and not captured_m3u8:
+                captured_m3u8.append(url)
+
+        page.on("request", handle_request)
+
+        try:
+            await page.goto(
+                player_url,
+                referer=active_url,
+                wait_until="domcontentloaded",
+                timeout=12000,
+            )
+            for _ in range(15):
+                if captured_m3u8:
+                    break
+                await asyncio.sleep(0.25)
+        except Exception:
+            pass
+        finally:
+            await page.close()
+
+    return (captured_m3u8 if captured_m3u8 else None), player_origin
 
 
 def write_m3u(entries: list[dict[str, str]], filename: str = OUTPUT_M3U) -> None:
     lines = ["#EXTM3U"]
     for item in entries:
+        group = "7/24 Spor" if item.get("is_247") else "Maç Yayınları"
         title = f"{item['name']} ({TAG})"
-        lines.append(f'#EXTINF:-1 tvg-id="Live.Event.tr" group-title="SelcukSports",{title}')
+        lines.append(f'#EXTINF:-1 tvg-id="Live.Event.tr" group-title="{group}",{title}')
         lines.append(f'#EXTVLCOPT:http-referrer={item["refer"]}')
         lines.append(f'#EXTVLCOPT:http-user-agent={HEADERS["User-Agent"]}')
         lines.append(item["source"])
@@ -170,6 +173,7 @@ async def scrape() -> None:
         return
 
     entries: list[dict[str, str]] = []
+    sem = asyncio.Semaphore(6)
 
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
@@ -178,38 +182,52 @@ async def scrape() -> None:
             locale="tr-TR",
         )
 
-        # İlk kanaldan yayın sunucusu kökünü (baseStreamUrl) yakalamayı dene
-        first_url = f"{player_base}?id={channels[0]['id']}"
-        first_m3u8, player_origin = await capture_m3u8_with_browser(context, first_url, active_url)
+        # İlk 3 açık kanalı deneyerek yayın şablonunu hızlıca bul
+        template_m3u8 = None
+        template_id = None
+        player_origin = f"{urlparse(player_base).scheme}://{urlparse(player_base).netloc}/"
 
-        if first_m3u8 and channels[0]["id"] in first_m3u8 and "?" not in first_m3u8:
-            # İmzalı değilse tek istekte yakalanan şablonu tüm kanallara uygula (çok hızlı)
-            prefix, suffix = first_m3u8.split(channels[0]["id"], 1)
-            log.info(f"Captured stream template: {prefix}<ID>{suffix}")
+        for probe_ch in channels[:3]:
+            probe_url = f"{player_base}?id={probe_ch['id']}"
+            m3u8_url, player_origin = await capture_m3u8_with_browser(context, sem, probe_url, active_url)
+            if m3u8_url:
+                template_m3u8 = m3u8_url
+                template_id = probe_ch["id"]
+                log.info(f"Probe captured ({probe_ch['name']}): {m3u8_url}")
+                break
+
+        if template_m3u8 and template_id and template_id in template_m3u8 and "?" not in template_m3u8:
+            # İmzalı değilse tek şablonla 90 kanalı anında üret
+            prefix, suffix = template_m3u8.split(template_id, 1)
+            log.info(f"Using fast stream template: {prefix}<ID>{suffix}")
             for ch in channels:
                 entries.append(
                     {
                         "name": ch["name"],
+                        "is_247": ch["is_247"],
                         "source": f"{prefix}{ch['id']}{suffix}",
                         "refer": player_origin,
                     }
                 )
         else:
-            # Her kanalın linki imzalı/farklıysa kanalları sırayla tarayıcıda yakala
-            for idx, ch in enumerate(channels, start=1):
+            # İmzalı veya farklı yapıdaysa tüm kanalları 6 paralel sekmede hızlıca tara
+            async def fetch_one(idx: int, ch: dict[str, str]):
                 p_url = f"{player_base}?id={ch['id']}"
-                m3u8_url = first_m3u8 if idx == 1 else (await capture_m3u8_with_browser(context, p_url, active_url))[0]
-                if m3u8_url:
+                m_url, p_orig = await capture_m3u8_with_browser(context, sem, p_url, active_url)
+                if m_url:
                     log.info(f"URL {idx}) Captured M3U8 -> {ch['name']}")
-                    entries.append(
-                        {
-                            "name": ch["name"],
-                            "source": m3u8_url,
-                            "refer": player_origin,
-                        }
-                    )
-                else:
-                    log.warning(f"URL {idx}) No M3U8 -> {ch['name']}")
+                    return {
+                        "name": ch["name"],
+                        "is_247": ch["is_247"],
+                        "source": m_url,
+                        "refer": p_orig,
+                    }
+                return None
+
+            results = await asyncio.gather(
+                *(fetch_one(i, ch) for i, ch in enumerate(channels, start=1))
+            )
+            entries = [r for r in results if r is not None]
 
         await browser.close()
 
