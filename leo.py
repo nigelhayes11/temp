@@ -1,5 +1,4 @@
 import asyncio
-import json
 import logging
 import re
 from urllib.parse import quote, urljoin, urlparse
@@ -15,7 +14,7 @@ logging.basicConfig(
 log = logging.getLogger("LEOTV")
 
 TAG = "LEOTV"
-BASE_URL = "https://leograndtv11.com/"
+BASE_URL = "https://leograndtv11.com"
 OUTPUT_M3U = "leo.m3u"
 
 HEADERS = {
@@ -29,35 +28,46 @@ HEADERS = {
 }
 
 
-def strip_hash(text: str) -> str:
-    idx = text.find("#")
-    return text[:idx] if idx != -1 else text
-
-
 def extract_items_from_json(data: object, results: list[dict[str, str]], seen: set[str]) -> None:
     if isinstance(data, list):
         for elem in data:
             extract_items_from_json(elem, results, seen)
     elif isinstance(data, dict):
-        # Olası ID ve İsim anahtarlarını kontrol et
+        # Kanal/Maç ID'si olabilecek tüm anahtarlar
         item_id = (
             data.get("stream_id")
             or data.get("channel_id")
             or data.get("yayin_id")
+            or data.get("kanal_id")
+            or data.get("stream")
             or data.get("code")
             or data.get("slug")
+            or data.get("url")
+            or data.get("link")
             or data.get("id")
         )
+        # Kanal/Maç Adı olabilecek tüm anahtarlar
         item_name = (
             data.get("title")
             or data.get("name")
             or data.get("mac")
             or data.get("kanal")
-            or data.get("team")
+            or data.get("channel")
+            or data.get("match")
+            or data.get("home")
         )
-        if item_id and item_name and str(item_id) not in seen:
-            seen.add(str(item_id))
-            results.append({"val": str(item_id).strip(), "name": str(item_name).strip()})
+        if item_name and data.get("away"):
+            item_name = f"{item_name} vs {data['away']}"
+
+        if item_id and item_name:
+            cid = str(item_id).strip()
+            # Eğer id tam bir URL ise sadece ?id= kısmını veya son parçasını al
+            if "id=" in cid:
+                cid = cid.split("id=")[-1].split("&")
+            if cid and cid not in seen and not cid.startswith("http"):
+                seen.add(cid)
+                results.append({"val": cid, "name": str(item_name).strip()})
+
         for v in data.values():
             if isinstance(v, (list, dict)):
                 extract_items_from_json(v, results, seen)
@@ -65,86 +75,103 @@ def extract_items_from_json(data: object, results: list[dict[str, str]], seen: s
 
 async def get_channels_and_player(
     client: httpx.AsyncClient,
-) -> tuple[str, list[dict[str, str]], str | None]:
+) -> tuple[str, list[dict[str, str]], str]:
     resp = await client.get(BASE_URL, headers=HEADERS, timeout=15.0)
     resp.raise_for_status()
     active_url = str(resp.url)
     html = resp.text
     soup = HTMLParser(html)
 
-    player_url = None
+    player_base = "https://bc4liveiframe1001.shop"
     for iframe in soup.css("iframe"):
         src = iframe.attributes.get("src") or iframe.attributes.get("data-src")
         if src and "player" in src.lower():
-            player_url = strip_hash(urljoin(active_url, src))
+            player_base = urljoin(active_url, src)
             break
-
-    if not player_url:
-        if m := re.search(r'["\'](https?://[^"\']+player[^"\']*)["\']', html, re.I):
-            player_url = strip_hash(m.group(1))
 
     channels: list[dict[str, str]] = []
     seen: set[str] = set()
+    api_urls: set[str] = set()
 
-    # 1. Sayfa içi <script> bloklarında gömülü JSON dizilerini veya fetch/ajax URL'lerini tara
-    api_candidates: set[str] = set()
-    for script in soup.css("script"):
-        s_text = script.text()
-        if not s_text:
-            continue
+    # script.js ve sayfa içi scriptleri indirip analiz et
+    js_texts: list[str] = [s.text() for s in soup.css("script") if s.text()]
 
-        # JS içinde geçen API / JSON / PHP uç noktalarını topla
-        for m in re.finditer(r'["\']((?:https?://[^"\']+)?/?[a-zA-Z0-9_./-]+\.(?:php|json)(?:\?[^"\']*)?)["\']', s_text):
-            ep = m.group(1)
-            if "player2.php" not in ep:
-                api_candidates.add(urljoin(active_url, ep))
-
-        # JS içinde gömülü kanal/maç objelerini yakala (ör: {"id":"bein1","name":"beIN Sports 1"})
-        for m in re.finditer(r'\{[^{}]*"(?:id|code|stream|yayin)"\s*:\s*"([^"]+)"[^{}]*"(?:name|title|mac|kanal)"\s*:\s*"([^"]+)"[^{}]*\}', s_text):
-            cid, cname = m.group(1), m.group(2)
-            if cid not in seen:
-                seen.add(cid)
-                channels.append({"val": cid, "name": cname})
-
-    # Harici JS dosyalarındaki API uç noktalarını da kontrol et
     for script in soup.css("script[src]"):
         js_src = script.attributes.get("src")
-        if js_src and not any(x in js_src.lower() for x in ("jquery", "bootstrap", "swiper", "analytics", "gtag")):
+        if js_src and ("script.js" in js_src or "admin/" in js_src or "assets/" in js_src):
             try:
-                js_resp = await client.get(urljoin(active_url, js_src), headers=HEADERS, timeout=10.0)
-                if js_resp.status_code == 200:
-                    for m in re.finditer(r'["\']((?:https?://[^"\']+)?/?[a-zA-Z0-9_./-]+\.(?:php|json)(?:\?[^"\']*)?)["\']', js_resp.text):
-                        ep = m.group(1)
-                        if "player2.php" not in ep:
-                            api_candidates.add(urljoin(active_url, ep))
+                js_r = await client.get(urljoin(active_url, js_src), headers=HEADERS, timeout=10.0)
+                if js_r.status_code == 200:
+                    js_texts.append(js_r.text)
             except Exception:
                 pass
 
-    # Bulunan API uç noktalarına istek atıp JSON verisini çöz
-    common_endpoints = [
-        urljoin(active_url, "api/matches.php"),
-        urljoin(active_url, "api/channels.php"),
-        urljoin(active_url, "matches.json"),
-        urljoin(active_url, "channels.json"),
-        urljoin(active_url, "admin/api.php"),
-    ]
-    for ep in list(api_candidates) + common_endpoints:
+    for js in js_texts:
+        # fetch("..."), $.get("..."), $.ajax({url: "..."}), axios.get("...") kalıplarını yakala
+        for m in re.finditer(
+            r'(?:fetch|get|post|open|url)\s*[:(]\s*["\']([^"\']+)["\']',
+            js,
+            re.I,
+        ):
+            candidate = m.group(1).strip()
+            if not candidate or candidate.startswith(("#", "data:", "javascript:")):
+                continue
+            if any(ext in candidate.lower() for ext in (".css", ".png", ".jpg", ".svg", "player2.php", "onexbet.php")):
+                continue
+            api_urls.add(urljoin(active_url, candidate))
+
+        # JS içinde doğrudan gömülü dizi varsa (örn: const channels = [...])
+        for m in re.finditer(r'=\s*(\[\s*\{.*?\}\s*\])\s*;', js, re.S):
+            try:
+                import json
+                arr = json.loads(m.group(1))
+                extract_items_from_json(arr, channels, seen)
+            except Exception:
+                pass
+
+    # Bulunan tüm API adaylarına istek at
+    for ep in api_urls:
         try:
-            r = await client.get(ep, headers={**HEADERS, "Referer": active_url, "X-Requested-With": "XMLHttpRequest"}, timeout=10.0)
-            if r.status_code == 200 and r.text.strip().startswith(("[", "{")):
-                data = r.json()
-                before = len(channels)
-                extract_items_from_json(data, channels, seen)
-                if len(channels) > before:
-                    log.info(f"API bulundu: {ep} (+{len(channels) - before} öğe)")
+            r = await client.get(
+                ep,
+                headers={**HEADERS, "Referer": active_url, "X-Requested-With": "XMLHttpRequest"},
+                timeout=10.0,
+            )
+            if r.status_code == 200:
+                body = r.text.strip()
+                if body.startswith(("[", "{")):
+                    before = len(channels)
+                    extract_items_from_json(r.json(), channels, seen)
+                    if len(channels) > before:
+                        log.info(f"Veri kaynağı bulundu: {ep} (+{len(channels) - before} kanal/maç)")
+                elif "id=" in body or "data-id" in body:
+                    # API doğrudan HTML parçası döndürüyorsa (ör: <li data-id="plus">...</li>)
+                    frag = HTMLParser(body)
+                    for el in frag.css("[data-id], [data-stream], [onclick], a[href*='id=']"):
+                        cid = (
+                            el.attributes.get("data-id")
+                            or el.attributes.get("data-stream")
+                            or ""
+                        )
+                        if not cid and (oc := el.attributes.get("onclick")):
+                            if m_oc := re.search(r'["\']([a-zA-Z0-9_-]+)["\']', oc):
+                                cid = m_oc.group(1)
+                        cname = " ".join(el.text(strip=True).split())
+                        if cid and cname and cid not in seen:
+                            seen.add(cid)
+                            channels.append({"val": cid, "name": cname})
         except Exception:
             continue
 
-    # Eğer hala boşsa, keşif için sayfadaki script ipuçlarını logla
     if not channels:
-        log.warning(f"Keşfedilen API adayları: {list(api_candidates)[:10]}")
+        log.warning(f"API adayları: {list(api_urls)}")
+        # Hata ayıklama için script.js'in ilk 600 karakterini göster
+        for js in js_texts:
+            if "player" in js or "fetch" in js or "ajax" in js:
+                log.warning(f"JS özeti: {js[:600]}")
+                break
 
-    return active_url, channels, player_url
+    return active_url, channels, player_base
 
 
 async def resolve_stream(
@@ -152,18 +179,12 @@ async def resolve_stream(
     sem: asyncio.Semaphore,
     item: dict[str, str],
     active_url: str,
-    player_base: str | None,
+    player_base: str,
     idx: int,
 ) -> dict[str, str] | None:
     val = item["val"]
-
-    if val.startswith("http"):
-        target_url = val
-    elif player_base and "?" in player_base:
-        base_part = player_base[: player_base.find("?")]
-        target_url = f"{base_part}?id={val}"
-    else:
-        target_url = f"https://bc4liveiframe1001.shop/player/player2.php?id={val}"
+    base_part = player_base[: player_base.find("?")] if "?" in player_base else player_base
+    target_url = f"{base_part}?id={val}"
 
     parsed_t = urlparse(target_url)
     origin_refer = f"{parsed_t.scheme}://{parsed_t.netloc}/"
@@ -183,7 +204,7 @@ async def resolve_stream(
 
         if m := re.search(r'["\'](https?://[^"\'\s<>]+\.m3u8[^"\'\s<>]*)["\']', text, re.I):
             m3u8_url = m.group(1).replace(r"\/", "/")
-            log.info(f"URL {idx}) Captured M3U8 -> {item['name']}")
+            log.info(f"URL {idx}) Captured M3U8 -> {item['name']} ({val})")
             return {
                 "name": item["name"],
                 "source": m3u8_url,
@@ -216,13 +237,13 @@ async def scrape() -> None:
 
     async with httpx.AsyncClient(follow_redirects=True) as client:
         try:
-            active_url, channels, player_url = await get_channels_and_player(client)
+            active_url, channels, player_base = await get_channels_and_player(client)
         except Exception as e:
             log.error(f"Siteye erişilemedi: {e}")
             write_m3u([])
             return
 
-        log.info(f"Active domain: {active_url} | Player: {player_url} | Found {len(channels)} item(s)")
+        log.info(f"Found {len(channels)} item(s) | Player: {player_base}")
 
         if not channels:
             write_m3u([])
@@ -230,7 +251,7 @@ async def scrape() -> None:
 
         sem = asyncio.Semaphore(8)
         tasks = [
-            resolve_stream(client, sem, ch, active_url, player_url, i)
+            resolve_stream(client, sem, ch, active_url, player_base, i)
             for i, ch in enumerate(channels, start=1)
         ]
 
