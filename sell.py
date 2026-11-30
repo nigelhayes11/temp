@@ -1,7 +1,7 @@
 import asyncio
 import logging
 import re
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 
 import httpx
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
@@ -55,14 +55,12 @@ async def extract_stream_base(
     soup = HTMLParser(html_text)
     iframe_url = None
 
-    # 1. HTML içindeki iframe etiketlerini tara
     for iframe in soup.css("iframe"):
         src = iframe.attributes.get("src") or iframe.attributes.get("data-src")
         if src and not any(x in src.lower() for x in ("google", "facebook", "ads", "chat", "about:blank")):
             iframe_url = urljoin(active_url, src)
             break
 
-    # 2. Iframe etiketi yoksa JS kodları içinde player/embed URL'si ara
     if not iframe_url:
         if m := re.search(
             r'["\'](https?://[^"\']+(?:player|embed|yayin|live|stream)[^"\']*)["\']',
@@ -71,20 +69,27 @@ async def extract_stream_base(
         ):
             iframe_url = m.group(1)
 
-    search_targets = [(active_url, html_text)]
+    if not iframe_url:
+        return None, active_url
 
-    if iframe_url and iframe_url != active_url:
-        log.info(f"Found player URL: {iframe_url}")
-        try:
-            player_resp = await client.get(
-                iframe_url,
-                headers={**HEADERS, "Referer": active_url},
-                timeout=15.0,
-            )
-            player_resp.raise_for_status()
-            search_targets.insert(0, (iframe_url, player_resp.text))
-        except Exception as e:
-            log.warning(f"Player sayfası açılamadı ({iframe_url}): {e}")
+    # '#' sonrasındaki poster/reklam parametrelerini temizle
+    clean_player_url = iframe_url.split("#")
+    parsed_player = urlparse(clean_player_url)
+    player_origin = f"{parsed_player.scheme}://{parsed_player.netloc}/"
+
+    log.info(f"Player URL: {clean_player_url}")
+
+    try:
+        player_resp = await client.get(
+            clean_player_url,
+            headers={**HEADERS, "Referer": active_url},
+            timeout=15.0,
+        )
+        player_resp.raise_for_status()
+        player_html = player_resp.text
+    except Exception as e:
+        log.warning(f"Player sayfası açılamadı: {e}")
+        return None, player_origin
 
     base_patterns = [
         r'this\.baseStreamUrl\s*=\s*["\'](https?://[^"\']+)["\']',
@@ -94,19 +99,14 @@ async def extract_stream_base(
         r'["\'](https?://[^"\']+/)[a-zA-Z0-9_-]+/(?:playlist|index|mono)\.m3u8',
     ]
 
-    for target_url, content in search_targets:
-        for pat in base_patterns:
-            if m := re.search(pat, content, re.I):
-                base_url = m.group(1)
-                if not base_url.endswith("/"):
-                    base_url += "/"
-                return base_url, target_url
+    for pat in base_patterns:
+        if m := re.search(pat, player_html, re.I):
+            base_url = m.group(1)
+            if not base_url.endswith("/"):
+                base_url += "/"
+            return base_url, player_origin
 
-    # Bulunamazsa teşhis bilgisi yazdır
-    title_el = soup.css_first("title")
-    page_title = title_el.text(strip=True) if title_el else "Başlık yok"
-    log.warning(f"Sayfa Başlığı: '{page_title}' | HTML Boyutu: {len(html_text)} byte")
-    return None, active_url
+    return None, player_origin
 
 
 async def get_channels(html_text: str) -> list[dict[str, str]]:
@@ -114,7 +114,8 @@ async def get_channels(html_text: str) -> list[dict[str, str]]:
     channels: list[dict[str, str]] = []
     seen_ids: set[str] = set()
 
-    for item in soup.css("[data-url], [data-id], [data-stream], a[href*='id='], a[href*='yayin']"):
+    # Sitedeki tüm kanal linklerini ve data-url butonlarını yakala
+    for item in soup.css("[data-url], [data-id], [data-stream], a[href*='id=']"):
         attrs = item.attributes
         raw_val = (
             attrs.get("data-url")
@@ -127,11 +128,15 @@ async def get_channels(html_text: str) -> list[dict[str, str]]:
         if not raw_val or raw_val.startswith(("#", "javascript:")):
             continue
 
-        stream_id = raw_val
-        if "id=" in raw_val:
-            stream_id = raw_val.split("id=")[-1].split("&")
-        elif "/" in raw_val:
-            stream_id = raw_val.rstrip("/").split("/")[-1].replace(".php", "").replace(".html", "")
+        clean_val = raw_val.split("#")
+        stream_id = ""
+
+        if "id=" in clean_val:
+            qs = parse_qs(urlparse(clean_val).query)
+            if "id" in qs and qs["id"]:
+                stream_id = qs["id"]
+        else:
+            stream_id = clean_val.rstrip("/").split("/")[-1].replace(".php", "").replace(".html", "")
 
         if not stream_id or stream_id in seen_ids:
             continue
