@@ -1,7 +1,7 @@
 import asyncio
 import logging
 import re
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 
 import httpx
 from playwright.async_api import async_playwright
@@ -78,11 +78,15 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
         if not raw_val or raw_val.startswith(("#", "javascript:")):
             continue
 
-        clean_val = raw_val.split("#")
+        # partition("#") her zaman str döndürür, liste hatası oluşturmaz
+        clean_val = raw_val.partition("#")
+
         if "id=" in clean_val:
-            stream_id = clean_val.split("id=")[-1].split("&")
+            qs = parse_qs(urlparse(clean_val).query)
+            stream_id = qs["id"] if ("id" in qs and qs["id"]) else ""
         else:
-            stream_id = clean_val.rstrip("/").split("/")[-1].replace(".php", "").replace(".html", "")
+            last_part = clean_val.rstrip("/").rpartition("/")[-1]
+            stream_id = last_part.replace(".php", "").replace(".html", "")
 
         if not stream_id or stream_id in seen_ids:
             continue
@@ -195,7 +199,7 @@ async def scrape() -> None:
                 break
 
         if template_m3u8 and template_id and template_id in template_m3u8 and "?" not in template_m3u8:
-            prefix, suffix = template_m3u8.split(template_id, 1)
+            prefix, _, suffix = template_m3u8.partition(template_id)
             log.info(f"Using fast stream template: {prefix}<ID>{suffix}")
             for ch in channels:
                 entries.append(
