@@ -3,7 +3,6 @@ import base64
 import json
 import logging
 import re
-from typing import Any
 from urllib.parse import urljoin, urlparse
 
 import httpx
@@ -17,7 +16,6 @@ logging.basicConfig(
 log = logging.getLogger("MAHSUN")
 
 TAG = "MAHSUN"
-MAIN_REDIRECT = "https://mahsunsports.xyz"
 FALLBACK_TEMPLATE = "https://mahsunsports{num}.xyz/"
 START_NUM = 63
 OUTPUT_M3U = "mahsun.m3u"
@@ -37,15 +35,12 @@ HEADERS = {
 
 
 async def find_active_domain(client: httpx.AsyncClient) -> str | None:
-    # 1. Ana giriş adresini (mahsunsports.xyz) veya 63'ten itibaren numaraları tara
-    candidates = [MAIN_REDIRECT] + [
-        FALLBACK_TEMPLATE.format(num=n) for n in range(START_NUM, START_NUM + 20)
-    ]
-
-    for url in candidates:
+    # Doğrudan 63'ten itibaren aktif numarayı bul
+    for num in range(START_NUM, START_NUM + 25):
+        url = FALLBACK_TEMPLATE.format(num=num)
         try:
             resp = await client.get(url, headers=HEADERS, timeout=10.0)
-            if resp.status_code == 200 and "mahsun" in resp.text.lower():
+            if resp.status_code == 200 and len(resp.text) > 1000:
                 active = str(resp.url)
                 log.info(f"Aktif domain bulundu: {active}")
                 return active
@@ -82,7 +77,6 @@ async def extract_channels_and_player(
     html = resp.text
     soup = HTMLParser(html)
 
-    # Player iframe adresini bul
     player_url = None
     for iframe in soup.css("iframe"):
         src = iframe.attributes.get("src") or iframe.attributes.get("data-src")
@@ -93,7 +87,6 @@ async def extract_channels_and_player(
     items: list[dict[str, str]] = []
     seen: set[str] = set()
 
-    # 1. HTML DOM içindeki maç ve kanal öğelerini tara
     for el in soup.css("[data-url], [data-id], [data-stream], [data-channel], [data-src], [onclick], a[href*='id='], a[href*='stream']"):
         attrs = el.attributes
         raw_val = (
@@ -117,7 +110,6 @@ async def extract_channels_and_player(
         if not text or len(text) < 2:
             continue
 
-        # Kategori / sekme tespiti (TV mi yoksa Futbol/Basketbol/Voleybol/Tenis maçı mı)
         cat_attr = (
             attrs.get("data-category")
             or attrs.get("data-type")
@@ -129,7 +121,7 @@ async def extract_channels_and_player(
         is_tv = (
             "tv" in cat_attr
             or "kanal" in cat_attr
-            or " vs " not in text.lower() and " - " not in text
+            or (" vs " not in text.lower() and " - " not in text)
         )
 
         key = f"{raw_val}|{text}"
@@ -143,7 +135,6 @@ async def extract_channels_and_player(
             "group": GROUP_TV if is_tv else GROUP_MATCHES,
         })
 
-    # 2. Harici JS dosyaları veya inline script içinde JSON listesi / API varsa onları da kontrol et
     js_texts: list[str] = [s.text() for s in soup.css("script") if s.text()]
     for script in soup.css("script[src]"):
         js_src = script.attributes.get("src")
@@ -157,7 +148,6 @@ async def extract_channels_and_player(
 
     full_js = "\n".join(js_texts)
 
-    # JS içinde gömülü JSON dizisi varsa ayrıştır
     for m in re.finditer(r"(?:const|let|var)\s+\w+\s*=\s*(\[\s*\{.*?\}\s*\])\s*;", full_js, re.S):
         try:
             arr = json.loads(m.group(1))
@@ -184,7 +174,7 @@ async def extract_channels_and_player(
             continue
 
     if not items:
-        log.warning(f"Keşif özeti - Player: {player_url} | JS özeti: {full_js[:600]}")
+        log.warning(f"Player: {player_url} | HTML özeti: {' '.join(html.split())[:800]}")
 
     return items, player_url
 
@@ -243,7 +233,6 @@ async def resolve_stream(
                 "refer": origin_refer,
             }
 
-        # İç içe iframe varsa onu da kontrol et
         soup = HTMLParser(text)
         if iframe := soup.css_first("iframe[src]"):
             inner_url = urljoin(target_url, iframe.attributes["src"])
@@ -287,3 +276,14 @@ def write_m3u(entries: list[dict[str, str]], filename: str = OUTPUT_M3U) -> None
     with open(filename, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
+    tv_count = sum(1 for e in entries if e["group"] == GROUP_TV)
+    match_count = sum(1 for e in entries if e["group"] == GROUP_MATCHES)
+    log.info(f"Saved {len(entries)} stream(s) ({tv_count} TV, {match_count} Maç) to '{filename}'")
+
+
+async def scrape() -> None:
+    write_m3u([])  # Dosyayı en başta mutlaka oluştur
+    log.info("Aktif Mahsun Sports domaini aranıyor...")
+
+    async with httpx.AsyncClient(follow_redirects=True) as client:
+        active_url = await find_active_domain(client)
