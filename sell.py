@@ -52,7 +52,7 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
     for iframe in soup.css("iframe"):
         src = iframe.attributes.get("src") or iframe.attributes.get("data-src")
         if src and not any(x in src.lower() for x in ("google", "facebook", "ads", "chat", "about:blank")):
-            clean_src = urljoin(active_url, src).split("#")
+            clean_src = urljoin(active_url, src).partition("#")[0]
             p = urlparse(clean_src)
             player_base = f"{p.scheme}://{p.netloc}{p.path}"
             break
@@ -78,12 +78,11 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
         if not raw_val or raw_val.startswith(("#", "javascript:")):
             continue
 
-        # partition("#") her zaman str döndürür, liste hatası oluşturmaz
-        clean_val = raw_val.partition("#")
+        clean_val = raw_val.partition("#")[0]
 
         if "id=" in clean_val:
             qs = parse_qs(urlparse(clean_val).query)
-            stream_id = qs["id"] if ("id" in qs and qs["id"]) else ""
+            stream_id = qs["id"][0] if ("id" in qs and qs["id"]) else ""
         else:
             last_part = clean_val.rstrip("/").rpartition("/")[-1]
             stream_id = last_part.replace(".php", "").replace(".html", "")
@@ -139,7 +138,7 @@ async def capture_m3u8_with_browser(
         finally:
             await page.close()
 
-    return (captured_m3u8 if captured_m3u8 else None), player_origin
+    return (captured_m3u8[0] if captured_m3u8 else None), player_origin
 
 
 def write_m3u(entries: list[dict[str, str | bool]], filename: str = OUTPUT_M3U) -> None:
