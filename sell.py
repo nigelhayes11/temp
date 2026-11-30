@@ -14,9 +14,7 @@ logging.basicConfig(
 )
 log = logging.getLogger("SELCUK")
 
-TAG = "SELCUK"
 BASE_URL = "https://www.selcuksportshd34d51bc052.xyz/"
-OUTPUT_M3U = "sell.m3u"
 
 HEADERS = {
     "User-Agent": (
@@ -112,8 +110,8 @@ async def diagnose_player(player_url: str, active_url: str) -> None:
         page.on("request", lambda req: all_reqs.append(req.url))
 
         log.info(f"Testing single player URL: {player_url}")
-        await page.goto(player_url, referer=active_url, wait_until="networkidle", timeout=20000)
-        await asyncio.sleep(3)
+        await page.goto(player_url, referer=active_url, wait_until="domcontentloaded", timeout=20000)
+        await asyncio.sleep(4)
 
         title = await page.title()
         html_snippet = (await page.content())[:600].replace("\n", " ")
@@ -129,8 +127,10 @@ async def scrape() -> None:
     active_url, player_base, channels = await get_site_data(BASE_URL)
     log.info(f"Player base: {player_base} | Found {len(channels)} channel(s)")
     if channels:
-        log.info(f"First 5 channels: {channels[:5]}")
-        await diagnose_player(f"{player_base}?id={channels['id']}", active_url)
+        # beIN veya sürekli açık bir kanal varsa onu, yoksa ilk kanalı test et
+        target = next((c for c in channels if "bein" in c["id"].lower() or "tivibu" in c["id"].lower()), channels)
+        log.info(f"Testing channel: {target}")
+        await diagnose_player(f"{player_base}?id={target['id']}", active_url)
 
 
 if __name__ == "__main__":
