@@ -53,7 +53,6 @@ async def extract_stream_base(
     active_url: str,
     html_text: str,
 ) -> tuple[str | None, str, str]:
-    """Dönüş: (stream_base_url, m3u8_suffix, player_origin)"""
     soup = HTMLParser(html_text)
     iframe_url = None
 
@@ -74,7 +73,7 @@ async def extract_stream_base(
     if not iframe_url:
         return None, "playlist.m3u8", active_url
 
-    clean_player_url = iframe_url.split("#")
+    clean_player_url = iframe_url.split("#")[0]
     parsed_player = urlparse(clean_player_url)
     player_origin = f"{parsed_player.scheme}://{parsed_player.netloc}/"
 
@@ -92,7 +91,6 @@ async def extract_stream_base(
         log.warning(f"Player sayfası açılamadı: {e}")
         return None, "playlist.m3u8", player_origin
 
-    # Base64 gömülü string varsa çözüp metne ekle
     decoded_chunks = [player_html]
     for b64_m in re.finditer(r'atob\(["\']([A-Za-z0-9+/=]{20,})["\']\)', player_html):
         try:
@@ -102,7 +100,6 @@ async def extract_stream_base(
 
     full_text = "\n".join(decoded_chunks)
 
-    # 1. Tam m3u8 linki varsa (ör: https://xxx.com)
     if m := re.search(
         r'["\'](https?://[^"\']+/)selcuktivibuspor1/([^"\']+\.m3u8[^"\']*)["\']',
         full_text,
@@ -110,7 +107,6 @@ async def extract_stream_base(
     ):
         return m.group(1), m.group(2), player_origin
 
-    # 2. Genel m3u8 veya baseStreamUrl desenleri
     base_patterns = [
         r'(?:baseStreamUrl|streamUrl|hlsUrl|serverUrl|cdnUrl|sourceUrl)\s*[:=]\s*["\'](https?://[^"\']+)["\']',
         r'["\'](https?://[^"\']+/)[^"\'\s/]+/(playlist\.m3u8|index\.m3u8|mono\.m3u8|master\.m3u8)',
@@ -125,12 +121,23 @@ async def extract_stream_base(
                 base_url += "/"
             return base_url, suffix, player_origin
 
-    # Bulunamazsa player sayfasındaki tüm harici domain/URL ipuçlarını logla
     found_urls = list(
         dict.fromkeys(
             u
             for u in re.findall(r'https?://[^\s"\'<>\\]+', full_text)
-            if not any(skip in u for skip in ("blogger.com", "googleusercontent", "rebrand.ly", "w3.org", "jquery", "bootstrap", "jsdelivr", "cloudflare"))
+            if not any(
+                skip in u
+                for skip in (
+                    "blogger.com",
+                    "googleusercontent",
+                    "rebrand.ly",
+                    "w3.org",
+                    "jquery",
+                    "bootstrap",
+                    "jsdelivr",
+                    "cloudflare",
+                )
+            )
         )
     )
     log.warning(f"Player içindeki URL adayları: {found_urls[:10]}")
@@ -155,13 +162,13 @@ async def get_channels(html_text: str) -> list[dict[str, str]]:
         if not raw_val or raw_val.startswith(("#", "javascript:")):
             continue
 
-        clean_val = raw_val.split("#")
+        clean_val = raw_val.split("#")[0]
         stream_id = ""
 
         if "id=" in clean_val:
             qs = parse_qs(urlparse(clean_val).query)
             if "id" in qs and qs["id"]:
-                stream_id = qs["id"]
+                stream_id = qs["id"][0]
         else:
             stream_id = clean_val.rstrip("/").split("/")[-1].replace(".php", "").replace(".html", "")
 
