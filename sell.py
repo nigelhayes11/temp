@@ -28,7 +28,7 @@ HEADERS = {
 }
 
 
-async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str, str | bool]]]:
+async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str, str]]]:
     async with httpx.AsyncClient(follow_redirects=True) as client:
         resp = await client.get(start_url, headers=HEADERS, timeout=15.0)
         resp.raise_for_status()
@@ -52,7 +52,7 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
     for iframe in soup.css("iframe"):
         src = iframe.attributes.get("src") or iframe.attributes.get("data-src")
         if src and not any(x in src.lower() for x in ("google", "facebook", "ads", "chat", "about:blank")):
-            clean_src = urljoin(active_url, src).partition("#")[0]
+            clean_src = urljoin(active_url, src).partition("#")
             p = urlparse(clean_src)
             player_base = f"{p.scheme}://{p.netloc}{p.path}"
             break
@@ -62,7 +62,7 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
             p = urlparse(m.group(1))
             player_base = f"{p.scheme}://{p.netloc}{p.path}"
 
-    channels: list[dict[str, str | bool]] = []
+    channels: list[dict[str, str]] = []
     seen_ids: set[str] = set()
 
     for item in soup.css("[data-url], [data-id], [data-stream], a[href*='id=']"):
@@ -78,11 +78,10 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
         if not raw_val or raw_val.startswith(("#", "javascript:")):
             continue
 
-        clean_val = raw_val.partition("#")[0]
-
+        clean_val = raw_val.partition("#")
         if "id=" in clean_val:
             qs = parse_qs(urlparse(clean_val).query)
-            stream_id = qs["id"][0] if ("id" in qs and qs["id"]) else ""
+            stream_id = qs["id"] if ("id" in qs and qs["id"]) else ""
         else:
             last_part = clean_val.rstrip("/").rpartition("/")[-1]
             stream_id = last_part.replace(".php", "").replace(".html", "")
@@ -95,142 +94,43 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
             continue
 
         seen_ids.add(stream_id)
-        is_247 = not bool(re.search(r"\d{1,2}:\d{2}$", raw_text))
-        channels.append({"id": stream_id, "name": raw_text, "is_247": is_247})
+        channels.append({"id": stream_id, "name": raw_text})
 
-    channels.sort(key=lambda x: not x["is_247"])
     return active_url, player_base, channels
 
 
-async def capture_m3u8_with_browser(
-    context,
-    sem: asyncio.Semaphore,
-    player_url: str,
-    active_url: str,
-) -> tuple[str | None, str]:
-    parsed_p = urlparse(player_url)
-    player_origin = f"{parsed_p.scheme}://{parsed_p.netloc}/"
-
-    async with sem:
-        page = await context.new_page()
-        captured_m3u8: list[str] = []
-
-        def handle_request(request):
-            url = request.url
-            if ".m3u8" in url and not captured_m3u8:
-                captured_m3u8.append(url)
-
-        page.on("request", handle_request)
-
-        try:
-            await page.goto(
-                player_url,
-                referer=active_url,
-                wait_until="domcontentloaded",
-                timeout=12000,
-            )
-            for _ in range(15):
-                if captured_m3u8:
-                    break
-                await asyncio.sleep(0.25)
-        except Exception:
-            pass
-        finally:
-            await page.close()
-
-    return (captured_m3u8[0] if captured_m3u8 else None), player_origin
-
-
-def write_m3u(entries: list[dict[str, str | bool]], filename: str = OUTPUT_M3U) -> None:
-    lines = ["#EXTM3U"]
-    for item in entries:
-        group = "7/24 Spor" if item.get("is_247") else "Maç Yayınları"
-        title = f"{item['name']} ({TAG})"
-        lines.append(f'#EXTINF:-1 tvg-id="Live.Event.tr" group-title="{group}",{title}')
-        lines.append(f'#EXTVLCOPT:http-referrer={item["refer"]}')
-        lines.append(f'#EXTVLCOPT:http-user-agent={HEADERS["User-Agent"]}')
-        lines.append(str(item["source"]))
-
-    with open(filename, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
-
-    log.info(f"Saved {len(entries)} stream(s) to '{filename}'")
-
-
-async def scrape() -> None:
-    log.info(f'Scraping from "{BASE_URL}"')
-
-    try:
-        active_url, player_base, channels = await get_site_data(BASE_URL)
-    except Exception as e:
-        log.error(f"Ana siteye erişilemedi: {e}")
-        write_m3u([])
-        return
-
-    log.info(f"Active domain: {active_url}")
-    log.info(f"Player base: {player_base} | Found {len(channels)} channel(s)")
-
-    if not player_base or not channels:
-        write_m3u([])
-        return
-
-    entries: list[dict[str, str | bool]] = []
-    sem = asyncio.Semaphore(6)
-
+async def diagnose_player(player_url: str, active_url: str) -> None:
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         context = await browser.new_context(
             user_agent=HEADERS["User-Agent"],
             locale="tr-TR",
         )
+        page = await context.new_page()
 
-        template_m3u8 = None
-        template_id = None
-        player_origin = f"{urlparse(player_base).scheme}://{urlparse(player_base).netloc}/"
+        all_reqs: list[str] = []
+        page.on("request", lambda req: all_reqs.append(req.url))
 
-        for probe_ch in channels[:3]:
-            probe_url = f"{player_base}?id={probe_ch['id']}"
-            m3u8_url, player_origin = await capture_m3u8_with_browser(context, sem, probe_url, active_url)
-            if m3u8_url:
-                template_m3u8 = m3u8_url
-                template_id = str(probe_ch["id"])
-                log.info(f"Probe captured ({probe_ch['name']}): {m3u8_url}")
-                break
+        log.info(f"Testing single player URL: {player_url}")
+        await page.goto(player_url, referer=active_url, wait_until="networkidle", timeout=20000)
+        await asyncio.sleep(3)
 
-        if template_m3u8 and template_id and template_id in template_m3u8 and "?" not in template_m3u8:
-            prefix, _, suffix = template_m3u8.partition(template_id)
-            log.info(f"Using fast stream template: {prefix}<ID>{suffix}")
-            for ch in channels:
-                entries.append(
-                    {
-                        "name": ch["name"],
-                        "is_247": ch["is_247"],
-                        "source": f"{prefix}{ch['id']}{suffix}",
-                        "refer": player_origin,
-                    }
-                )
-        else:
-            async def fetch_one(idx: int, ch: dict[str, str | bool]):
-                p_url = f"{player_base}?id={ch['id']}"
-                m_url, p_orig = await capture_m3u8_with_browser(context, sem, p_url, active_url)
-                if m_url:
-                    log.info(f"URL {idx}) Captured M3U8 -> {ch['name']}")
-                    return {
-                        "name": ch["name"],
-                        "is_247": ch["is_247"],
-                        "source": m_url,
-                        "refer": p_orig,
-                    }
-                return None
+        title = await page.title()
+        html_snippet = (await page.content())[:600].replace("\n", " ")
 
-            results = await asyncio.gather(
-                *(fetch_one(i, ch) for i, ch in enumerate(channels, start=1))
-            )
-            entries = [r for r in results if r is not None]
+        log.info(f"Player Title: {title}")
+        log.info(f"Player HTML Snippet: {html_snippet}")
+        log.info(f"Network Requests ({len(all_reqs)}): {all_reqs}")
 
         await browser.close()
 
-    write_m3u(entries)
+
+async def scrape() -> None:
+    active_url, player_base, channels = await get_site_data(BASE_URL)
+    log.info(f"Player base: {player_base} | Found {len(channels)} channel(s)")
+    if channels:
+        log.info(f"First 5 channels: {channels[:5]}")
+        await diagnose_player(f"{player_base}?id={channels['id']}", active_url)
 
 
 if __name__ == "__main__":
