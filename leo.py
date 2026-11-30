@@ -1,4 +1,5 @@
 import asyncio
+import json
 import logging
 import re
 from urllib.parse import quote, urljoin, urlparse
@@ -23,7 +24,7 @@ HEADERS = {
         "AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/131.0.0.0 Safari/537.36"
     ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept": "*/*",
     "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
@@ -33,6 +34,35 @@ def strip_hash(text: str) -> str:
     return text[:idx] if idx != -1 else text
 
 
+def extract_items_from_json(data: object, results: list[dict[str, str]], seen: set[str]) -> None:
+    if isinstance(data, list):
+        for elem in data:
+            extract_items_from_json(elem, results, seen)
+    elif isinstance(data, dict):
+        # Olası ID ve İsim anahtarlarını kontrol et
+        item_id = (
+            data.get("stream_id")
+            or data.get("channel_id")
+            or data.get("yayin_id")
+            or data.get("code")
+            or data.get("slug")
+            or data.get("id")
+        )
+        item_name = (
+            data.get("title")
+            or data.get("name")
+            or data.get("mac")
+            or data.get("kanal")
+            or data.get("team")
+        )
+        if item_id and item_name and str(item_id) not in seen:
+            seen.add(str(item_id))
+            results.append({"val": str(item_id).strip(), "name": str(item_name).strip()})
+        for v in data.values():
+            if isinstance(v, (list, dict)):
+                extract_items_from_json(v, results, seen)
+
+
 async def get_channels_and_player(
     client: httpx.AsyncClient,
 ) -> tuple[str, list[dict[str, str]], str | None]:
@@ -40,69 +70,79 @@ async def get_channels_and_player(
     resp.raise_for_status()
     active_url = str(resp.url)
     html = resp.text
-
-    # JS yönlendirmesi varsa takip et
-    if m := re.search(
-        r'(?:window\.location(?:\.href)?|location\.replace)\s*=?\s*\(?["\'](https?://[^"\']+)["\']',
-        html,
-        re.I,
-    ):
-        active_url = m.group(1)
-        resp = await client.get(active_url, headers=HEADERS, timeout=15.0)
-        html = resp.text
-
     soup = HTMLParser(html)
 
-    # Sayfadaki ana player iframe adresini bul
     player_url = None
     for iframe in soup.css("iframe"):
         src = iframe.attributes.get("src") or iframe.attributes.get("data-src")
-        if src and not any(x in src.lower() for x in ("google", "facebook", "ads", "about:blank")):
+        if src and "player" in src.lower():
             player_url = strip_hash(urljoin(active_url, src))
             break
 
-    # Sayfa içi JS'te gömülü player URL'si varsa onu da yakala
     if not player_url:
-        if m := re.search(
-            r'["\'](https?://[^"\']+(?:player|embed|yayin|stream|channel|tv)[^"\']*)["\']',
-            html,
-            re.I,
-        ):
+        if m := re.search(r'["\'](https?://[^"\']+player[^"\']*)["\']', html, re.I):
             player_url = strip_hash(m.group(1))
 
-    # Maç ve kanal listesini topla
     channels: list[dict[str, str]] = []
     seen: set[str] = set()
 
-    for item in soup.css("[data-url], [data-id], [data-stream], [data-src], [onclick], a[href*='id='], a[href*='stream']"):
-        attrs = item.attributes
-        raw_val = (
-            attrs.get("data-url")
-            or attrs.get("data-id")
-            or attrs.get("data-stream")
-            or attrs.get("data-src")
-            or attrs.get("href")
-            or ""
-        ).strip()
-
-        # onclick="playStream('...')" gibi çağrıları yakala
-        if not raw_val and (oc := attrs.get("onclick")):
-            if m := re.search(r'["\']([^"\']+)["\']', oc):
-                raw_val = m.group(1)
-
-        if not raw_val or raw_val.startswith(("#", "javascript:")):
+    # 1. Sayfa içi <script> bloklarında gömülü JSON dizilerini veya fetch/ajax URL'lerini tara
+    api_candidates: set[str] = set()
+    for script in soup.css("script"):
+        s_text = script.text()
+        if not s_text:
             continue
 
-        clean_val = strip_hash(raw_val)
-        if clean_val in seen:
+        # JS içinde geçen API / JSON / PHP uç noktalarını topla
+        for m in re.finditer(r'["\']((?:https?://[^"\']+)?/?[a-zA-Z0-9_./-]+\.(?:php|json)(?:\?[^"\']*)?)["\']', s_text):
+            ep = m.group(1)
+            if "player2.php" not in ep:
+                api_candidates.add(urljoin(active_url, ep))
+
+        # JS içinde gömülü kanal/maç objelerini yakala (ör: {"id":"bein1","name":"beIN Sports 1"})
+        for m in re.finditer(r'\{[^{}]*"(?:id|code|stream|yayin)"\s*:\s*"([^"]+)"[^{}]*"(?:name|title|mac|kanal)"\s*:\s*"([^"]+)"[^{}]*\}', s_text):
+            cid, cname = m.group(1), m.group(2)
+            if cid not in seen:
+                seen.add(cid)
+                channels.append({"val": cid, "name": cname})
+
+    # Harici JS dosyalarındaki API uç noktalarını da kontrol et
+    for script in soup.css("script[src]"):
+        js_src = script.attributes.get("src")
+        if js_src and not any(x in js_src.lower() for x in ("jquery", "bootstrap", "swiper", "analytics", "gtag")):
+            try:
+                js_resp = await client.get(urljoin(active_url, js_src), headers=HEADERS, timeout=10.0)
+                if js_resp.status_code == 200:
+                    for m in re.finditer(r'["\']((?:https?://[^"\']+)?/?[a-zA-Z0-9_./-]+\.(?:php|json)(?:\?[^"\']*)?)["\']', js_resp.text):
+                        ep = m.group(1)
+                        if "player2.php" not in ep:
+                            api_candidates.add(urljoin(active_url, ep))
+            except Exception:
+                pass
+
+    # Bulunan API uç noktalarına istek atıp JSON verisini çöz
+    common_endpoints = [
+        urljoin(active_url, "api/matches.php"),
+        urljoin(active_url, "api/channels.php"),
+        urljoin(active_url, "matches.json"),
+        urljoin(active_url, "channels.json"),
+        urljoin(active_url, "admin/api.php"),
+    ]
+    for ep in list(api_candidates) + common_endpoints:
+        try:
+            r = await client.get(ep, headers={**HEADERS, "Referer": active_url, "X-Requested-With": "XMLHttpRequest"}, timeout=10.0)
+            if r.status_code == 200 and r.text.strip().startswith(("[", "{")):
+                data = r.json()
+                before = len(channels)
+                extract_items_from_json(data, channels, seen)
+                if len(channels) > before:
+                    log.info(f"API bulundu: {ep} (+{len(channels) - before} öğe)")
+        except Exception:
             continue
 
-        raw_text = " ".join(item.text(strip=True).split())
-        if not raw_text or len(raw_text) < 2:
-            continue
-
-        seen.add(clean_val)
-        channels.append({"val": clean_val, "name": raw_text})
+    # Eğer hala boşsa, keşif için sayfadaki script ipuçlarını logla
+    if not channels:
+        log.warning(f"Keşfedilen API adayları: {list(api_candidates)[:10]}")
 
     return active_url, channels, player_url
 
@@ -119,13 +159,11 @@ async def resolve_stream(
 
     if val.startswith("http"):
         target_url = val
-    elif player_base and "?" in player_base and "=" in player_base:
+    elif player_base and "?" in player_base:
         base_part = player_base[: player_base.find("?")]
-        target_url = f"{base_part}?id={val}" if "=" not in val else f"{base_part}?{val.lstrip('?')}"
-    elif player_base:
-        target_url = urljoin(player_base, val)
+        target_url = f"{base_part}?id={val}"
     else:
-        target_url = urljoin(active_url, val)
+        target_url = f"https://bc4liveiframe1001.shop/player/player2.php?id={val}"
 
     parsed_t = urlparse(target_url)
     origin_refer = f"{parsed_t.scheme}://{parsed_t.netloc}/"
@@ -143,7 +181,6 @@ async def resolve_stream(
             log.warning(f"URL {idx}) İstek başarısız ({item['name']}): {e}")
             return None
 
-        # Doğrudan .m3u8 adresini ara
         if m := re.search(r'["\'](https?://[^"\'\s<>]+\.m3u8[^"\'\s<>]*)["\']', text, re.I):
             m3u8_url = m.group(1).replace(r"\/", "/")
             log.info(f"URL {idx}) Captured M3U8 -> {item['name']}")
@@ -152,30 +189,6 @@ async def resolve_stream(
                 "source": m3u8_url,
                 "refer": origin_refer,
             }
-
-        # İç içe bir iframe varsa onu da takip et
-        soup = HTMLParser(text)
-        if iframe := soup.css_first("iframe[src]"):
-            inner_url = urljoin(target_url, iframe.attributes["src"])
-            try:
-                r2 = await client.get(
-                    inner_url,
-                    headers={**HEADERS, "Referer": target_url},
-                    timeout=15.0,
-                )
-                if m2 := re.search(r'["\'](https?://[^"\'\s<>]+\.m3u8[^"\'\s<>]*)["\']', r2.text, re.I):
-                    p2 = urlparse(inner_url)
-                    log.info(f"URL {idx}) Captured M3U8 (iframe) -> {item['name']}")
-                    return {
-                        "name": item["name"],
-                        "source": m2.group(1).replace(r"\/", "/"),
-                        "refer": f"{p2.scheme}://{p2.netloc}/",
-                    }
-            except Exception:
-                pass
-
-        if idx == 1:
-            log.warning(f"URL 1) M3U8 bulunamadı. Hedef: {target_url} | Başlık: {soup.css_first('title').text(strip=True) if soup.css_first('title') else '-'}")
 
         return None
 
