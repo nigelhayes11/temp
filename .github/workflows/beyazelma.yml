@@ -1,4 +1,4 @@
-name: Update SelcukSports M3U
+name: Update LeoTV M3U
 
 on:
   schedule:
@@ -21,18 +21,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Gerekli kütüphaneleri ve Chromium'u yükle
+      - name: Gerekli kütüphaneleri yükle
         run: |
           python -m pip install --upgrade pip
-          pip install httpx selectolax playwright
-          playwright install chromium
+          pip install httpx selectolax
 
       - name: Scraper scriptini çalıştır
-        run: python sell.py
+        run: python leo.py
 
-      - name: Güncellenen sell.m3u dosyasını kaydet (Commit & Push)
+      - name: Güncellenen leo.m3u dosyasını kaydet (Commit & Push)
         run: |
           git config --local user.email "github-actions[bot]@://github.com"
           git config --local user.name "github-actions[bot]"
-          git add sell.m3u
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update sell.m3u" && git push)
+          git add leo.m3u
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update leo.m3u" && git push)
