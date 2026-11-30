@@ -72,8 +72,8 @@ async def extract_stream_base(
     if not iframe_url:
         return None, active_url
 
-    # '#' sonrasındaki poster/reklam parametrelerini temizle
-    clean_player_url = iframe_url.split("#")
+    # '#' sonrasını temizleyip ilk elemanı ([0]) al
+    clean_player_url = iframe_url.split("#")[0]
     parsed_player = urlparse(clean_player_url)
     player_origin = f"{parsed_player.scheme}://{parsed_player.netloc}/"
 
@@ -114,7 +114,6 @@ async def get_channels(html_text: str) -> list[dict[str, str]]:
     channels: list[dict[str, str]] = []
     seen_ids: set[str] = set()
 
-    # Sitedeki tüm kanal linklerini ve data-url butonlarını yakala
     for item in soup.css("[data-url], [data-id], [data-stream], a[href*='id=']"):
         attrs = item.attributes
         raw_val = (
@@ -128,13 +127,13 @@ async def get_channels(html_text: str) -> list[dict[str, str]]:
         if not raw_val or raw_val.startswith(("#", "javascript:")):
             continue
 
-        clean_val = raw_val.split("#")
+        clean_val = raw_val.split("#")[0]
         stream_id = ""
 
         if "id=" in clean_val:
             qs = parse_qs(urlparse(clean_val).query)
             if "id" in qs and qs["id"]:
-                stream_id = qs["id"]
+                stream_id = qs["id"][0]
         else:
             stream_id = clean_val.rstrip("/").split("/")[-1].replace(".php", "").replace(".html", "")
 
