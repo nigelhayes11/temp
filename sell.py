@@ -26,6 +26,11 @@ HEADERS = {
 }
 
 
+def strip_hash(text: str) -> str:
+    idx = text.find("#")
+    return text[:idx] if idx != -1 else text
+
+
 async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str, str]]]:
     async with httpx.AsyncClient(follow_redirects=True) as client:
         resp = await client.get(start_url, headers=HEADERS, timeout=15.0)
@@ -50,7 +55,7 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
     for iframe in soup.css("iframe"):
         src = iframe.attributes.get("src") or iframe.attributes.get("data-src")
         if src and not any(x in src.lower() for x in ("google", "facebook", "ads", "chat", "about:blank")):
-            clean_src = urljoin(active_url, src).partition("#")
+            clean_src = strip_hash(urljoin(active_url, src))
             p = urlparse(clean_src)
             player_base = f"{p.scheme}://{p.netloc}{p.path}"
             break
@@ -76,12 +81,14 @@ async def get_site_data(start_url: str) -> tuple[str, str | None, list[dict[str,
         if not raw_val or raw_val.startswith(("#", "javascript:")):
             continue
 
-        clean_val = raw_val.partition("#")
+        clean_val = strip_hash(raw_val)
         if "id=" in clean_val:
             qs = parse_qs(urlparse(clean_val).query)
-            stream_id = qs["id"] if ("id" in qs and qs["id"]) else ""
+            stream_id = qs["id"][0] if ("id" in qs and qs["id"]) else ""
         else:
-            last_part = clean_val.rstrip("/").rpartition("/")[-1]
+            trimmed = clean_val.rstrip("/")
+            slash_idx = trimmed.rfind("/")
+            last_part = trimmed[slash_idx + 1 :] if slash_idx != -1 else trimmed
             stream_id = last_part.replace(".php", "").replace(".html", "")
 
         if not stream_id or stream_id in seen_ids:
@@ -127,8 +134,10 @@ async def scrape() -> None:
     active_url, player_base, channels = await get_site_data(BASE_URL)
     log.info(f"Player base: {player_base} | Found {len(channels)} channel(s)")
     if channels:
-        # beIN veya sürekli açık bir kanal varsa onu, yoksa ilk kanalı test et
-        target = next((c for c in channels if "bein" in c["id"].lower() or "tivibu" in c["id"].lower()), channels)
+        target = next(
+            (c for c in channels if "bein" in c["id"].lower() or "tivibu" in c["id"].lower()),
+            channels[0],
+        )
         log.info(f"Testing channel: {target}")
         await diagnose_player(f"{player_base}?id={target['id']}", active_url)
 
