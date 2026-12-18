@@ -1,0 +1,65 @@
+name: Update Nuvio Actor Images
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'nuvio-90s-2000s-stars.json'
+
+permissions:
+  contents: write
+
+jobs:
+  update-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Fetch actor images via Wikipedia and update JSON
+        run: |
+          python -c '
+          import json, urllib.request, urllib.parse
+
+          with open("nuvio-90s-2000s-stars.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          headers = {
+              "User-Agent": "NuvioCollectionBot/1.0 (https://github.com)"
+          }
+
+          for folder in data[0]["folders"]:
+              name = folder["title"]
+              query = urllib.parse.quote(name)
+              url = f"https://en.wikipedia.org/w/api.php?action=query&titles={query}&prop=pageimages&format=json&pithumbsize=780&redirects=1"
+              try:
+                  req = urllib.request.Request(url, headers=headers)
+                  res = json.loads(urllib.request.urlopen(req, timeout=15).read().decode("utf-8"))
+                  pages = res.get("query", {}).get("pages", {})
+                  for page_id, page_data in pages.items():
+                      thumb = page_data.get("thumbnail", {}).get("source")
+                      if thumb:
+                          folder["coverImageUrl"] = thumb
+                          print(f"OK: {name} -> {thumb}")
+                          break
+                  else:
+                      print(f"BULUNAMADI: {name}")
+              except Exception as e:
+                  print(f"HATA ({name}): {e}")
+
+          with open("nuvio-90s-2000s-stars.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+          '
+
+      - name: Commit and push updated JSON
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add nuvio-90s-2000s-stars.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Oyuncu portre gorselleri Wikipedia uzerinden eklendi"
+          git push
