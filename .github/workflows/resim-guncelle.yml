@@ -1,0 +1,59 @@
+name: Update Nuvio Actor Images
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'nuvio-90s-2000s-stars.json'
+
+permissions:
+  contents: write
+
+jobs:
+  update-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Fetch actor images and update JSON
+        run: |
+          python -c '
+          import json, urllib.request, re
+
+          with open("nuvio-90s-2000s-stars.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          headers = {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+              "Accept-Language": "en-US,en;q=0.9"
+          }
+
+          for folder in data[0]["folders"]:
+              person_id = folder["sources"][0]["tmdbId"]
+              url = f"https://www.themoviedb.org/person/{person_id}"
+              try:
+                  req = urllib.request.Request(url, headers=headers)
+                  html = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", errors="ignore")
+                  match = re.search(r"/t/p/[^\"\s]+/([a-zA-Z0-9]+\.jpg)", html)
+                  if match:
+                      folder["coverImageUrl"] = f"https://image.tmdb.org/t/p/w780/{match.group(1)}"
+              except Exception as e:
+                  print(f"Hata ({folder['title']}): {e}")
+
+          with open("nuvio-90s-2000s-stars.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+          '
+
+      - name: Commit and push updated JSON
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add nuvio-90s-2000s-stars.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Oyuncu portre gorselleri otomatik eklendi"
+          git push
