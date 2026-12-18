@@ -1,0 +1,96 @@
+[
+  {
+    "id": "col-test-stars",
+    "title": "Yıldız Oyuncular Test",
+    "backdropImageUrl": "https://image.tmdb.org/t/p/w1280/yDI6D5ZQh67YU4r2ms84SbHkDUZ.jpg",
+    "pinToTop": true,
+    "viewMode": "TABBED_GRID",
+    "showAllTab": false,
+    "folders": [
+      {
+        "id": "actor-meg-ryan",
+        "title": "Meg Ryan",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "POSTER",
+        "coverImageUrl": "https://image.tmdb.org/t/p/w780/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+        "heroBackdropUrl": "https://image.tmdb.org/t/p/w1280/yDI6D5ZQh67YU4r2ms84SbHkDUZ.jpg",
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Meg Ryan",
+            "sortBy": "popularity.desc",
+            "tmdbId": 5344,
+            "filters": {},
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "PERSON"
+          }
+        ]
+      },
+      {
+        "id": "actor-cameron-diaz",
+        "title": "Cameron Diaz",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "POSTER",
+        "coverImageUrl": "https://image.tmdb.org/t/p/w780/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
+        "heroBackdropUrl": "https://image.tmdb.org/t/p/w1280/nlCHUWjY9XWbuEUQauCBgnY8ymF.jpg",
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Cameron Diaz",
+            "sortBy": "popularity.desc",
+            "tmdbId": 6941,
+            "filters": {},
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "PERSON"
+          }
+        ]
+      },
+      {
+        "id": "actor-julia-roberts",
+        "title": "Julia Roberts",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "POSTER",
+        "coverImageUrl": "https://image.tmdb.org/t/p/w780/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+        "heroBackdropUrl": "https://image.tmdb.org/t/p/w1280/yDI6D5ZQh67YU4r2ms84SbHkDUZ.jpg",
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Julia Roberts",
+            "sortBy": "popularity.desc",
+            "tmdbId": 1204,
+            "filters": {},
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "PERSON"
+          }
+        ]
+      },
+      {
+        "id": "actor-tom-hanks",
+        "title": "Tom Hanks",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "POSTER",
+        "coverImageUrl": "https://image.tmdb.org/t/p/w780/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg",
+        "heroBackdropUrl": "https://image.tmdb.org/t/p/w1280/qdIMHd4sEfJSckfVJfKQvisL02a.jpg",
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Tom Hanks",
+            "sortBy": "popularity.desc",
+            "tmdbId": 31,
+            "filters": {},
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "PERSON"
+          }
+        ]
+      }
+    ]
+  }
+]
