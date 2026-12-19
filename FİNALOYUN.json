@@ -1,0 +1,4528 @@
+[
+  {
+    "id": "col-women-classic-80s",
+    "title": "Kadın Yıldızlar (Klasikler & 80'ler)",
+    "backdropImageUrl": null,
+    "pinToTop": false,
+    "viewMode": "TABBED_GRID",
+    "showAllTab": false,
+    "folders": [
+      {
+        "id": "actor-wc-1932",
+        "title": "Audrey Hepburn",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/wg3RRHA5jV755dV0ksQ9g0Nc2xE.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Audrey Hepburn — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1932",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Audrey Hepburn — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1932",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wc-3149",
+        "title": "Marilyn Monroe",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/vcp6rHL2sZWdlJQDEWsEe0jAAe1.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Marilyn Monroe — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3149",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Marilyn Monroe — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3149",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wc-4070",
+        "title": "Grace Kelly",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/gnz3NGJrUERwklqfuPWXxcOPs0Q.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Grace Kelly — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "4070",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Grace Kelly — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "4070",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-5064",
+        "title": "Meryl Streep",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/eq7E6jnCP0DEb48KrIvhA9VJAP9.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Meryl Streep — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "5064",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Meryl Streep — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "5064",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-10205",
+        "title": "Sigourney Weaver",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/lsG6pAAQ4aoRxwQI8GSPGTYIIK3.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Sigourney Weaver — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "10205",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Sigourney Weaver — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "10205",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-1160",
+        "title": "Michelle Pfeiffer",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/ubQ6adDZHDA4TDUl08rRBIc437V.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Michelle Pfeiffer — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1160",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Michelle Pfeiffer — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1160",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-1038",
+        "title": "Jodie Foster",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/mAjSp3BGRY0Yl6iwMbDyA48kafu.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Jodie Foster — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1038",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Jodie Foster — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1038",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-3416",
+        "title": "Demi Moore",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/5ZflepQlfx8jGxxk9ZqTs24D7N7.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Demi Moore — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3416",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Demi Moore — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3416",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-5344",
+        "title": "Meg Ryan",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/sOKeHpjjiW9CGSPIYbaOSKxTY6R.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Meg Ryan — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "5344",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Meg Ryan — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "5344",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-1920",
+        "title": "Winona Ryder",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/mwBe0VrZnkTIJDjVC0HLJji0eq4.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Winona Ryder — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1920",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Winona Ryder — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1920",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-1204",
+        "title": "Julia Roberts",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/hjE8oE8Ik1GSMdtm0keDDNbhI5V.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Julia Roberts — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1204",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Julia Roberts — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1204",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-2227",
+        "title": "Nicole Kidman",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/zR2319gcYHvCJTVQahxnSPfWEBN.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Nicole Kidman — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2227",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Nicole Kidman — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2227",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-18277",
+        "title": "Sandra Bullock",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/5pyso6iXs4nGz55tCOU6AfmPspZ.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Sandra Bullock — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "18277",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Sandra Bullock — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "18277",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-3136",
+        "title": "Salma Hayek",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/1qfYF7NGRObmeKR7IVXUFVIC0CN.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Salma Hayek — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3136",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Salma Hayek — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3136",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "col-women-90s-2000s",
+    "title": "Kadın Yıldızlar (90'lar & 2000'ler)",
+    "backdropImageUrl": null,
+    "pinToTop": false,
+    "viewMode": "TABBED_GRID",
+    "showAllTab": false,
+    "folders": [
+      {
+        "id": "actor-w1-6941",
+        "title": "Cameron Diaz",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/tIWUyvmJayu8gtbrzCWC0L3H8kH.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Cameron Diaz — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "6941",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Cameron Diaz — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "6941",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-69597",
+        "title": "Drew Barrymore",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/8qvMFslwrC3w1OwJYqE3mHPvffr.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Drew Barrymore — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "69597",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Drew Barrymore — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "69597",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-368",
+        "title": "Reese Witherspoon",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/tOaoxTHESPPaiUq6JdasFGlaBP9.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Reese Witherspoon — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "368",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Reese Witherspoon — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "368",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-204",
+        "title": "Kate Winslet",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/cPRq7uH3PIFcHilP15BrMKunink.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Kate Winslet — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "204",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Kate Winslet — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "204",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-4587",
+        "title": "Halle Berry",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/84HRDZodRCuBSpYGSc3ow8WucI4.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Halle Berry — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "4587",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Halle Berry — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "4587",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-4491",
+        "title": "Jennifer Aniston",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/PBSCmHDFdCMBhjx0EbXpTw4Z94.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Jennifer Aniston — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "4491",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Jennifer Aniston — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "4491",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-12052",
+        "title": "Gwyneth Paltrow",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/r4wbWWEEjmtRFZ0GU10XbLTgp47.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Gwyneth Paltrow — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "12052",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Gwyneth Paltrow — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "12052",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-112",
+        "title": "Cate Blanchett",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/4N2IG63dd5IVaSC16PuxB47g5Lz.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Cate Blanchett — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "112",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Cate Blanchett — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "112",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-139",
+        "title": "Uma Thurman",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/sBgAZWi3o4FsnaTvnTNtK6jpQcF.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Uma Thurman — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "139",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Uma Thurman — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "139",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-9137",
+        "title": "Renee Zellweger",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/iNnPqkEF0hPWhmWpjyuLuUdbKN8.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Renee Zellweger — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "9137",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Renee Zellweger — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "9137",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-955",
+        "title": "Penélope Cruz",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/n5SFgmvJSENQt8poE4qYacUnKOi.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Penélope Cruz — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "955",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Penélope Cruz — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "955",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-16866",
+        "title": "Jennifer Lopez",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/iDiicDZ6CMib20QSCQYB55iynEk.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Jennifer Lopez — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "16866",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Jennifer Lopez — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "16866",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-3967",
+        "title": "Kate Beckinsale",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/pSqr8hkkPl06Id3kfpxX0EuKKjE.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Kate Beckinsale — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3967",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Kate Beckinsale — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3967",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-28782",
+        "title": "Monica Bellucci",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/1STmZZ9cznptGTEODIriWYUyRmj.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Monica Bellucci — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "28782",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Monica Bellucci — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "28782",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "col-women-2010s-modern",
+    "title": "Kadın Yıldızlar (2010'lar & Modern)",
+    "backdropImageUrl": null,
+    "pinToTop": false,
+    "viewMode": "TABBED_GRID",
+    "showAllTab": false,
+    "folders": [
+      {
+        "id": "actor-w1-11701",
+        "title": "Angelina Jolie",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/bXNxIKcJ5cNNW8QFrBPWcfTSu9x.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Angelina Jolie — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "11701",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Angelina Jolie — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "11701",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-6885",
+        "title": "Charlize Theron",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/gd7ShD0yt4bsR2STeQ19KQ6hvXL.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Charlize Theron — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "6885",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Charlize Theron — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "6885",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w1-1813",
+        "title": "Anne Hathaway",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/s6tflSD20MGz04ZR2R1lZvhmC4Y.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Anne Hathaway — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1813",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Anne Hathaway — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1813",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-524",
+        "title": "Natalie Portman",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/edPU5HxncLWa1YkgRPNkSd68ONG.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Natalie Portman — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "524",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Natalie Portman — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "524",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-1245",
+        "title": "Scarlett Johansson",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/mjReG6rR7NPMEIWb1T4YWtV11ty.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Scarlett Johansson — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1245",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Scarlett Johansson — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1245",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-205",
+        "title": "Kirsten Dunst",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/yhLKGjuiMMdbGnFrR8AREkCZcVF.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Kirsten Dunst — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "205",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Kirsten Dunst — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "205",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-53714",
+        "title": "Rachel McAdams",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/2zyOjda95OfAAsJvuwTV0UaznPZ.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Rachel McAdams — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "53714",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Rachel McAdams — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "53714",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-9273",
+        "title": "Amy Adams",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/gn0K6c6d1L6qQrRc86iL8uyIqiF.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Amy Adams — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "9273",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Amy Adams — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "9273",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-83002",
+        "title": "Jessica Chastain",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/lodMzLKSdrPcBry6TdoDsMN3Vge.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Jessica Chastain — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "83002",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Jessica Chastain — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "83002",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-54693",
+        "title": "Emma Stone",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/cZ8a3QvAnj2cgcgVL6g4XaqPzpL.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Emma Stone — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "54693",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Emma Stone — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "54693",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-72129",
+        "title": "Jennifer Lawrence",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/6WTY6HjXMGxnHilJRVC3eLnu43F.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Jennifer Lawrence — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "72129",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Jennifer Lawrence — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "72129",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-234352",
+        "title": "Margot Robbie",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/rvkpaosyMm5tyVIs7mkmBNT0xx2.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Margot Robbie — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "234352",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Margot Robbie — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "234352",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-5081",
+        "title": "Emily Blunt",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/5nCSG5TL1bP1geD8aaBfaLnLLCD.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Emily Blunt — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "5081",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Emily Blunt — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "5081",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-w2-505710",
+        "title": "Zendaya",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/cc5gOrkI2vO1sAWynTjCJ1S9qIn.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Zendaya — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "505710",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Zendaya — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "505710",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "col-men-70s-80s",
+    "title": "Erkek Yıldızlar (70'ler & 80'ler Efsaneleri)",
+    "backdropImageUrl": null,
+    "pinToTop": false,
+    "viewMode": "TABBED_GRID",
+    "showAllTab": false,
+    "folders": [
+      {
+        "id": "actor-m1-1158",
+        "title": "Al Pacino",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/8659cdumFKdn3zQHZBFlvEAsAo7.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Al Pacino — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1158",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Al Pacino — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1158",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-380",
+        "title": "Robert De Niro",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/bpvESs8zwPyGnzFN5ex9yr41RFC.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Robert De Niro — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "380",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Robert De Niro — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "380",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-3",
+        "title": "Harrison Ford",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/vBFKJnxx19Jsqi1EhXE4RNu3RjN.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Harrison Ford — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Harrison Ford — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-190",
+        "title": "Clint Eastwood",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/9BIIosFjVSLPhdGSVhjJ9pWRvT0.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Clint Eastwood — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "190",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Clint Eastwood — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "190",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-514",
+        "title": "Jack Nicholson",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/jYAgbLlcrhYHrqq9gydAxrbCDwf.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Jack Nicholson — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "514",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Jack Nicholson — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "514",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-4173",
+        "title": "Anthony Hopkins",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/uFU4dtQthX5EffTW280eHCY5oub.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Anthony Hopkins — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "4173",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Anthony Hopkins — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "4173",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-192",
+        "title": "Morgan Freeman",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/drsddWSFunSJJDV467TD7S9cZON.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Morgan Freeman — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "192",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Morgan Freeman — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "192",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-1100",
+        "title": "Arnold Schwarzenegger",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/z6IbTtI2FWAVZE6b1V4mqEHjwO6.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Arnold Schwarzenegger — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1100",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Arnold Schwarzenegger — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1100",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-16483",
+        "title": "Sylvester Stallone",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/hD3afUKOciJuMOmX79vOx0YTd16.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Sylvester Stallone — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "16483",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Sylvester Stallone — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "16483",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-62",
+        "title": "Bruce Willis",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/dIK5wftjG8XZaCv5xyojB2Gd8dg.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Bruce Willis — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "62",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Bruce Willis — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "62",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-2461",
+        "title": "Mel Gibson",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/jo49QfpImIwfpKTbJyqll542XWo.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Mel Gibson — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2461",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Mel Gibson — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2461",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-1269",
+        "title": "Kevin Costner",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/q3hiVpXW1kyQldu0w0oPVOrkGmD.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Kevin Costner — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1269",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Kevin Costner — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1269",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-2157",
+        "title": "Robin Williams",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/4BCOSZB3Wcctdn1pV62Q1ng7lLH.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Robin Williams — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2157",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Robin Williams — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2157",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-776",
+        "title": "Eddie Murphy",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/qgjMfefsKwSYsyCaIX46uyOXIpy.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Eddie Murphy — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "776",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Eddie Murphy — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "776",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-64",
+        "title": "Gary Oldman",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/3mr77nrZ1sUFBZrhuNyIQG4giYf.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Gary Oldman — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "64",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Gary Oldman — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "64",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "col-men-90s-2000s",
+    "title": "Erkek Yıldızlar (90'lar & 2000'ler Yıldızları)",
+    "backdropImageUrl": null,
+    "pinToTop": false,
+    "viewMode": "TABBED_GRID",
+    "showAllTab": false,
+    "folders": [
+      {
+        "id": "actor-m1-500",
+        "title": "Tom Cruise",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/e9rou6EuV4auEIy2f9kauqLvYj9.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Tom Cruise — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "500",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Tom Cruise — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "500",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-287",
+        "title": "Brad Pitt",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/oL1KfFHc76aSckCaxDJ7vajmi8d.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Brad Pitt — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "287",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Brad Pitt — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "287",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-6193",
+        "title": "Leonardo DiCaprio",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/eaupa27sINg5uE86yBej94tIqYp.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Leonardo DiCaprio — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "6193",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Leonardo DiCaprio — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "6193",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-6384",
+        "title": "Keanu Reeves",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/4D0PpNI0kmP58hgrwGC3wCjxhnm.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Keanu Reeves — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "6384",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Keanu Reeves — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "6384",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-31",
+        "title": "Tom Hanks",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/2XRapPxR6t1wzMes8VbpzWHtrdG.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Tom Hanks — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "31",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Tom Hanks — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "31",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-85",
+        "title": "Johnny Depp",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/dM8QRMxR2mvpH2pkTVnpof8x3O0.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Johnny Depp — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "85",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Johnny Depp — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "85",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-5292",
+        "title": "Denzel Washington",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/gqWdwCoQP8aL2qL6eZgkFwghp7u.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Denzel Washington — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "5292",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Denzel Washington — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "5292",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-2231",
+        "title": "Samuel L. Jackson",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/53GVri1SIkit03xAwRPewu7gn6u.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Samuel L. Jackson — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2231",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Samuel L. Jackson — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2231",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-2963",
+        "title": "Nicolas Cage",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/zu8t4dos1ykrUMZQxF5qQBcvVe4.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Nicolas Cage — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2963",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Nicolas Cage — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2963",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-206",
+        "title": "Jim Carrey",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/voVRksr8micr3cuvB660KQNhT8.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Jim Carrey — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "206",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Jim Carrey — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "206",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-3291",
+        "title": "Hugh Grant",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/yzBRmjgrVs3wvOhDbseQ2pXsZKw.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Hugh Grant — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3291",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Hugh Grant — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3291",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-2888",
+        "title": "Will Smith",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/5vtHreCntxLx5uC36ZA5ZXwfTjL.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Will Smith — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2888",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Will Smith — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2888",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-1892",
+        "title": "Matt Damon",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/elSlNgV8xVifsbHpFsqrPGxJToZ.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Matt Damon — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1892",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Matt Damon — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1892",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-1461",
+        "title": "George Clooney",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/zBdaXunAYk5Cpwg7bmkd4JNUEQi.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "George Clooney — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1461",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "George Clooney — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1461",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-934",
+        "title": "Russell Crowe",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/jU3PezU8zF9siS16AsrbYVXufUc.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Russell Crowe — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "934",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Russell Crowe — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "934",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "col-men-2000s-modern",
+    "title": "Erkek Yıldızlar (2000'ler & Modern Dönem)",
+    "backdropImageUrl": null,
+    "pinToTop": false,
+    "viewMode": "TABBED_GRID",
+    "showAllTab": false,
+    "folders": [
+      {
+        "id": "actor-m2-3894",
+        "title": "Christian Bale",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/e8g8uIf3TYeDHWLx6ciPVQhAMtZ.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Christian Bale — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3894",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Christian Bale — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3894",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-73421",
+        "title": "Joaquin Phoenix",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/ajw5ngSP0PURgPAz6FAeqJBcbkk.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Joaquin Phoenix — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "73421",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Joaquin Phoenix — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "73421",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-6968",
+        "title": "Hugh Jackman",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/9bJ1gUSoa7JosQ85BZWGTIs759W.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Hugh Jackman — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "6968",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Hugh Jackman — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "6968",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-976",
+        "title": "Jason Statham",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/dyTg1DxmBmTahRw4g0ImwseXS5H.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Jason Statham — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "976",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Jason Statham — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "976",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m1-3896",
+        "title": "Liam Neeson",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/ivmybgAL5oOUFRZSrnD99IMFzkB.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Liam Neeson — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3896",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Liam Neeson — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3896",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-7399",
+        "title": "Ben Stiller",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/mRTmPCOOYpkKwvM720RICosFDDl.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Ben Stiller — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "7399",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Ben Stiller — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "7399",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-19292",
+        "title": "Adam Sandler",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/6hBJPnnC85SHNQdrkWWlFkABeu4.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Adam Sandler — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "19292",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Adam Sandler — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "19292",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-2524",
+        "title": "Tom Hardy",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/fDSwNMte8meSCyvYxW6RUmHlHfA.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Tom Hardy — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2524",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Tom Hardy — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2524",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-30614",
+        "title": "Ryan Gosling",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/4X1wJo5xHm3YICPWZqVCPgLBEJ7.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Ryan Gosling — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "30614",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Ryan Gosling — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "30614",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-131",
+        "title": "Jake Gyllenhaal",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/j2Yahha9C0zN5DRaTDzYA7WtdOT.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Jake Gyllenhaal — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "131",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Jake Gyllenhaal — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "131",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-10297",
+        "title": "Matthew McConaughey",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/zYFfzhwCqoziaI9JbEwzVCJ5LzX.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Matthew McConaughey — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "10297",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Matthew McConaughey — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "10297",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-2037",
+        "title": "Cillian Murphy",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/pRH0jAFfJuBIicxKXGMugjvDWWV.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Cillian Murphy — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2037",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Cillian Murphy — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "2037",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-11288",
+        "title": "Robert Pattinson",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/ewjMaXKnh5r95iFs97MwbykEU1Z.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Robert Pattinson — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "11288",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Robert Pattinson — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "11288",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-1190668",
+        "title": "Timothée Chalamet",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/98pz2MH2JT7Yw0sUJGrA5Oqtbo8.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Timothée Chalamet — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1190668",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Timothée Chalamet — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1190668",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-m2-1136406",
+        "title": "Tom Holland",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/xKBAaPIa1c7tzZD3Y0MhBLv4hPE.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Tom Holland — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1136406",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Tom Holland — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1136406",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "col-world-action-stars",
+    "title": "Dünya Yıldızları & Aksiyon İkonları",
+    "backdropImageUrl": null,
+    "pinToTop": false,
+    "viewMode": "TABBED_GRID",
+    "showAllTab": false,
+    "folders": [
+      {
+        "id": "actor-wld-15135",
+        "title": "Alain Delon",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/gyssgseERYmw7qRvbZbVbtI4yXL.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Alain Delon — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "15135",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Alain Delon — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "15135",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wld-3783",
+        "title": "Brigitte Bardot",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/vqYOnEZyA3AO7sx3SxIFWYrggQJ.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Brigitte Bardot — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3783",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Brigitte Bardot — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3783",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wld-16757",
+        "title": "Sophia Loren",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/lxhkn933v8EuBHvfTWSS5SQQnJ4.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Sophia Loren — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "16757",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Sophia Loren — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "16757",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wld-1003",
+        "title": "Jean Reno",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/mw0EZJYz3kiFq9fNxsML773gotF.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Jean Reno — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1003",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Jean Reno — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1003",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wld-1925",
+        "title": "Vincent Cassel",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/KxzpJXyzVnqfouInWLypAND0gL.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Vincent Cassel — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1925",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Vincent Cassel — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1925",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wld-8293",
+        "title": "Marion Cotillard",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/l4nlpTeRqdihBQisr0VG0eIF719.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Marion Cotillard — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "8293",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Marion Cotillard — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "8293",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wld-10912",
+        "title": "Eva Green",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/uCbQb7uk1dnLIcz194cxQ59kpSH.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Eva Green — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "10912",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Eva Green — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "10912",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wld-1019",
+        "title": "Mads Mikkelsen",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/oN0dzSuDjtreS0byvXOvMZBJGXD.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Mads Mikkelsen — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1019",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Mads Mikkelsen — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "1019",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wld-3810",
+        "title": "Javier Bardem",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/grBOK7Ep09JBE3H5LyV5JaZZ1XZ.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Javier Bardem — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3810",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Javier Bardem — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3810",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wld-3131",
+        "title": "Antonio Banderas",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/5I8w6M1usUvSauofDcmPVM7tTHB.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Antonio Banderas — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3131",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Antonio Banderas — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "3131",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wld-27319",
+        "title": "Christoph Waltz",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/qZHn8SGLVM6BruuObQ7zWI1jbRd.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Christoph Waltz — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "27319",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Christoph Waltz — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "27319",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wld-12835",
+        "title": "Vin Diesel",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/dZ0aCQV3Zoudk0L3QAlBPHz5HrR.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Vin Diesel — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "12835",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Vin Diesel — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "12835",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wld-18918",
+        "title": "Dwayne Johnson",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/xNHtNaVNnAOnG2xsFcxJsVIMUds.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Dwayne Johnson — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "18918",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Dwayne Johnson — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "18918",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wld-819",
+        "title": "Edward Norton",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/pE0vRUD6FHDowEV6ikDEeFC7N4t.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Edward Norton — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "819",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Edward Norton — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "819",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "actor-wld-5293",
+        "title": "Willem Dafoe",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/tW2W7Y4JaDtIxZdsv105AdoRJkK.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Willem Dafoe — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "5293",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Willem Dafoe — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCast": "5293",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "col-directors-masters",
+    "title": "Modern & Kült Yönetmenler",
+    "backdropImageUrl": null,
+    "pinToTop": false,
+    "viewMode": "TABBED_GRID",
+    "showAllTab": false,
+    "folders": [
+      {
+        "id": "director-525",
+        "title": "Christopher Nolan",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/xuAIuYSmsUzKlUMBFGVZaWsY3DZ.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Christopher Nolan — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "525",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Christopher Nolan — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "525",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "director-138",
+        "title": "Quentin Tarantino",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/kQtMm80lFzJFgVj2DR33xFPETX8.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Quentin Tarantino — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "138",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Quentin Tarantino — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "138",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "director-137427",
+        "title": "Denis Villeneuve",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/433lXlkdMGXzrpwnKM4Ul1sln15.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Denis Villeneuve — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "137427",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Denis Villeneuve — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "137427",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "director-7467",
+        "title": "David Fincher",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/poWPf0OMlNbubTpM2SX1rfHk9aO.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "David Fincher — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "7467",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "David Fincher — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "7467",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "director-1032",
+        "title": "Martin Scorsese",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/9U9Y5GQuWX3EZy39B8nkk4NY01S.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Martin Scorsese — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "1032",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Martin Scorsese — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "1032",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "director-488",
+        "title": "Steven Spielberg",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/tZxcg19YQ3e8fJ0pOs7hjlnmmr6.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Steven Spielberg — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "488",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Steven Spielberg — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "488",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "director-2710",
+        "title": "James Cameron",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/9NAZnTjBQ9WcXAQEzZpKy4vdQto.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "James Cameron — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "2710",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "James Cameron — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "2710",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "director-578",
+        "title": "Ridley Scott",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/zABJmN9opmqD4orWl3KSdCaSo7Q.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Ridley Scott — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "578",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Ridley Scott — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "578",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "director-108",
+        "title": "Peter Jackson",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/bNc908d59Ba8VDNr4eCcm4G1cR.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Peter Jackson — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "108",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Peter Jackson — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "108",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "director-956",
+        "title": "Guy Ritchie",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/yFT0VyIelI9aegZrsAwOG5iVP4v.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Guy Ritchie — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "956",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Guy Ritchie — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "956",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "director-240",
+        "title": "Stanley Kubrick",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/osE39XteDT85B6sML8uTXFFv1sb.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Stanley Kubrick — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "240",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Stanley Kubrick — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "240",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "director-2636",
+        "title": "Alfred Hitchcock",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/aKu99RyqE6Hoxu3d65YPqqG1fvW.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Alfred Hitchcock — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "2636",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Alfred Hitchcock — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "2636",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "director-1776",
+        "title": "Francis Ford Coppola",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/2576qoW8l9Z1nKGM10ar60aIwUu.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Francis Ford Coppola — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "1776",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Francis Ford Coppola — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "1776",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "director-4385",
+        "title": "Sergio Leone",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/ouhjt9KugzhWtdEyBPipihB3ic8.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Sergio Leone — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "4385",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Sergio Leone — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "4385",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      },
+      {
+        "id": "director-608",
+        "title": "Hayao Miyazaki",
+        "hideTitle": false,
+        "focusGifEnabled": false,
+        "tileShape": "SQUARE",
+        "coverImageUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/ouhjt9KugzhWtdEyBPipihB3ic8.jpg",
+        "heroBackdropUrl": null,
+        "catalogSources": [],
+        "sources": [
+          {
+            "title": "Hayao Miyazaki — Popüler & Güncel",
+            "sortBy": "popularity.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "608",
+              "voteCountGte": 100,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          },
+          {
+            "title": "Hayao Miyazaki — En Yüksek Puanlılar",
+            "sortBy": "vote_average.desc",
+            "tmdbId": null,
+            "filters": {
+              "withCrew": "608",
+              "voteCountGte": 300,
+              "withoutGenres": "99"
+            },
+            "provider": "tmdb",
+            "mediaType": "MOVIE",
+            "tmdbSourceType": "DISCOVER"
+          }
+        ]
+      }
+    ]
+  }
+]
