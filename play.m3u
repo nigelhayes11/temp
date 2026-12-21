@@ -1,19 +1,85 @@
 #EXTM3U
-#EXTINF:-1 tvg-chno="1" tvg-id="Live.Event.us" tvg-name="[Finland Liiga] TPS vs Karpat | FI (PLAY)" tvg-logo="" group-title="Live Events",[Finland Liiga] TPS vs Karpat | FI (PLAY)
+#EXTINF:-1 tvg-chno="1" tvg-id="Live.Event.us" tvg-name="[England Premier League] Chelsea vs Aston Villa | EN (PLAY)" tvg-logo="" group-title="Live Events",[England Premier League] Chelsea vs Aston Villa | EN (PLAY)
 #EXTVLCOPT:http-referrer=https://vertex.st/
 #EXTVLCOPT:http-origin=https://vertex.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=f95837b960746ac94cf68110411e25c4%2Findex.m3u8&e=1797852165&sig=8nKfSYVVS1ugqvDcS1xL26q6pBDMfEybFs1BQAQN4zM&v=1797850365-5195
+https://hls.lshls.st/secure_hls.php?path=550c2debe1b5d60f7c00801422ff9c2e%2Findex.m3u8&e=1797871266&sig=HOQxIHEXLWnSw7X4pnnb9B-b8a1wvFQ1U3RRHhDu5e0&v=1797869466-9123
 
-#EXTINF:-1 tvg-chno="2" tvg-id="Live.Event.us" tvg-name="[Saudi Arabia Pro League] Al Riyadh vs Al Hilal | EN (PLAY)" tvg-logo="" group-title="Live Events",[Saudi Arabia Pro League] Al Riyadh vs Al Hilal | EN (PLAY)
+#EXTINF:-1 tvg-chno="2" tvg-id="Live.Event.us" tvg-name="[Portugal Primeira Liga] Rio Ave vs Benfica | PT (PLAY)" tvg-logo="" group-title="Live Events",[Portugal Primeira Liga] Rio Ave vs Benfica | PT (PLAY)
 #EXTVLCOPT:http-referrer=https://vertex.st/
 #EXTVLCOPT:http-origin=https://vertex.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=c0848baa0fff7dcc32acb6e770f6cfc4%2Findex.m3u8&e=1797852165&sig=rzvLlJXE0AbYGGVJxViNgHrODGEXfMG1WwWgd29O5J8&v=1797850365-6161
+https://hls.lshls.st/secure_hls.php?path=452e62197617eee2172de9c2a1c7e936%2Findex.m3u8&e=1797871266&sig=GPUiuRZXNbbXiP_tfnsnoxf9YeqAHpZTWCxnCSeT6rM&v=1797869466-3475
 
-#EXTINF:-1 tvg-chno="3" tvg-id="Live.Event.us" tvg-name="[Finland Liiga] Sport vs Tappara | FI (PLAY)" tvg-logo="" group-title="Live Events",[Finland Liiga] Sport vs Tappara | FI (PLAY)
+#EXTINF:-1 tvg-chno="3" tvg-id="Live.Event.us" tvg-name="[England Premier League] Chelsea vs Aston Villa | DE (PLAY)" tvg-logo="" group-title="Live Events",[England Premier League] Chelsea vs Aston Villa | DE (PLAY)
 #EXTVLCOPT:http-referrer=https://vertex.st/
 #EXTVLCOPT:http-origin=https://vertex.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=3cd25b0b3db256d838549b42bc24f198%2Findex.m3u8&e=1797852165&sig=muJIZhiy7BmxG1SrKB-8T2tKA6-5KLL4nccEJvWHsXs&v=1797850365-5992
+https://hls.lshls.st/secure_hls.php?path=7bb9c8db145ddbf8b75a8f98223221b4%2Findex.m3u8&e=1797871266&sig=4Y9ndoJ9TND566E8voeWvPb5Ss-larQ4k3Ht7HDi2oY&v=1797869466-1158
+
+#EXTINF:-1 tvg-chno="4" tvg-id="Live.Event.us" tvg-name="[NHL] Washington Capitals vs Toronto Maple Leafs | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Washington Capitals vs Toronto Maple Leafs | CA (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=9ae3de4b40a6ecfdd03fc90be82c4535%2Findex.m3u8&e=1797871266&sig=Fu3vQ499OyZ_qEm77YzfzqMJ4nKZJoP0zONPQpFHov4&v=1797869466-4449
+
+#EXTINF:-1 tvg-chno="5" tvg-id="Live.Event.us" tvg-name="[Portugal Primeira Liga] Famalicao vs Porto | PT (PLAY)" tvg-logo="" group-title="Live Events",[Portugal Primeira Liga] Famalicao vs Porto | PT (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=452e62197617eee2172de9c2a1c7e936%2Findex.m3u8&e=1797871268&sig=IU28h7uwVp95oMTKDqXo0GQkY6P3ddcI0Vlz6IV6qTE&v=1797869468-4083
+
+#EXTINF:-1 tvg-chno="6" tvg-id="Live.Event.us" tvg-name="[Norway Eliteserien] HamKam vs Kongsvinger | NO (PLAY)" tvg-logo="" group-title="Live Events",[Norway Eliteserien] HamKam vs Kongsvinger | NO (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=f653d03c61441af6c609634af849e9ea%2Findex.m3u8&e=1797871268&sig=Y7ESIu7FAh0UbkcuGbxdt1vuCgiIfELRM7f4BQpcTu4&v=1797869468-4541
+
+#EXTINF:-1 tvg-chno="7" tvg-id="Live.Event.us" tvg-name="[Finland Liiga] TPS vs Karpat | FI (PLAY)" tvg-logo="" group-title="Live Events",[Finland Liiga] TPS vs Karpat | FI (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=f95837b960746ac94cf68110411e25c4%2Findex.m3u8&e=1797871269&sig=xS16-TvwNENsw62nXrOZ-fIQ_Ll4xoyiuyv14lKpDss&v=1797869469-6822
+
+#EXTINF:-1 tvg-chno="8" tvg-id="Live.Event.us" tvg-name="[Spain Segunda Division] Celta de Vigo II vs Eldense | ES (PLAY)" tvg-logo="" group-title="Live Events",[Spain Segunda Division] Celta de Vigo II vs Eldense | ES (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=6f80381755208b4a64b4a9a1e78e3421%2Findex.m3u8&e=1797871268&sig=jTfjDBGq2rRuMSHW8Aj74HEb2JIGlPW05kd8QZlMbXE&v=1797869468-7796
+
+#EXTINF:-1 tvg-chno="9" tvg-id="Live.Event.us" tvg-name="[Finland Liiga] Sport vs Tappara | FI (PLAY)" tvg-logo="" group-title="Live Events",[Finland Liiga] Sport vs Tappara | FI (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=3cd25b0b3db256d838549b42bc24f198%2Findex.m3u8&e=1797871269&sig=XRBaIR8_2C-LF-7g_BoO9NvlMcGNBAKRCr-lqOyvJjU&v=1797869469-7357
+
+#EXTINF:-1 tvg-chno="10" tvg-id="Live.Event.us" tvg-name="[Switzerland National League] Fribourg vs Langnau Tigers | FI (PLAY)" tvg-logo="" group-title="Live Events",[Switzerland National League] Fribourg vs Langnau Tigers | FI (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=1a4a7f37a94c2ef783e343d07e6aae27%2Findex.m3u8&e=1797871269&sig=C7pv3xztQ18llxuWXVk8OwMBHzu8cL1ascihltW1754&v=1797869469-1150
+
+#EXTINF:-1 tvg-chno="11" tvg-id="Live.Event.us" tvg-name="[Saudi Arabia Pro League] Al Riyadh vs Al Hilal | EN (PLAY)" tvg-logo="" group-title="Live Events",[Saudi Arabia Pro League] Al Riyadh vs Al Hilal | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=c0848baa0fff7dcc32acb6e770f6cfc4%2Findex.m3u8&e=1797871270&sig=hgu5o2c7R93tlT4VskcOY4KnXrvGvSP6srQR_afZWmE&v=1797869470-7622
+
+#EXTINF:-1 tvg-chno="12" tvg-id="Live.Event.us" tvg-name="[Saudi Arabia Pro League] Al Ittihad vs Al Shabab | EN (PLAY)" tvg-logo="" group-title="Live Events",[Saudi Arabia Pro League] Al Ittihad vs Al Shabab | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=c0848baa0fff7dcc32acb6e770f6cfc4%2Findex.m3u8&e=1797871270&sig=hgu5o2c7R93tlT4VskcOY4KnXrvGvSP6srQR_afZWmE&v=1797869470-7757
+
+#EXTINF:-1 tvg-chno="13" tvg-id="Live.Event.us" tvg-name="[Spain La Liga] Athletic Club vs Real Betis | ES (PLAY)" tvg-logo="" group-title="Live Events",[Spain La Liga] Athletic Club vs Real Betis | ES (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=9aba7a810e47b32163183d4d9e92840f%2Findex.m3u8&e=1797871271&sig=4sp5zPRHWvnqp9tc3JXtnfxTrihiN2nhc9vASKkOZ-E&v=1797869471-4091
+
+#EXTINF:-1 tvg-chno="14" tvg-id="Live.Event.us" tvg-name="[Turkey Super Lig] Trabzonspor vs Kocaelispor | TR (PLAY)" tvg-logo="" group-title="Live Events",[Turkey Super Lig] Trabzonspor vs Kocaelispor | TR (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=c39a7e658e9c50b484d2e841aebb3181%2Findex.m3u8&e=1797871271&sig=6tUniutPray8jzKMPUXHhyw36BWllvUHrGFdwPAsUN4&v=1797869471-1907
 
