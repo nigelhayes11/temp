@@ -1,4 +1,5 @@
 import asyncio
+import re
 from urllib.parse import urljoin
 from playwright.async_api import async_playwright
 
@@ -9,7 +10,7 @@ USER_AGENT = (
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 )
 CONCURRENCY = 10
-MAX_CHANNELS = 50  # En fazla 50 secili spor kanali tarar (20 saniyede biter)
+MAX_CHANNELS = 60
 
 ALLOW_KEYWORDS = (
     "bein", "s sport", "tivibu", "trt spor", "exxen", "tabii",
@@ -19,7 +20,8 @@ ALLOW_KEYWORDS = (
 
 SKIP_KEYWORDS = (
     "schedule", "replays", "channels list", "multi view", "movies",
-    "porn", "embed", "telegram", "discord", "chat", "backup", "http", "not 24/7"
+    "porn", "embed", "telegram", "discord", "chat", "backup", "http",
+    "not 24/7", "gourmet", "series", "novelas", "drama"
 )
 
 async def get_channels(page) -> list[dict]:
@@ -38,6 +40,10 @@ async def get_channels(page) -> list[dict]:
         if not href or len(name) < 3:
             continue
 
+        # IPTV-org'un olu (1080p)/(720p) etiketli kanallarini ele, sadece gercek DLHD kanallarini al
+        if re.search(r"\(\d+p\)", name, re.I):
+            continue
+
         low = name.lower()
         if any(s in low for s in SKIP_KEYWORDS):
             continue
@@ -51,7 +57,7 @@ async def get_channels(page) -> list[dict]:
             if len(channels) >= MAX_CHANNELS:
                 break
 
-    print(f"🎯 Toplam {len(channels)} seçili spor kanalı bulundu.", flush=True)
+    print(f"🎯 Toplam {len(channels)} gerçek DaddyLive spor kanalı bulundu.", flush=True)
     return channels
 
 async def check_channel(sem, context, ch: dict) -> dict | None:
