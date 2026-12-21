@@ -15,7 +15,7 @@ log = logging.getLogger("XYZ")
 
 # ================= CONFIG =================
 TAG = "XYZ"
-BASE_URL = "https://xyzstreams.st/"
+BASE_URL = "https://xyzstreams.st"
 OUT_M3U = "xyz.m3u"
 
 USER_AGENT = (
@@ -32,11 +32,14 @@ SPORTS = [
     "NFL",
 ]
 
-SPORT_URLS = {sport: urljoin(BASE_URL, sport.lower()) for sport in SPORTS}
+SPORT_URLS = {
+    sport: (BASE_URL if sport == "MLB" else urljoin(BASE_URL, sport.lower()))
+    for sport in SPORTS
+}
 
 API_URLS = [
     urljoin(
-        "https://site.api.espn.com/apis/site/v2/sports/", f"{sport}/scoreboard"
+        "https://espn.com", f"{sport}/scoreboard"
     )
     for sport in [
         "baseball/mlb",
@@ -143,7 +146,9 @@ async def get_events() -> dict[str, dict[str, Any]]:
     now = datetime.now(timezone.utc)
     events = {}
 
-    async with httpx.AsyncClient(timeout=20.0, follow_redirects=True) as client:
+    async with httpx.AsyncClient(
+        timeout=20.0, follow_redirects=True, verify=False
+    ) as client:
         log.info("Fetching ESPN schedule and sports channel maps...")
         api_data, sports_map = await asyncio.gather(
             fetch_espn_schedule(client, now),
@@ -186,6 +191,7 @@ def generate_m3u_file(events_data: dict[str, dict[str, Any]]) -> None:
         return
 
     lines = ["#EXTM3U"]
+    origin = BASE_URL.rstrip("/")
     for idx, (event_name, info) in enumerate(events_data.items(), start=1):
         source_url = info["source"]
         sport = info.get("sport", "Live Events")
@@ -198,7 +204,7 @@ def generate_m3u_file(events_data: dict[str, dict[str, Any]]) -> None:
             f'group-title="{sport}",{event_name}'
         )
         lines.append(f"#EXTVLCOPT:http-referrer={BASE_URL}")
-        lines.append(f"#EXTVLCOPT:http-origin={BASE_URL}")
+        lines.append(f"#EXTVLCOPT:http-origin={origin}")
         lines.append(f"#EXTVLCOPT:http-user-agent={USER_AGENT}")
         lines.append(source_url)
 
