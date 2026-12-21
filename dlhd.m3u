@@ -1,9 +1,5 @@
 #EXTM3U
-#EXTINF:-1 tvg-name="beIN 4K (2160p)" group-title="📺 SPOR KANALLARI",📺 beIN 4K (2160p)
-#EXTVLCOPT:http-referrer=https://daddylive.day/beIN-4K-2160p&source=list9-10f
+#EXTINF:-1 tvg-name="beIN Sport 1 EN" group-title="📺 SPOR KANALLARI",📺 beIN Sport 1 EN
+#EXTVLCOPT:http-referrer=https://matchora.st/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_4k_hdr/index.m3u8
-#EXTINF:-1 tvg-name="beIN Gourmet (720p)" group-title="📺 SPOR KANALLARI",📺 beIN Gourmet (720p)
-#EXTVLCOPT:http-referrer=https://daddylive.day/beIN-Gourmet-720p&source=list9-10f
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_gourmet_hd/index.m3u8
+https://edge.redoboj.cyou/hls/49226/index.m3u8?t=NDkyMjZ8MTc5Nzg0Nzk2OHx8fHxjOTc3OGFhMQ.Sh4FhkoPHYCrIUaaUYuMEb6aw6y6AH4JHdXj35gOkE4
