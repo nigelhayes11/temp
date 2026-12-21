@@ -203,7 +203,7 @@ def generate_m3u_file(events_data: dict[str, dict[str, Any]]) -> None:
             f'tvg-name="{event_name}" tvg-logo="{logo}" '
             f'group-title="{sport}",{event_name}'
         )
-        lines.append(f"#EXTVLCOPT:http-referrer={BASE_URL}")
+        lines.append(f"#EXTVLCOPT:http-referrer={BASE_URL}/")
         lines.append(f"#EXTVLCOPT:http-origin={origin}")
         lines.append(f"#EXTVLCOPT:http-user-agent={USER_AGENT}")
         lines.append(source_url)
