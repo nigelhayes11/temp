@@ -9,20 +9,16 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 )
-CONCURRENCY = 20
+CONCURRENCY = 8
 MAX_LINKS_PER_EVENT = 4
 INCLUDE_TV_CHANNELS = True
 
+# Sadece net spor kanallarini eslestirir (40-50 kanal ile sinirli tutar)
 TV_ALLOW_KEYWORDS = (
-    # Türk & Ortadoğu
-    "bein", "s sport", "tivibu", "trt spor", "trt 1", "exxen", "tabii", "ssc", "abu dhabi sport",
-    # Yunanistan (Cosmote & Novasports)
-    "cosmote", "novasports",
-    # Almanya (Sky Bundesliga & DAZN DE)
-    "sky sport", "bundesliga", "dazn", "sportdigital",
-    # İngiltere & ABD (NBA & Premier Lig)
-    "tnt sport", "espn", "nba", "eurosport", "arena sport", "premier sport",
-    "cbs sport", "fox sport", "tsn", "sportsnet", "tnt"
+    "bein sport", "s sport", "tivibu spor", "trt spor", "exxen", "tabii",
+    "cosmote sport", "novasports",
+    "sky sport", "bundesliga", "dazn",
+    "tnt sport", "espn", "nba tv", "eurosport", "arena sport", "premier sport"
 )
 
 TARGET_SPORTS = {
@@ -42,7 +38,7 @@ async def collect_schedule_events(page) -> list[dict]:
 
     print(f"📡 Maç takvimi taranıyor: {BASE_URL}")
     await page.goto(BASE_URL, timeout=25000, wait_until="domcontentloaded")
-    await page.wait_for_timeout(2000)
+    await page.wait_for_timeout(2500)
 
     try:
         live_btn = page.locator("button:has-text('Live Events'), a:has-text('Live Events')").first
@@ -105,7 +101,7 @@ async def collect_tv_channels(page) -> list[dict]:
 
     try:
         await page.goto(ch_list_url, timeout=25000, wait_until="domcontentloaded")
-        await page.wait_for_timeout(2000)
+        await page.wait_for_timeout(2500)
 
         links = await page.query_selector_all("a[href]")
         for el in links:
@@ -158,13 +154,13 @@ async def extract_multi_streams(semaphore, context, item: dict) -> list[dict]:
         page.on("request", on_request)
 
         try:
-            await page.goto(item["url"], timeout=15000, wait_until="domcontentloaded")
-            await page.wait_for_timeout(1500)
+            await page.goto(item["url"], timeout=20000, wait_until="domcontentloaded")
+            await page.wait_for_timeout(2000)
 
-            for _ in range(4):
+            for _ in range(6):
                 if current_m3u8:
                     break
-                await page.wait_for_timeout(400)
+                await page.wait_for_timeout(500)
 
             if current_m3u8:
                 seen_m3u8.add(current_m3u8)
@@ -183,10 +179,10 @@ async def extract_multi_streams(semaphore, context, item: dict) -> list[dict]:
                     current_m3u8 = None
                     try:
                         await btn.click(force=True, timeout=1500)
-                        for _ in range(4):
+                        for _ in range(6):
                             if current_m3u8:
                                 break
-                            await page.wait_for_timeout(400)
+                            await page.wait_for_timeout(500)
 
                         if current_m3u8 and current_m3u8 not in seen_m3u8:
                             seen_m3u8.add(current_m3u8)
@@ -197,6 +193,8 @@ async def extract_multi_streams(semaphore, context, item: dict) -> list[dict]:
             total = len(found_streams)
             if total > 0:
                 print(f"✅ [{item['sport'].upper()}] {item['title']} -> {total} kaynak")
+            else:
+                print(f"⏳ Akış yok: {item['title']}")
 
             formatted = []
             for idx, st in enumerate(found_streams, start=1):
@@ -237,7 +235,7 @@ async def main():
         context = await browser.new_context(user_agent=USER_AGENT)
 
         await context.route(
-            "**/*.{png,jpg,jpeg,gif,webp,woff,woff2,css}",
+            "**/*.{png,jpg,jpeg,gif,webp,woff,woff2}",
             lambda route: route.abort(),
         )
 
@@ -257,7 +255,7 @@ async def main():
             await browser.close()
             return
 
-        print(f"\n🔍 Toplam {len(events)} canlı maç ve {len(tv_channels)} seçili TV kanalı hızlı taranıyor...\n")
+        print(f"\n🔍 Toplam {len(events)} canlı maç ve {len(tv_channels)} seçili TV kanalı taranıyor...\n")
         semaphore = asyncio.Semaphore(CONCURRENCY)
         tasks = [extract_multi_streams(semaphore, context, item) for item in all_items]
         results = await asyncio.gather(*tasks)
