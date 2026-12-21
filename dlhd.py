@@ -9,8 +9,8 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 )
-CONCURRENCY = 10
-MAX_CHANNELS = 60
+CONCURRENCY = 12
+MAX_CHANNELS = 80
 
 ALLOW_KEYWORDS = (
     "bein", "s sport", "tivibu", "trt spor", "exxen", "tabii",
@@ -40,7 +40,6 @@ async def get_channels(page) -> list[dict]:
         if not href or len(name) < 3:
             continue
 
-        # IPTV-org'un olu (1080p)/(720p) etiketli kanallarini ele, sadece gercek DLHD kanallarini al
         if re.search(r"\(\d+p\)", name, re.I):
             continue
 
@@ -57,7 +56,7 @@ async def get_channels(page) -> list[dict]:
             if len(channels) >= MAX_CHANNELS:
                 break
 
-    print(f"🎯 Toplam {len(channels)} gerçek DaddyLive spor kanalı bulundu.", flush=True)
+    print(f"🎯 Toplam {len(channels)} spor kanalı adayı bulundu.", flush=True)
     return channels
 
 async def check_channel(sem, context, ch: dict) -> dict | None:
@@ -68,9 +67,12 @@ async def check_channel(sem, context, ch: dict) -> dict | None:
 
         def on_req(req):
             nonlocal m3u8_url, referer
-            if ".m3u8" in req.url.lower() and not m3u8_url:
-                m3u8_url = req.url
-                referer = req.headers.get("referer") or page.url
+            u = req.url.lower()
+            # Bozuk tiktokcdn / matchora / redoboj akislarini ele, sadece calisan DLHD sunucularini al
+            if ".m3u8" in u and not any(bad in u for bad in ("tiktokcdn", "redoboj", "stat", "ads")):
+                if not m3u8_url:
+                    m3u8_url = req.url
+                    referer = req.headers.get("referer") or page.url
 
         page.on("request", on_req)
         try:
@@ -80,8 +82,8 @@ async def check_channel(sem, context, ch: dict) -> dict | None:
                     break
                 await page.wait_for_timeout(500)
 
-            if m3u8_url:
-                print(f"✅ Çalışıyor: {ch['name']}", flush=True)
+            if m3u8_url and "matchora" not in referer.lower():
+                print(f"✅ Çalışıyor: {ch['name']} -> {m3u8_url.split('/')[2]}", flush=True)
                 return {"name": ch["name"], "url": m3u8_url, "referer": referer}
             return None
         except Exception:
@@ -109,12 +111,12 @@ async def main():
         with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
             f.write("#EXTM3U\n")
             for v in valid:
-                f.write(f'#EXTINF:-1 tvg-name="{v["name"]}" group-title="📺 SPOR KANALLARI",📺 {v["name"]}\n')
+                f.write(f'#EXTINF:-1 tvg-name="{v["name"]}" group-title="📺 DADDYLIVE SPOR",📺 {v["name"]}\n')
                 f.write(f'#EXTVLCOPT:http-referrer={v["referer"]}\n')
                 f.write(f"#EXTVLCOPT:http-user-agent={USER_AGENT}\n")
                 f.write(f'{v["url"]}\n')
 
-        print(f"\n🎉 Bitti! {len(valid)} çalışan kanal '{OUTPUT_FILE}' dosyasına kaydedildi.", flush=True)
+        print(f"\n🎉 Bitti! {len(valid)} çalışan DaddyLive kanalı '{OUTPUT_FILE}' dosyasına kaydedildi.", flush=True)
         await browser.close()
 
 if __name__ == "__main__":
