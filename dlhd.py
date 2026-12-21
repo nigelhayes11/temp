@@ -9,7 +9,7 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 )
-CONCURRENCY = 5
+CONCURRENCY = 10
 MAX_LINKS_PER_EVENT = 4
 INCLUDE_TV_CHANNELS = True
 
@@ -17,6 +17,12 @@ TARGET_SPORTS = {
     "soccer": {"group": "⚽ CANLI FUTBOL", "emoji": "⚽"},
     "basketball": {"group": "🏀 NBA & BASKETBOL", "emoji": "🏀"},
 }
+
+SKIP_KEYWORDS = (
+    "schedule", "replays", "channels list", "multi view", "movies",
+    "porn", "embed", "telegram", "discord", "chat", "backup links",
+    "daddylive.at", "warflix.cv", "http"
+)
 
 
 async def collect_schedule_events(page) -> list[dict]:
@@ -26,6 +32,14 @@ async def collect_schedule_events(page) -> list[dict]:
     print(f"📡 Maç takvimi taranıyor: {BASE_URL}")
     await page.goto(BASE_URL, timeout=30000, wait_until="domcontentloaded")
     await page.wait_for_timeout(3000)
+
+    try:
+        live_btn = page.locator("button:has-text('Live Events'), a:has-text('Live Events')").first
+        if await live_btn.count():
+            await live_btn.click(force=True)
+            await page.wait_for_timeout(2000)
+    except Exception:
+        pass
 
     links = await page.query_selector_all("a[href]")
     for el in links:
@@ -76,16 +90,8 @@ async def collect_tv_channels(page) -> list[dict]:
     channels = []
     seen_urls = set()
 
-    channels_link = page.locator("a:has-text('Channels List')").first
-    if not await channels_link.count():
-        return channels
-
-    href = await channels_link.get_attribute("href")
-    if not href:
-        return channels
-
-    ch_list_url = urljoin(f"{BASE_URL}/", href)
-    print(f"📺 TV Kanal listesi taranıyor: {ch_list_url}")
+    ch_list_url = urljoin(f"{BASE_URL}/", "channel")
+    print(f"📺 Tüm TV kanalları taranıyor: {ch_list_url}")
 
     try:
         await page.goto(ch_list_url, timeout=30000, wait_until="domcontentloaded")
@@ -97,7 +103,9 @@ async def collect_tv_channels(page) -> list[dict]:
             name = " ".join((await el.inner_text()).split())
             if not href or not name or len(name) < 2:
                 continue
-            if any(x in name.lower() for x in ("schedule", "replays", "channels list", "multi view", "movies", "porn", "embed", "telegram", "discord")):
+
+            lower_name = name.lower()
+            if any(x in lower_name for x in SKIP_KEYWORDS):
                 continue
 
             full_url = urljoin(f"{BASE_URL}/", href)
@@ -231,7 +239,6 @@ async def main():
         tv_channels = []
         if INCLUDE_TV_CHANNELS:
             tv_channels = await collect_tv_channels(page)
-            tv_channels = tv_channels[:40]
 
         await page.close()
 
@@ -255,3 +262,5 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+
+
