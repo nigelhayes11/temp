@@ -1,12 +1,11 @@
-name: DLHD M3U Guncelle
+name: DLHD Spor M3U
 
 on:
   workflow_dispatch:
   schedule:
-    # Türkiye saatiyle 02:30, 04:00, 14:00 ve 21:00'de otomatik çalışır
     - cron: '30 23 * * *'
-    - cron: '0 1 * * *'
-    - cron: '0 11 * * *'
+    - cron: '0 2 * * *'
+    - cron: '0 10 * * *'
     - cron: '0 18 * * *'
 
 permissions:
@@ -16,24 +15,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Depoyu indir
-        uses: actions/checkout@v4
-
-      - name: Python kur
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Bagimliliklari ve Playwright yukle
-        run: |
+      - run: |
           pip install playwright
           playwright install chromium --with-deps
-
-      - name: Betigi calistir
-        run: python dlhd.py
-
-      - name: M3U dosyasini kaydet
-        run: |
+      - run: python -u dlhd.py
+      - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add dlhd.m3u
