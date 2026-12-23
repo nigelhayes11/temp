@@ -1,7 +1,25 @@
 #EXTM3U
-#EXTINF:-1 tvg-chno="1" tvg-id="Live.Event.us" tvg-name="[Greece Greek Cup] Aris vs Niki Volos | GR (PLAY)" tvg-logo="" group-title="Live Events",[Greece Greek Cup] Aris vs Niki Volos | GR (PLAY)
+#EXTINF:-1 tvg-chno="1" tvg-id="Live.Event.us" tvg-name="[Euroleague] Dubai vs Panathinaikos | DE (PLAY)" tvg-logo="" group-title="Live Events",[Euroleague] Dubai vs Panathinaikos | DE (PLAY)
 #EXTVLCOPT:http-referrer=https://vertex.st/
 #EXTVLCOPT:http-origin=https://vertex.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=fc963018a78bfccd5d66958ff06fe9e0%2Findex.m3u8&e=1798020798&sig=TT3lI92KsU2vchCCNgXD_AOT-rjUiEg_ecM6-q5qtVU&v=1798018998-8142
+https://hls.lshls.st/secure_hls.php?path=7bb9c8db145ddbf8b75a8f98223221b4%2Findex.m3u8&e=1798028370&sig=a5X_zar3AKuZ4VZfSSHGx9BbXqhjIV_dceMm8b7cVcU&v=1798026570-4514
+
+#EXTINF:-1 tvg-chno="2" tvg-id="Live.Event.us" tvg-name="[Greece Greek Cup] Aris vs Niki Volos | GR (PLAY)" tvg-logo="" group-title="Live Events",[Greece Greek Cup] Aris vs Niki Volos | GR (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=fc963018a78bfccd5d66958ff06fe9e0%2Findex.m3u8&e=1798028370&sig=F_gTS_9JqJVhgdMl-4TTLLjUbWTq2cuKa4kGp0cBM3A&v=1798026570-9528
+
+#EXTINF:-1 tvg-chno="3" tvg-id="Live.Event.us" tvg-name="[Saudi Arabia Saudi Super Cup] Al-Ahli vs Al Nassr | EN (PLAY)" tvg-logo="" group-title="Live Events",[Saudi Arabia Saudi Super Cup] Al-Ahli vs Al Nassr | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=c0848baa0fff7dcc32acb6e770f6cfc4%2Findex.m3u8&e=1798028370&sig=2IiAxp1tpfJidwkZm_SLsSrypUDVwFMy0oAnVCVZwjU&v=1798026570-3597
+
+#EXTINF:-1 tvg-chno="4" tvg-id="Live.Event.us" tvg-name="[Greece Greek Cup] PAOK vs Larissa | GR (PLAY)" tvg-logo="" group-title="Live Events",[Greece Greek Cup] PAOK vs Larissa | GR (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=fc963018a78bfccd5d66958ff06fe9e0%2Findex.m3u8&e=1798028370&sig=F_gTS_9JqJVhgdMl-4TTLLjUbWTq2cuKa4kGp0cBM3A&v=1798026570-7265
 
