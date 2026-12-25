@@ -1,7 +1,31 @@
 #EXTM3U
-#EXTINF:-1 tvg-chno="1" tvg-id="Live.Event.us" tvg-name="[Turkey Super Lig] Trabzonspor vs Bahcesehir Kol. | TR (PLAY)" tvg-logo="" group-title="Live Events",[Turkey Super Lig] Trabzonspor vs Bahcesehir Kol. | TR (PLAY)
+#EXTINF:-1 tvg-chno="1" tvg-id="Live.Event.us" tvg-name="[NBA] San Antonio Spurs vs New York Knicks | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] San Antonio Spurs vs New York Knicks | EN (PLAY)
 #EXTVLCOPT:http-referrer=https://vertex.st/
 #EXTVLCOPT:http-origin=https://vertex.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=c39a7e658e9c50b484d2e841aebb3181%2Findex.m3u8&e=1798194725&sig=1QSaFZtKhRgTairNDKb5BhYsel1_njQ_dh-ICdRULbA&v=1798192925-8163
+https://hls.lshls.st/secure_hls.php?path=f0e34dbfd8cd7a28da4a9cf3ad4b0fd3%2Findex.m3u8&e=1798216125&sig=ga2p9UX8G3k_6lj4jqoS4XI0UwS2Nx2R6HAL3Eqew6Y&v=1798214325-1920
+
+#EXTINF:-1 tvg-chno="2" tvg-id="Live.Event.us" tvg-name="[NFL] Buffalo Bills vs Denver Broncos | EN (PLAY)" tvg-logo="" group-title="Live Events",[NFL] Buffalo Bills vs Denver Broncos | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=9ae3de4b40a6ecfdd03fc90be82c4535%2Findex.m3u8&e=1798216125&sig=cQXtkkNeA0cJq0cz4WCgT8qYq7oasZ7Xv5OV2JqCZ8k&v=1798214325-8175
+
+#EXTINF:-1 tvg-chno="3" tvg-id="Live.Event.us" tvg-name="[NFL] Houston Texans vs Philadelphia Eagles | EN (PLAY)" tvg-logo="" group-title="Live Events",[NFL] Houston Texans vs Philadelphia Eagles | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=9ae3de4b40a6ecfdd03fc90be82c4535%2Findex.m3u8&e=1798216125&sig=cQXtkkNeA0cJq0cz4WCgT8qYq7oasZ7Xv5OV2JqCZ8k&v=1798214325-8501
+
+#EXTINF:-1 tvg-chno="4" tvg-id="Live.Event.us" tvg-name="[NBA] Miami Heat vs Boston Celtics | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] Miami Heat vs Boston Celtics | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=efcf0daf38c7d00d886c3002cea356e1%2Findex.m3u8&e=1798216126&sig=kQVbUP7mWECHwlskR0N-gWi7ru7jqfQsohU0oIG_3oI&v=1798214326-7467
+
+#EXTINF:-1 tvg-chno="5" tvg-id="Live.Event.us" tvg-name="[Turkey Super Lig] Trabzonspor vs Bahcesehir Kol. | TR (PLAY)" tvg-logo="" group-title="Live Events",[Turkey Super Lig] Trabzonspor vs Bahcesehir Kol. | TR (PLAY)
+#EXTVLCOPT:http-referrer=https://vertex.st/
+#EXTVLCOPT:http-origin=https://vertex.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=c39a7e658e9c50b484d2e841aebb3181%2Findex.m3u8&e=1798216126&sig=5JBK7bSE4jS_DuwKviJzcNz-IVytcfP8-NN2U10qpCg&v=1798214326-6815
 
