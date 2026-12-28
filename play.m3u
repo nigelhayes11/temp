@@ -1,67 +1,7 @@
 #EXTM3U
-#EXTINF:-1 tvg-chno="1" tvg-id="Live.Event.us" tvg-name="[NBA] Portland Trail Blazers vs Detroit Pistons | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] Portland Trail Blazers vs Detroit Pistons | EN (PLAY)
+#EXTINF:-1 tvg-chno="1" tvg-id="Live.Event.us" tvg-name="[Finland Liiga] Kiekko Espoo vs TapparaLiiga | FI (PLAY)" tvg-logo="" group-title="Live Events",[Finland Liiga] Kiekko Espoo vs TapparaLiiga | FI (PLAY)
 #EXTVLCOPT:http-referrer=https://nexa.st/
 #EXTVLCOPT:http-origin=https://nexa.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=1a4e64d8dc4457909cdb26dabbadae3a%2Findex.m3u8&e=1798425135&sig=y9kHuZ_0RYJ03U89MG_gF9XWWCGuzhc8QgU-Il7w05Q&v=1798423335-1068
-
-#EXTINF:-1 tvg-chno="2" tvg-id="Live.Event.us" tvg-name="[NFL] Jacksonville Jaguars vs Dallas Cowboys | EN (PLAY)" tvg-logo="" group-title="Live Events",[NFL] Jacksonville Jaguars vs Dallas Cowboys | EN (PLAY)
-#EXTVLCOPT:http-referrer=https://nexa.st/
-#EXTVLCOPT:http-origin=https://nexa.st
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=f0e34dbfd8cd7a28da4a9cf3ad4b0fd3%2Findex.m3u8&e=1798425135&sig=kRZj21XgprTnQbNesmKbURXH10eoNqjw4wMEg2nk8sU&v=1798423335-6736
-
-#EXTINF:-1 tvg-chno="3" tvg-id="Live.Event.us" tvg-name="[NBA] Indiana Pacers vs Denver Nuggets | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] Indiana Pacers vs Denver Nuggets | EN (PLAY)
-#EXTVLCOPT:http-referrer=https://nexa.st/
-#EXTVLCOPT:http-origin=https://nexa.st
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=634a1c2817f51944e01c462d32db815f%2Findex.m3u8&e=1798425135&sig=utSZmiYY5t2_TTN_lkQyZplf0uWOph8KBTnAfryvkCQ&v=1798423335-4915
-
-#EXTINF:-1 tvg-chno="4" tvg-id="Live.Event.us" tvg-name="[NBA] Atlanta Hawks vs San Antonio Spurs | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] Atlanta Hawks vs San Antonio Spurs | EN (PLAY)
-#EXTVLCOPT:http-referrer=https://nexa.st/
-#EXTVLCOPT:http-origin=https://nexa.st
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=1ff92290efd0ffd2e6948d5d39522456%2Findex.m3u8&e=1798425135&sig=E2IfC0QDhLZNQ-svndn9wN90Qaugv2XyxDKWRrAAU88&v=1798423335-5374
-
-#EXTINF:-1 tvg-chno="5" tvg-id="Live.Event.us" tvg-name="[NBA] Minnesota Timberwolves vs Golden State Warriors | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] Minnesota Timberwolves vs Golden State Warriors | EN (PLAY)
-#EXTVLCOPT:http-referrer=https://nexa.st/
-#EXTVLCOPT:http-origin=https://nexa.st
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=01dcaf29f853f0ca15226bbdb28b5e82%2Findex.m3u8&e=1798425137&sig=vP6RBSP2iGpKr3eqOS3kxEfAtZdc23XTo5s2m4JguFA&v=1798423337-9958
-
-#EXTINF:-1 tvg-chno="6" tvg-id="Live.Event.us" tvg-name="[NBA] Philadelphia 76ers vs Los Angeles Clippers | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] Philadelphia 76ers vs Los Angeles Clippers | EN (PLAY)
-#EXTVLCOPT:http-referrer=https://nexa.st/
-#EXTVLCOPT:http-origin=https://nexa.st
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=550c2debe1b5d60f7c00801422ff9c2e%2Findex.m3u8&e=1798425137&sig=UHSbW8IUbW-Bopd_Tp9d5eBTB0sTB3XordMQXQeYdMU&v=1798423337-6904
-
-#EXTINF:-1 tvg-chno="7" tvg-id="Live.Event.us" tvg-name="[NHL] Dallas Stars vs Montreal Canadiens | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Dallas Stars vs Montreal Canadiens | CA (PLAY)
-#EXTVLCOPT:http-referrer=https://nexa.st/
-#EXTVLCOPT:http-origin=https://nexa.st
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=ab65a2596ab462ff14bdfd6ee1055085%2Findex.m3u8&e=1798425137&sig=vCCbbyUfuThx2re9QWLw21ryd50iiHym3Uu0D1wYvL4&v=1798423337-5752
-
-#EXTINF:-1 tvg-chno="8" tvg-id="Live.Event.us" tvg-name="[NBA] Memphis Grizzlies vs Los Angeles Lakers | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] Memphis Grizzlies vs Los Angeles Lakers | EN (PLAY)
-#EXTVLCOPT:http-referrer=https://nexa.st/
-#EXTVLCOPT:http-origin=https://nexa.st
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=7bb9c8db145ddbf8b75a8f98223221b4%2Findex.m3u8&e=1798425137&sig=oPIvzLwZi9l4S3fdfk369ZpxlXi0ChkSaH7BK822fYE&v=1798423337-2716
-
-#EXTINF:-1 tvg-chno="9" tvg-id="Live.Event.us" tvg-name="[NHL] Boston Bruins vs New Jersey Devils | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Boston Bruins vs New Jersey Devils | CA (PLAY)
-#EXTVLCOPT:http-referrer=https://nexa.st/
-#EXTVLCOPT:http-origin=https://nexa.st
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=3ce16cae309ca17fb913e24603663305%2Findex.m3u8&e=1798425138&sig=pu03jDAnV_gIPM2Gi9M3CeaYq23hjarnWbB4tygdRxI&v=1798423338-4063
-
-#EXTINF:-1 tvg-chno="10" tvg-id="Live.Event.us" tvg-name="[NHL] Ottawa Senators vs New York Islanders | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Ottawa Senators vs New York Islanders | CA (PLAY)
-#EXTVLCOPT:http-referrer=https://nexa.st/
-#EXTVLCOPT:http-origin=https://nexa.st
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=eed330e6c07b8be08b20dbccdba8d599%2Findex.m3u8&e=1798425138&sig=gscu8KRHnRqIXbOqydIWXqFZWoSYRrE-MTJxwb44xaQ&v=1798423338-5753
-
-#EXTINF:-1 tvg-chno="11" tvg-id="Live.Event.us" tvg-name="[NHL] Colorado Avalanche vs Anaheim Ducks | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Colorado Avalanche vs Anaheim Ducks | CA (PLAY)
-#EXTVLCOPT:http-referrer=https://nexa.st/
-#EXTVLCOPT:http-origin=https://nexa.st
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=d2cf4a545b7a79d529e7139a668540f7%2Findex.m3u8&e=1798425139&sig=zs7jhSeECrrgkXo8-T57liPUAVIleoviDstmlPkVzFY&v=1798423339-1017
+https://hls.lshls.st/secure_hls.php?path=f95837b960746ac94cf68110411e25c4%2Findex.m3u8&e=1798454542&sig=_rQbdbG-FnYmDo6imcdOplMfjY34khIVJqQB8eJF_wA&v=1798452742-4076
 
