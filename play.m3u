@@ -1,7 +1,133 @@
 #EXTM3U
-#EXTINF:-1 tvg-chno="1" tvg-id="Live.Event.us" tvg-name="[Finland Liiga] Kiekko Espoo vs TapparaLiiga | FI (PLAY)" tvg-logo="" group-title="Live Events",[Finland Liiga] Kiekko Espoo vs TapparaLiiga | FI (PLAY)
+#EXTINF:-1 tvg-chno="1" tvg-id="Live.Event.us" tvg-name="[NHL] Vegas Golden Knights vs Minnesota Wild | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Vegas Golden Knights vs Minnesota Wild | CA (PLAY)
 #EXTVLCOPT:http-referrer=https://nexa.st/
 #EXTVLCOPT:http-origin=https://nexa.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=f95837b960746ac94cf68110411e25c4%2Findex.m3u8&e=1798454542&sig=_rQbdbG-FnYmDo6imcdOplMfjY34khIVJqQB8eJF_wA&v=1798452742-4076
+https://hls.lshls.st/secure_hls.php?path=75711b4c58321ffe37e598d58e779e2b%2Findex.m3u8&e=1798487752&sig=e1XKESnxSYqhZnhq-NpyJ0Q9GZAkeSyQieRRyrI1A9g&v=1798485952-8444
+
+#EXTINF:-1 tvg-chno="2" tvg-id="Live.Event.us" tvg-name="[Portugal Primeira Liga] Gil Vicente vs Arouca | PT (PLAY)" tvg-logo="" group-title="Live Events",[Portugal Primeira Liga] Gil Vicente vs Arouca | PT (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=b4f3dde1a0936bfc95d172077b3bdd23%2Findex.m3u8&e=1798487752&sig=5PTQeW3PIjEDOwPQY0wF2Vk9MFn2HujFBxglMo21CpQ&v=1798485952-1822
+
+#EXTINF:-1 tvg-chno="3" tvg-id="Live.Event.us" tvg-name="[Portugal Primeira Liga] Porto vs Nacional | PT (PLAY)" tvg-logo="" group-title="Live Events",[Portugal Primeira Liga] Porto vs Nacional | PT (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=452e62197617eee2172de9c2a1c7e936%2Findex.m3u8&e=1798487752&sig=nb7peVUVTezyzr6GLXVPRrGjSDrRz4FpIS_NMs-koF8&v=1798485952-9673
+
+#EXTINF:-1 tvg-chno="4" tvg-id="Live.Event.us" tvg-name="[Portugal Primeira Liga] Maritimo vs Sporting Braga | PT (PLAY)" tvg-logo="" group-title="Live Events",[Portugal Primeira Liga] Maritimo vs Sporting Braga | PT (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=452e62197617eee2172de9c2a1c7e936%2Findex.m3u8&e=1798487753&sig=zysqIt-mcfnRbdEqVtIjuzElozsex6gm8neYKUSO_JI&v=1798485953-8134
+
+#EXTINF:-1 tvg-chno="5" tvg-id="Live.Event.us" tvg-name="[Sweden SHL] Djurgardens IF vs HV71 | SE (PLAY)" tvg-logo="" group-title="Live Events",[Sweden SHL] Djurgardens IF vs HV71 | SE (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=48822202a4a7e1ed0aeee4076609daa3%2Findex.m3u8&e=1798487754&sig=x8OczrerskstvMmG8rpe49Glj-kGhGRUj2pJmMofOWg&v=1798485954-7586
+
+#EXTINF:-1 tvg-chno="6" tvg-id="Live.Event.us" tvg-name="[Sweden SHL] Timra IK vs Skelleftea AIK | SE (PLAY)" tvg-logo="" group-title="Live Events",[Sweden SHL] Timra IK vs Skelleftea AIK | SE (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=2ae8e5cf5abbaf50c533cdc6dbc7bba1%2Findex.m3u8&e=1798487754&sig=HSNo33HzTw07e_pBqnErRt8gjY2VFHQoASLiPFgwXP8&v=1798485954-6609
+
+#EXTINF:-1 tvg-chno="7" tvg-id="Live.Event.us" tvg-name="[Sweden SHL] IF Bjorkloven vs Malmo Redhawks | SE (PLAY)" tvg-logo="" group-title="Live Events",[Sweden SHL] IF Bjorkloven vs Malmo Redhawks | SE (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=8d65b265d6acbfb47733821ee20bf170%2Findex.m3u8&e=1798487754&sig=TrwYmHLZuHC6u-tyOrH12iSw7JDy86M5mNm-k62z-X0&v=1798485954-7880
+
+#EXTINF:-1 tvg-chno="8" tvg-id="Live.Event.us" tvg-name="[Sweden SHL] Vaxjo Lakers vs Brynas IF | SE (PLAY)" tvg-logo="" group-title="Live Events",[Sweden SHL] Vaxjo Lakers vs Brynas IF | SE (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=98a19680cec78145d8ac25178dd87ff7%2Findex.m3u8&e=1798487754&sig=qSW3u5wZ-o6sQhSqi-98PpA5hGxRHaJ5BGWulNhklKU&v=1798485954-4156
+
+#EXTINF:-1 tvg-chno="9" tvg-id="Live.Event.us" tvg-name="[Sweden SHL] Rogle BK vs Farjestad BK | SE (PLAY)" tvg-logo="" group-title="Live Events",[Sweden SHL] Rogle BK vs Farjestad BK | SE (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=967ad451871741a480fac9595c942e5c%2Findex.m3u8&e=1798487755&sig=FTaFwDmx-V_SgWTKHa6rTGrxQRps6y05jvmzlUJF8IY&v=1798485955-3973
+
+#EXTINF:-1 tvg-chno="10" tvg-id="Live.Event.us" tvg-name="[Sweden SHL] Linkoping HC vs Lulea HF | SE (PLAY)" tvg-logo="" group-title="Live Events",[Sweden SHL] Linkoping HC vs Lulea HF | SE (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=a75f0eef2e8b0b9094514379b1a8ca3a%2Findex.m3u8&e=1798487755&sig=akAKqV6o7oFivibUeIqwk63NP_zSwJnPOQf4LgRtUt4&v=1798485955-1429
+
+#EXTINF:-1 tvg-chno="11" tvg-id="Live.Event.us" tvg-name="[Finland Liiga] JYP vs HIFK | FI (PLAY)" tvg-logo="" group-title="Live Events",[Finland Liiga] JYP vs HIFK | FI (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=3cd25b0b3db256d838549b42bc24f198%2Findex.m3u8&e=1798487756&sig=Ry5pILcGoOLVlahdGykyBmEpnVIE6PQfcG0QvXXUBsE&v=1798485956-4230
+
+#EXTINF:-1 tvg-chno="12" tvg-id="Live.Event.us" tvg-name="[Finland Liiga] SaiPa vs Pelicans | FI (PLAY)" tvg-logo="" group-title="Live Events",[Finland Liiga] SaiPa vs Pelicans | FI (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=1a4a7f37a94c2ef783e343d07e6aae27%2Findex.m3u8&e=1798487756&sig=HAN2DFRueMx-iGFCAhzlk-lrgtSynL5qNA2QFBFTgBk&v=1798485956-2904
+
+#EXTINF:-1 tvg-chno="13" tvg-id="Live.Event.us" tvg-name="[Finland Liiga] Lukko vs KalPa | FI (PLAY)" tvg-logo="" group-title="Live Events",[Finland Liiga] Lukko vs KalPa | FI (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=c3dd1269c019240017cdedf5304b4bc9%2Findex.m3u8&e=1798487756&sig=VokWnczG5R_Nfms05DMefLTuelw0wxt0hjK7E4ewb0g&v=1798485956-5158
+
+#EXTINF:-1 tvg-chno="14" tvg-id="Live.Event.us" tvg-name="[Finland Liiga] Kookoo vs Karpat | FI (PLAY)" tvg-logo="" group-title="Live Events",[Finland Liiga] Kookoo vs Karpat | FI (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=7faf6ed9907322b14e1083802ecf7740%2Findex.m3u8&e=1798487756&sig=7m92udFVinlSZGohOONtSmzhk1iv_aZB1feav-k42gE&v=1798485956-5459
+
+#EXTINF:-1 tvg-chno="15" tvg-id="Live.Event.us" tvg-name="[NFL] New York Giants vs Detroit Lions | EN (PLAY)" tvg-logo="" group-title="Live Events",[NFL] New York Giants vs Detroit Lions | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=9ae3de4b40a6ecfdd03fc90be82c4535%2Findex.m3u8&e=1798487757&sig=iKEXV2gAxBuumjvqU21ykjenQV34_9SG0XpJsL47tpw&v=1798485957-7668
+
+#EXTINF:-1 tvg-chno="16" tvg-id="Live.Event.us" tvg-name="[NBA] New Orleans Pelicans vs Toronto Raptors | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] New Orleans Pelicans vs Toronto Raptors | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=f0e34dbfd8cd7a28da4a9cf3ad4b0fd3%2Findex.m3u8&e=1798487757&sig=l5F_15c-tCh8zF8FOMhpNrR0S7nYb1PhAPH9cUsUJUw&v=1798485957-2669
+
+#EXTINF:-1 tvg-chno="17" tvg-id="Live.Event.us" tvg-name="[NBA] Cleveland Cavaliers vs Boston Celtics | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] Cleveland Cavaliers vs Boston Celtics | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=efcf0daf38c7d00d886c3002cea356e1%2Findex.m3u8&e=1798487757&sig=tGpFBjA5RQDxldwA-eVvJilmf6gz8AOKbiO8wCCmJ-c&v=1798485957-7932
+
+#EXTINF:-1 tvg-chno="18" tvg-id="Live.Event.us" tvg-name="[NHL] Detroit Red Wings vs Buffalo Sabres | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Detroit Red Wings vs Buffalo Sabres | CA (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=75711b4c58321ffe37e598d58e779e2b%2Findex.m3u8&e=1798487758&sig=JzwcaSKAsRYKJZgPUl58xRXpFL-DRxzH6jWPrt2Qpm0&v=1798485958-8133
+
+#EXTINF:-1 tvg-chno="19" tvg-id="Live.Event.us" tvg-name="[NHL] Nashville Predators vs Florida Panthers | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Nashville Predators vs Florida Panthers | CA (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=5825d9248e99dddf41b59f26c2e66424%2Findex.m3u8&e=1798487758&sig=1aLBSWze2iTqhuLOYk3Dq_3V8Hlqnsj_w_1ik_YjjIk&v=1798485958-8864
+
+#EXTINF:-1 tvg-chno="20" tvg-id="Live.Event.us" tvg-name="[NHL] Edmonton Oilers vs Washington Capitals | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Edmonton Oilers vs Washington Capitals | CA (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=f6a214cf886d35a5591087d6a8ca8d58%2Findex.m3u8&e=1798487758&sig=i9rhzZls8nRJ198yRyqyROns7XxAUjVViH2ggB3kwkg&v=1798485958-4394
+
+#EXTINF:-1 tvg-chno="21" tvg-id="Live.Event.us" tvg-name="[NHL] Tampa Bay Lightning vs Carolina Hurricanes | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Tampa Bay Lightning vs Carolina Hurricanes | CA (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=7b145bbd4bf206f377e4cb4a72e4ab03%2Findex.m3u8&e=1798487759&sig=Tu1kFYCBiO23L15pzm2hvGgOf92hyAo_enlJXWul1fo&v=1798485959-4705
+
+#EXTINF:-1 tvg-chno="22" tvg-id="Live.Event.us" tvg-name="[NHL] San Jose Sharks vs Winnipeg Jets | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] San Jose Sharks vs Winnipeg Jets | CA (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=ab65a2596ab462ff14bdfd6ee1055085%2Findex.m3u8&e=1798487759&sig=mrV636g-Z_oFRdP9igk9QlD8aT2A89yHYsw2wGFCe5Q&v=1798485959-2178
 
