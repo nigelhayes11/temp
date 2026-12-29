@@ -13,7 +13,7 @@ CONCURRENCY = 8
 GROUP_TITLE = "🔥🔥NBA+SOCCER LİVE🔥🔥"
 
 SPORTS = [
-    "^#NBA",
+    "NBA",
     "Soccer",
 ]
 
@@ -42,9 +42,10 @@ async def get_event_links(page) -> list[dict]:
     seen_links = set()
 
     for sport in SPORTS:
-        sport_url = urljoin(BASE_URL, sport.lower())
+        sport_url = f"{BASE_URL}/#{sport.lower()}"
         print(f"📡 {sport} maçları taranıyor: {sport_url}")
         try:
+            await page.goto("about:blank")
             await page.goto(sport_url, timeout=25000, wait_until="domcontentloaded")
             await page.wait_for_timeout(3000)
 
