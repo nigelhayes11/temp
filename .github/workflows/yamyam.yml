@@ -27,13 +27,11 @@ jobs:
           pip install httpx playwright
           playwright install --with-deps chromium
 
-      - name: Run play.py
+      - name: Run strm.py
         continue-on-error: true
-        run: python play.py
+        run: python strm.py
 
-      - name: Run xyz.py
-        continue-on-error: true
-        run: python xyz.py
+      
 
       - name: Commit and push updated playlists
         run: |
