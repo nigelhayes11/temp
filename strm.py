@@ -13,7 +13,7 @@ CONCURRENCY = 8
 GROUP_TITLE = "🔥🔥NBA+SOCCER LİVE🔥🔥"
 
 SPORTS = [
-    "NBA",
+    "^#NBA",
     "Soccer",
 ]
 
