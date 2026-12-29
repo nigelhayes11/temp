@@ -4,7 +4,7 @@ import sys
 from urllib.parse import urljoin
 from playwright.async_api import async_playwright
 
-BASE_URL = "https://streamseast.watch"
+BASE_URL = "https://streameastive.com"
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
