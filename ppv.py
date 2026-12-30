@@ -19,7 +19,7 @@ SEMAPHORE = asyncio.Semaphore(12)
 async def get_events(client: httpx.AsyncClient) -> list[dict]:
     now = datetime.now(timezone.utc)
     start_dt = now - timedelta(hours=3)
-    end_dt = now + timedelta(minutes=30)
+    end_dt = now + timedelta(minutes=45)
     events, seen = [], set()
 
     try:
@@ -28,15 +28,26 @@ async def get_events(client: httpx.AsyncClient) -> list[dict]:
             headers={"User-Agent": USER_AGENT, "Referer": f"{BASE_URL}/"},
             timeout=20.0,
         )
+        log.info(f"API Durum Kodu: {r.status_code}")
         if r.status_code != 200:
-            log.warning(f"API HTTP {r.status_code}")
             return events
-        payload = r.json() or {}
+        payload = r.json()
     except Exception as e:
         log.warning(f"API hatası: {e}")
         return events
 
-    categories = payload.get("streams") or []
+    # Farklı JSON kök yapılarını (dict içinde streams/data veya doğrudan list) destekle
+    if isinstance(payload, list):
+        categories = [{"category": "LIVE", "streams": payload}]
+    elif isinstance(payload, dict):
+        raw_streams = payload.get("streams") or payload.get("data") or []
+        if raw_streams and isinstance(raw_streams[0], dict) and "streams" not in raw_streams[0]:
+            categories = [{"category": "LIVE", "streams": raw_streams}]
+        else:
+            categories = raw_streams
+    else:
+        categories = []
+
     for cat in categories:
         if not isinstance(cat, dict):
             continue
@@ -48,11 +59,11 @@ async def get_events(client: httpx.AsyncClient) -> list[dict]:
             if not isinstance(stream, dict):
                 continue
 
-            name = str(stream.get("name") or "").strip()
-            tag = str(stream.get("tag") or category_name).strip()
-            starts_at = stream.get("starts_at")
-            m3u8_url = stream.get("m3u8")
-            uri_name = str(stream.get("uri_name") or "").strip()
+            name = str(stream.get("name") or stream.get("title") or "").strip()
+            tag = str(stream.get("tag") or stream.get("league") or category_name).strip()
+            starts_at = stream.get("starts_at") or stream.get("start_time")
+            m3u8_url = stream.get("m3u8") or stream.get("hls") or stream.get("url")
+            uri_name = str(stream.get("uri_name") or stream.get("slug") or stream.get("id") or "").strip()
             poster = str(stream.get("poster") or "").strip()
 
             if not name:
@@ -60,7 +71,8 @@ async def get_events(client: httpx.AsyncClient) -> list[dict]:
 
             if starts_at:
                 try:
-                    event_dt = datetime.fromtimestamp(int(starts_at), tz=timezone.utc)
+                    ts_val = int(str(starts_at)[:10])
+                    event_dt = datetime.fromtimestamp(ts_val, tz=timezone.utc)
                     if not (start_dt <= event_dt <= end_dt):
                         continue
                 except ValueError:
@@ -89,7 +101,7 @@ async def get_events(client: httpx.AsyncClient) -> list[dict]:
 
 async def resolve_stream(client: httpx.AsyncClient, ev: dict, num: int) -> dict | None:
     async with SEMAPHORE:
-        if ev.get("m3u8"):
+        if ev.get("m3u8") and ".m3u8" in str(ev["m3u8"]).lower():
             log.info(f"URL {num}) Doğrudan M3U8 alındı: {ev['title']}")
             return {
                 "title": ev["title"],
@@ -109,7 +121,8 @@ async def resolve_stream(client: httpx.AsyncClient, ev: dict, num: int) -> dict 
             )
             if r.status_code == 200:
                 data = r.json() or {}
-                m3u8 = data.get("m3u8") or (data.get("data") or {}).get("m3u8")
+                inner = data.get("data") if isinstance(data.get("data"), dict) else data
+                m3u8 = inner.get("m3u8") or inner.get("hls") or inner.get("sdUrl")
                 if m3u8:
                     log.info(f"URL {num}) API üzerinden M3U8 yakalandı: {ev['title']}")
                     return {
