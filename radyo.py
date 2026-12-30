@@ -82,8 +82,13 @@ def is_valid_audio_url(url: str) -> bool:
     return True
 async def get_categories_and_radios(context) -> list[dict]:
     page = await context.new_page()
-    categories = []
-    seen_cats = set()
+    categories = [
+        {"category": "FENOMEN GRUBU", "url": f"{BASE_URL}/radyo-gruplari/fenomen"},
+        {"category": "NUMBER ONE GRUBU", "url": f"{BASE_URL}/radyo-gruplari/number-one"},
+        {"category": "POWER APP GRUBU", "url": f"{BASE_URL}/radyo-gruplari/power-app"},
+        {"category": "PAL GRUBU", "url": f"{BASE_URL}/radyo-gruplari/pal-grup"},
+    ]
+    seen_cats = {c["url"] for c in categories}
 
     try:
         await page.goto(f"{BASE_URL}/", wait_until="domcontentloaded", timeout=25_000)
@@ -179,7 +184,21 @@ async def capture_radio_stream(semaphore, context, radio: dict, num: int) -> dic
             if req.resource_type == "media" or stream_regex.search(f'"{u}"'):
                 captured_url = u
 
+        async def on_response(resp):
+            nonlocal captured_url
+            if captured_url:
+                return
+            try:
+                if "admin-ajax.php" in resp.url or "json" in (resp.headers.get("content-type") or ""):
+                    txt = await resp.text()
+                    m = stream_regex.search(txt)
+                    if m and is_valid_audio_url(m.group(1)):
+                        captured_url = m.group(1).replace("\\/", "/")
+            except Exception:
+                pass
+
         page.on("request", on_request)
+        page.on("response", on_response)
 
         try:
             await page.goto(radio["url"], wait_until="domcontentloaded", timeout=15_000)
