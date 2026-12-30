@@ -49,10 +49,12 @@ async def scrape_power() -> None:
 
         pg.on("response", on_resp)
 
-        await pg.goto(SITE, wait_until="networkidle", timeout=35_000)
-        await pg.wait_for_timeout(3000)
+        try:
+            await pg.goto(SITE, wait_until="domcontentloaded", timeout=30_000)
+        except Exception:
+            pass
+        await pg.wait_for_timeout(5000)
 
-        # Sayfa içindeki gömülü JSON/Script verilerini de tara
         scripts = await pg.evaluate("() => Array.from(document.querySelectorAll('script')).map(s => s.textContent)")
         for sc in scripts:
             if sc and ("icecast.audio" in sc or ".m3u8" in sc or ".mp3" in sc):
