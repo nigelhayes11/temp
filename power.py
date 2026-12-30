@@ -1,18 +1,14 @@
 import asyncio
 import logging
-import re
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
 from playwright.async_api import async_playwright
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger("POWER")
 
-SITE = "https://www.powerapp.com.tr/"
+SITE = "https://powerapp.com.tr"
 OUT_FILE = Path("power.m3u")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
-
-M3U8_ALL = re.compile(r"""https?://live\.powerapp\.com\.tr/[a-z0-9_-]+/(?:abr|[0-9]+)/playlist\.m3u8""", re.I)
 async def scrape_power() -> None:
     log.info(f"Taranıyor: {SITE}")
     results, seen = [], set()
@@ -49,9 +45,10 @@ async def scrape_power() -> None:
                 continue
             seen.add(name)
 
-            # /radios/powerturkdans/ -> powerturkdans
             slug = card["href"].strip("/").split("/")[-1].lower()
             if slug == "powerfm":
+                stream_url = "https://powerapp.com.tr"
+            elif slug == "powerturk":
                 stream_url = "https://powerapp.com.tr"
             else:
                 stream_url = f"https://powerapp.com.tr{slug}/abr/playlist.m3u8"
