@@ -5,7 +5,6 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-import httpx
 from playwright.async_api import async_playwright
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
@@ -50,24 +49,27 @@ class LinkParser(HTMLParser):
             self.links.append((self._href, " ".join("".join(self._text).split()), self._img))
             self._in_a = False
 
-async def get_radio_pages() -> list[dict]:
+async def get_radio_pages(context) -> list[dict]:
     radios, seen = [], set()
-    async with httpx.AsyncClient(follow_redirects=True) as client:
-        r = await client.get(f"{BASE_URL}/", headers={"User-Agent": USER_AGENT}, timeout=20.0)
-        if r.status_code != 200:
-            log.error(f"Ana sayfa alınamadı: HTTP {r.status_code}")
-            return radios
+    page = await context.new_page()
+    try:
+        await page.goto(f"{BASE_URL}/", wait_until="domcontentloaded", timeout=25_000)
+        await page.wait_for_timeout(2000)
+        html = await page.content()
+    except Exception as e:
+        log.error(f"Ana sayfa açılırken hata: {e}")
+        return radios
+    finally:
+        await page.close()
 
     parser = LinkParser()
-    parser.feed(r.text)
+    parser.feed(html)
 
     for href, raw_text, img_src in parser.links:
         full_url = urljoin(f"{BASE_URL}/", href.strip())
         parsed = urlsplit(full_url)
         if "canliradyodinle.fm" not in parsed.netloc:
             continue
-
-        # Sadece gerçek radyo sayfalarını (-dinle.html) al
         if not parsed.path.lower().endswith("-dinle.html"):
             continue
 
@@ -97,7 +99,7 @@ async def capture_radio_stream(semaphore, context, radio: dict, num: int) -> dic
                 return
             u = req.url
             low = u.lower()
-            if any(x in low for x in ("canliradyodinle.fm", "google", "facebook", "doubleclick", ".js", ".css", ".png", ".jpg", ".svg", ".woff")):
+            if any(x in low for x in ("canliradyodinle.fm", "google", "facebook", "doubleclick", "yandex", ".js", ".css", ".png", ".jpg", ".svg", ".woff")):
                 return
             if req.resource_type in ("media", "other") or any(ext in low for ext in (".mp3", ".aac", ".m3u8", ".pls", "stream", "radio", "icecast", "shoutcast", ":8000", ":8080", ":9")):
                 captured_url = u
@@ -110,7 +112,6 @@ async def capture_radio_stream(semaphore, context, radio: dict, num: int) -> dic
             try:
                 await asyncio.wait_for(got_stream.wait(), timeout=5.0)
             except asyncio.TimeoutError:
-                # Otomatik çalmazsa oynat butonuna tıkla
                 try:
                     await page.locator(".play-btn, #play, .jp-play, button[aria-label*='Play'], .player-play").first.click(force=True, timeout=1500)
                     await asyncio.wait_for(got_stream.wait(), timeout=4.0)
@@ -118,7 +119,7 @@ async def capture_radio_stream(semaphore, context, radio: dict, num: int) -> dic
                     pass
 
             if captured_url:
-                log.info(f"[{num}] Yakalandı: {radio['name']} -> {captured_url}")
+                log.info(f"[{num}] Yakalandı: {radio['name']}")
                 return {"name": radio["name"], "logo": radio["logo"], "source": captured_url}
         except Exception:
             pass
@@ -138,14 +139,20 @@ def write_m3u(streams: list[dict]) -> None:
 
 async def main() -> None:
     log.info(f'Radyo listesi taranıyor: "{BASE_URL}"')
-    radios = await get_radio_pages()
-    if not radios:
-        return
-
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True, args=["--no-sandbox"])
+        browser = await p.chromium.launch(
+            headless=True,
+            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
+        )
         context = await browser.new_context(user_agent=USER_AGENT)
+        await context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
         await context.route("**/*.{png,jpg,jpeg,gif,webp,woff,woff2}", lambda r: r.abort())
+
+        radios = await get_radio_pages(context)
+        if not radios:
+            write_m3u([])
+            await browser.close()
+            return
 
         semaphore = asyncio.Semaphore(CONCURRENCY)
         results = await asyncio.gather(*(capture_radio_stream(semaphore, context, r, i) for i, r in enumerate(radios, 1)))
