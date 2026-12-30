@@ -8,7 +8,7 @@ from playwright.async_api import async_playwright
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger("FENOMEN")
 
-SITE = "https://www" + "about:sanitized"
+SITE = "https://www.radyofenomen.com/"
 STREAM_HOST = "https://rdfenlive" + ".mediatriple.net"
 OUT_FILE = Path("fenomen.m3u")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
