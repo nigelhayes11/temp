@@ -7,7 +7,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 log = logging.getLogger("POWER")
 
 SITE = "https://powerapp.com.tr"
-STREAM_HOST = "https://live".powerapp.com.tr"
+STREAM_HOST = "https://live" + ".powerapp.com.tr"
 OUT_FILE = Path("power.m3u")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 
