@@ -75,7 +75,6 @@ def is_valid_audio_url(url: str) -> bool:
     if any(ext in low for ext in (".mp4", ".webm", ".js", ".css", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".woff", "pixel", "loader", "analytics")):
         return False
     return True
-
 async def get_categories_and_radios(context) -> list[dict]:
     page = await context.new_page()
     categories = []
@@ -93,7 +92,6 @@ async def get_categories_and_radios(context) -> list[dict]:
     parser = LinkParser()
     parser.feed(home_html)
 
-    # Ana sayfadaki /radyolar/... veya /kategori/... linklerini bul
     for href, raw_text, _ in parser.links:
         full_url = urljoin(f"{BASE_URL}/", href.strip())
         parsed = urlsplit(full_url)
@@ -133,7 +131,6 @@ async def get_categories_and_radios(context) -> list[dict]:
                 if not path.lower().endswith("-dinle.html"):
                     continue
 
-                # Aynı radyo başka kategoride de varsa ilk bulduğu kategoride kalsın
                 if full_url in seen_radios:
                     continue
                 seen_radios.add(full_url)
@@ -250,3 +247,19 @@ async def main() -> None:
             locale="tr-TR",
             timezone_id="Europe/Istanbul",
         )
+        await context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
+
+        radios = await get_categories_and_radios(context)
+        if not radios:
+            write_m3u([])
+            await browser.close()
+            return
+
+        semaphore = asyncio.Semaphore(CONCURRENCY)
+        results = await asyncio.gather(*(capture_radio_stream(semaphore, context, r, i) for i, r in enumerate(radios, 1)))
+        valid = [r for r in results if isinstance(r, dict)]
+        write_m3u(valid)
+        await browser.close()
+
+if __name__ == "__main__":
+    asyncio.run(main())
