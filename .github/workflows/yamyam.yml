@@ -38,10 +38,10 @@ jobs:
       - name: Run numberone.py
         continue-on-error: true
         run: python numberone.py
-
-       - name: Run fenomen.py
+       
+      - name: Run numberone.py
         continue-on-error: true
-        run: python fenomen.py
+        run: python numberone.py
 
         
 
