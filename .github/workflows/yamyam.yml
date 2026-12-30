@@ -30,6 +30,12 @@ jobs:
       - name: Run ondemand.py
         continue-on-error: true
         run: python ondemand.py
+        
+      - name: Run ppv.py
+        continue-on-error: true
+        run: python ppv.py
+
+        
 
       
 
