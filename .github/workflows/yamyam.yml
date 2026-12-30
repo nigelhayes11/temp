@@ -39,9 +39,9 @@ jobs:
         continue-on-error: true
         run: python numberone.py
        
-      - name: Run numberone.py
+      - name: Run fenomen.py
         continue-on-error: true
-        run: python numberone.py
+        run: python fenomen.py
 
         
 
