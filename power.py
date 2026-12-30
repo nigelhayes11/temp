@@ -34,7 +34,7 @@ async def scrape_power() -> None:
                 const src = img.src || '';
                 const alt = (img.alt || '').trim();
                 const href = a.getAttribute('href') || '';
-                if (src.includes('powerapp/channels/') && alt && !alt.includes(' - ') && href) {
+                if (src.includes('powerapp/channels/') && alt && !alt.includes(' - ') && href.includes('/radios/')) {
                     list.push({name: alt, logo: src, href: href});
                 }
             });
@@ -49,39 +49,15 @@ async def scrape_power() -> None:
                 continue
             seen.add(name)
 
-            page_url = urljoin(SITE, card["href"])
-            slug = urlsplit(page_url).path.strip("/").split("/")[-1].lower()
-            found_m3u8 = None
+            # /radios/powerturkdans/ -> powerturkdans
+            slug = card["href"].strip("/").split("/")[-1].lower()
+            if slug == "powerfm":
+                stream_url = "https://powerapp.com.tr"
+            else:
+                stream_url = f"https://powerapp.com.tr{slug}/abr/playlist.m3u8"
 
-            def on_req(req):
-                nonlocal found_m3u8
-                u = req.url.split("|")[0].strip()
-                if not found_m3u8 and "https://powerapp.com.tr" in u and "playlist.m3u8" in u:
-                    if slug == "powerfm" or "powerfmadver" not in u:
-                        found_m3u8 = u
-
-            pg.on("request", on_req)
-            try:
-                await pg.goto(page_url, wait_until="domcontentloaded", timeout=15_000)
-                await pg.wait_for_timeout(1500)
-                if not found_m3u8:
-                    html = await pg.content()
-                    matches = M3U8_ALL.findall(html)
-                    # Önce o kanala özel slug eşleşmesini ara, yoksa genel eşleşmeyi al
-                    for m in matches:
-                        clean_u = m.split("|")[0].strip()
-                        if slug in clean_u.lower() or (slug != "powerfm" and "powerfmadver" not in clean_u.lower()):
-                            found_m3u8 = clean_u
-                            break
-                    if not found_m3u8 and matches:
-                        found_m3u8 = matches[0].split("|")[0].strip()
-            except Exception:
-                pass
-            pg.remove_listener("request", on_req)
-
-            if found_m3u8:
-                log.info(f"[{idx}] Yakalandı: {name} -> {found_m3u8}")
-                results.append({"name": name, "logo": card["logo"], "source": found_m3u8})
+            log.info(f"[{idx}] Eklendi: {name} -> {stream_url}")
+            results.append({"name": name, "logo": card["logo"], "source": stream_url})
 
         await br.close()
 
@@ -92,7 +68,7 @@ async def scrape_power() -> None:
         lines.append(item["source"])
 
     OUT_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    log.info(f"Toplam {len(results)} kanal '{OUT_FILE}' dosyasına kaydedildi.")
+    log.info(f"Toplam {len(results)} benzersiz kanal '{OUT_FILE}' dosyasına kaydedildi.")
 
 if __name__ == "__main__":
     asyncio.run(scrape_power())
