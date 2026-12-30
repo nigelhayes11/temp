@@ -323,9 +323,15 @@ https://icecasttgrt.ihlasdigitalassets.com/tgrtfm?/;stream.mp3
 #EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/ulusal-radyo.jpg" group-title="📻 KATEGORI - HABER & SPORHABER & SPOR",📻 Ulusal Radyo
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://radio.guventechnology.com/9302/stream?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/meteorolojinin-sesi-dinle.jpg" group-title="📻 KATEGORI - HABER & SPORHABER & SPOR",📻 Meteorolojinin Sesi
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+https://radyo.yayin.com.tr:6227/stream?
 #EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/24-radyo.jpg" group-title="📻 KATEGORI - HABER & SPORHABER & SPOR",📻 24 Radyo
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://radyo24.radyotvonline.net/radyo24?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/bbc-world-service-radio.jpg" group-title="📻 KATEGORI - HABER & SPORHABER & SPOR",📻 BBC World Service Radio
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+https://stream.live.vc.bbcmedia.co.uk/bbc_world_service?/;stream.mp3
 #EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/Bloomberg-Ht-Radyo-100x100.jpg" group-title="📻 KATEGORI - HABER & SPORHABER & SPOR",📻 Bloomberg HT Radyo
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://bloomberghtradyo.radyotvonline.net/bloomberghtradyo?/;stream.mp3
@@ -443,6 +449,9 @@ https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER2128AAC.a
 #EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/pop-90.jpg" group-title="📻 KATEGORI - SANALSANAL",📻 Radyo Pop 90
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://playerservices.streamtheworld.com/api/livestream-redirect/POP90128AAC.aac?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/karadeniz-radyo.jpg" group-title="📻 KATEGORI - SANALSANAL",📻 Karadeniz Radyo
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+https://playerservices.streamtheworld.com/api/livestream-redirect/KARADENIZ128AAC.aac?/;stream.mp3
 #EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/baby-joy.jpg" group-title="📻 KATEGORI - SANALSANAL",📻 Baby Joy
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://playerservices.streamtheworld.com/api/livestream-redirect/SC009_SO1AAC.aac?/;stream.mp3
