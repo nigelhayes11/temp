@@ -1,130 +1,103 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/alem-fm.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Alem FM Alem FM
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/alem-fm.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Alem FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://alemfm.radyotvonline.net/alemfmaac?/;stream.mp3
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/ask-fm.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Aşk Fm Aşk Fm
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-banko.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Ankara Radyo Banko
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+https://stream.netradyom.com/listen/radyobanko/radio.mp3/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/ask-fm.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Aşk Fm
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://stream.netradyom.com/radio/8000/radio.mp3?/;stream.mp3
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-avrasya-turk.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Avrasya Türk 107.1 Ankara Avrasya Türk 107.1 Ankara
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-avrasya-turk.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Avrasya Türk 107.1 Ankara
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/babaradyo-100x100.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Baba Radyo 105.6 Baba Radyo 105.6
+https://v.adsrvr.org/sg2o27m/be166e6/7hho4kmn/7agq879c_5_9999.mp4
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/babaradyo-100x100.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Baba Radyo 105.6
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://officialbabaradyo.radyotvonline.net/babaofficial?/;stream.mp3
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/bayram-fm-100x100.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Bayram FM Bayram FM
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/bayram-fm-100x100.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Bayram FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://sslyayin.netyayin.net/3442/stream/;stream.mp3
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/best-fm-dinle-100x100.png" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Best Fm Best Fm
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/best-fm-dinle-100x100.png" group-title="📻TÜRKİYE RADYOLARI📻",📻 Best Fm
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/damar-fm.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Damar FM Damar FM
+https://officialbestfm.radyotvonline.net/bestfmofficial?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/efkar-fm.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Efkar FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/Diyanet-Radyo-100x100.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Diyanet Radyo Diyanet Radyo
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/doksanlar-fm-dinle.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Doksanlar FM Doksanlar FM
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/efkar-fm.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Efkar FM Efkar FM
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/fenomen-turk.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Fenomen Türk Fenomen Türk
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/haber-turk-radyo.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Habertürk Radyo Habertürk Radyo
+https://playerservices.streamtheworld.com/api/livestream-redirect/EFKAR128AAC.aac?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/haber-turk-radyo.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Habertürk Radyo
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://haberturkradyo.radyotvonline.net/haberturkradyo?/;stream.mp3
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/istanbulun-sesi.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 İstanbulun Sesi Radyosu İstanbulun Sesi Radyosu
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-seymen.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 İstanbul Radyo Seymen
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+https://yayin.radyoseymen.com.tr:1070/stream?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/istanbulun-sesi.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 İstanbulun Sesi Radyosu
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://yayin.radyomadyo.com:9180/stream?/;stream.mp3
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/imbat-fm.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 İzmir İmbat Fm İzmir İmbat Fm
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/imbat-fm.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 İzmir İmbat Fm
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://radyo.medyahost.com.tr/8034/stream?/;stream.mp3
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/joy-fm.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Joy FM Joy FM
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/joy-fm.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Joy FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/joy-turk-dinle.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Joy Türk Joy Türk
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_FM128AAC.aac?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/joy-turk-dinle.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Joy Türk
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/joy-turk-akustik.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Joy Türk Akustik Joy Türk Akustik
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK128AAC.aac?ttag=G:f,m,AG:1,2,SES:1,2,OC:1,3,6,7,INT:2,5,6,CH:3?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/joy-turk-akustik.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Joy Türk Akustik
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/kalp-fm.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Kalp FM Kalp FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOYTURK_AKUSTIK128AAC.aac?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/kalp-fm.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Kalp FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://yayin.radyomadyo.com/kalpfm?/;stream.mp3
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/karadeniz-fm.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Karadeniz Fm 98.2 Karadeniz Fm 98.2
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/kiss-fm.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Kiss FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/kiss-fm.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Kiss FM Kiss FM
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/metro-fm.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Metro Fm Metro Fm
+https://kiss.radyotvonline.net/kissfm?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/metro-fm.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Metro Fm
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FM128AAC.aac?/;stream.mp3
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/number-one-turk-fm.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Number One Türk Number One Türk
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/park-fm.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Park FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/pal-doga-radyo.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Pal Doğa Pal Doğa
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-pal-station.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Pal Station Pal Station
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/park-fm.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Park FM Park FM
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/polis-radyosu.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Polis Radyosu Polis Radyosu
+https://stream.netradyom.com/listen/parkfm/radio.mp3/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/polis-radyosu.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Polis Radyosu
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://m.egm.gov.tr:8093/stream?/;stream.mp3
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/Power-Fm.png" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Power FM Power FM
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/power-pop.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Power Pop Power Pop
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/power-turk-dinle.png" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Power Türk Fm Power Türk Fm
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radio-mydonose.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Radio Mydonose Radio Mydonose
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radio-mydonose.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Radio Mydonose
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_MYDONOSE128AAC.aac?/;stream.mp3
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-2000.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Radyo 2000 Radyo 2000
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-2000.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Radyo 2000
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-7.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Radyo 7 Radyo 7
+https://stream.taksimbilisim.com/shoutcast/radyo2000/radyo2000/stream?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/45lik-radyo-fm.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Radyo 45lik
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-7-nostalji.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Radyo 7 Nostalji Radyo 7 Nostalji
+https://yayin.radyomadyo.com/radyo45lik?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-alaturka-dinle.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Radyo Alaturka
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-alaturka-dinle.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Radyo Alaturka Radyo Alaturka
+https://yayin.jumboserver.net:9100/stream?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-arabesk.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Radyo Arabesk
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-arabesk.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Radyo Arabesk Radyo Arabesk
+https://yayin.radyomadyo.com/radyoarabesk?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-ekin-fm.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Radyo Ekin
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-d-dinle.png" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Radyo D Radyo D
+https://yayin.turkhosted.com:6006/stream?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-ilef.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Radyo İlef
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-fenomen.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Radyo Fenomen Radyo Fenomen
+https://radyoilef.ankara.edu.tr/live?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-mars.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Radyo Mars
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-mega-site.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Radyo Megasite Radyo Megasite
+https://yayin.radyomadyo.com:9400/stream?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-mega-site.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Radyo Megasite
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/radyo-spor.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Radyo Spor Radyo Spor
+https://stream.netradyom.com/listen/megasite/radio.mp3/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/ostim-radyo.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Radyo Ostim
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/slow-turk-dinle.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Slow Türk Slow Türk
+https://stream.netradyom.com/radio/8010/radio.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/pop-90.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Radyo Pop 90
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/super-fm-dinle.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Süper Fm Süper Fm
+https://playerservices.streamtheworld.com/api/livestream-redirect/POP90128AAC.aac?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/super-fm-dinle.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Süper Fm
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/tgrtfm.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 TGRT FM TGRT FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER_FM128AAC.aac?ttag=G:f,m,AG:2,3,SES:1,2,OC:1,2,3,4,6,INT:1,3,7,CH:3?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/tgrtfm.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 TGRT FM
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://cdn.taboola.com/libtrc/tr5?type=loaderpixel&publisher=canliradyodinlefm-channel&bundle=scod
-#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/virgin-radio.jpg" group-title="📻TÜRKÇE POP RADYOLARI📻",📻 Virgin Radio Türkiye Virgin Radio Türkiye
+https://icecasttgrt.ihlasdigitalassets.com/tgrtfm?/;stream.mp3
+#EXTINF:-1 tvg-logo="https://www.canliradyodinle.fm/wp-content/uploads/virgin-radio.jpg" group-title="📻TÜRKİYE RADYOLARI📻",📻 Virgin Radio Türkiye
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
 https://playerservices.streamtheworld.com/api/livestream-redirect/VIRGIN_RADIO128AAC.aac?/;stream.mp3
