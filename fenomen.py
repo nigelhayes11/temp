@@ -10,11 +10,11 @@ log = logging.getLogger("FENOMEN")
 
 DOMAIN = "radyofenomen" + ".com"
 SITE = "https://www." + DOMAIN + "/"
-STREAM_HOST = "https://rdfenlive." + "mediatriple.net/fenomen"
+LIVE_HOST = "https://live." + DOMAIN
 OUT_FILE = Path("fenomen.m3u")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 
-M3U8_RX = re.compile(r"""https?://rdfenlive\.mediatriple\.net/fenomen/[a-z0-9_-]+/playlist\.m3u8""", re.I)
+M3U8_RX = re.compile(r"""https?://live\.radyofenomen\.com/[a-z0-9_-]+/abr/playlist\.m3u8""", re.I)
 
 async def scrape_fenomen() -> None:
     log.info(f"Taranıyor: {SITE}")
@@ -29,47 +29,55 @@ async def scrape_fenomen() -> None:
         await pg.goto(SITE, wait_until="domcontentloaded", timeout=30_000)
         await pg.wait_for_timeout(3000)
 
-        # Sadece /radyolar/ altındaki gerçek radyo kanallarını topla (haber, video, appstore hariç)
+        # Ana sayfadaki dairesel radyo kanalı kartlarını al
         cards = await pg.evaluate("""() => {
             const list = [];
-            document.querySelectorAll('a[href*="/radyolar/"]').forEach(a => {
-                const href = a.getAttribute('href') || '';
-                const img = a.querySelector('img');
-                const logo = img ? (img.getAttribute('data-src') || img.src || '') : '';
-                const name = (img?.alt || a.innerText || '').trim().split('\\n')[0].trim();
-                if (href && !href.endsWith('/radyolar/') && !href.includes('http') || href.includes('https://radyofenomen.com')) {
-                    list.push({name, logo, href});
+            document.querySelectorAll('a[href], div[onclick], li').forEach(el => {
+                const img = el.querySelector('img');
+                if (!img) return;
+                const src = img.getAttribute('data-src') || img.src || '';
+                const alt = (img.alt || el.getAttribute('title') || '').trim();
+                const href = el.getAttribute('href') || el.getAttribute('data-href') || '';
+                if (src.includes('/channels/') || src.includes('/radyolar/') || href.includes('/radyo-dinle/') || href.includes('/canli-dinle/')) {
+                    if (alt && alt.length >= 3 && !alt.toLowerCase().includes('slider')) {
+                        list.push({name: alt, logo: src, href: href});
+                    }
                 }
             });
             return list;
         }""")
 
-        for idx, card in enumerate(cards, 1):
-            full_url = urljoin(SITE, card["href"])
-            slug = urlsplit(full_url).path.strip("/").split("/")[-1].lower()
-            if not slug or slug == "radyolar" or slug in seen:
-                continue
-            seen.add(slug)
+        log.info(f"Bulunan ham kanal kartı: {len(cards)}")
 
-            title = card["name"] if (card["name"] and len(card["name"]) >= 3 and not card["name"].startswith("/")) else slug.replace("-", " ").title()
+        for idx, card in enumerate(cards, 1):
+            name = card["name"].replace("Dinle", "").replace("Canlı", "").strip()
+            if not name or name.lower() in seen:
+                continue
+            seen.add(name.lower())
 
             found_m3u8 = None
-            try:
-                await pg.goto(full_url, wait_until="domcontentloaded", timeout=15_000)
-                await pg.wait_for_timeout(1500)
-                html = await pg.content()
-                m = M3U8_RX.search(html)
-                if m:
-                    found_m3u8 = m.group(0).strip()
-            except Exception:
-                pass
+            if card["href"]:
+                full_url = urljoin(SITE, card["href"])
+                try:
+                    await pg.goto(full_url, wait_until="domcontentloaded", timeout=15_000)
+                    await pg.wait_for_timeout(1200)
+                    m = M3U8_RX.search(await pg.content())
+                    if m:
+                        found_m3u8 = m.group(0).strip()
+                except Exception:
+                    pass
 
             if not found_m3u8:
-                clean_slug = slug.replace("-", "")
-                found_m3u8 = f"{STREAM_HOST}/{clean_slug}/playlist.m3u8"
+                # Türkçe karakterleri çevirip kanal kodunu üret (Örn: Fenomen Türk Yeniler -> fenomenturkyeniler)
+                tr_map = str.maketrans("çğıöşüÇĞİÖŞÜ ", "cgiosucgiosu-")
+                slug = name.translate(tr_map).lower()
+                slug = re.sub(r"[^a-z0-9]", "", slug)
+                if slug == "radyofenomen":
+                    slug = "fenomen"
+                found_m3u8 = f"{LIVE_HOST}/{slug}/abr/playlist.m3u8"
 
-            log.info(f"[{idx}] Yakalandı: {title} -> {found_m3u8}")
-            results.append({"name": title, "logo": card["logo"], "source": found_m3u8})
+            log.info(f"[{idx}] Eklendi: {name} -> {found_m3u8}")
+            results.append({"name": name, "logo": card["logo"], "source": found_m3u8})
 
         await br.close()
 
