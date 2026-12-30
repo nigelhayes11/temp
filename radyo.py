@@ -11,7 +11,7 @@ from playwright.async_api import async_playwright
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger("RADYO")
 
-BASE_URL = "https://canliradyodinle.fm"
+BASE_URL = "https://www.canliradyodinle.fm"
 OUTPUT_FILE = Path("radyo.m3u")
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 CONCURRENCY = 6
@@ -98,14 +98,14 @@ async def get_categories_and_radios(context) -> list[dict]:
         if "canliradyodinle.fm" not in parsed.netloc:
             continue
         path = parsed.path.strip("/")
-        if path.startswith(("radyolar/", "kategori/")) and full_url not in seen_cats:
+        if path.startswith(("radyolar/", "kategori/", "radyo-gruplari/", "grup/")) and full_url not in seen_cats:
             cat_name = html_lib.unescape(raw_text).replace("Radyoları", "").replace("Radyolar", "").strip().upper()
             if not cat_name:
                 cat_name = path.split("/")[-1].replace("-", " ").upper()
             seen_cats.add(full_url)
             categories.append({"category": cat_name, "url": full_url})
 
-    log.info(f"Bulunan kategori sayısı: {len(categories)} -> {[c['category'] for c in categories]}")
+    log.info(f"Bulunan kategori/grup sayısı: {len(categories)} -> {[c['category'] for c in categories]}")
 
     radios = []
     seen_radios = set()
@@ -144,12 +144,12 @@ async def get_categories_and_radios(context) -> list[dict]:
                     "logo": logo,
                 })
                 count_in_cat += 1
-            log.info(f"Kategori [{cat['category']}]: {count_in_cat} radyo bulundu.")
+            log.info(f"Grup/Kategori [{cat['category']}]: {count_in_cat} radyo bulundu.")
         except Exception as e:
             log.warning(f"Kategori hatası ({cat['category']}): {e}")
 
     await page.close()
-    log.info(f"Tüm kategorilerden toplam {len(radios)} benzersiz radyo taranacak.")
+    log.info(f"Tüm gruplardan toplam {len(radios)} benzersiz radyo taranacak.")
     return radios
 
 async def capture_radio_stream(semaphore, context, radio: dict, num: int) -> dict | None:
@@ -166,7 +166,7 @@ async def capture_radio_stream(semaphore, context, radio: dict, num: int) -> dic
                 return
             low = u.lower()
             if req.resource_type == "media" or any(
-                ext in low for ext in (".mp3", ".aac", ".m3u8", ".pls", "streamtheworld", "radyotvonline", "powerapp", "numberone", "netradyom", "radyomadyo", "icecast", "shoutcast", "radyo", ":8000", ":8080", ":9", ";stream", "livestream")
+                ext in low for ext in (".mp3", ".aac", ".m3u8", ".pls", "streamtheworld", "radyotvonline", "powerapp", "numberone", "mediatriple", "netradyom", "radyomadyo", "icecast", "shoutcast", "radyo", ":8000", ":8080", ":9", ";stream", "livestream")
             ):
                 captured_url = u
 
@@ -197,7 +197,7 @@ async def capture_radio_stream(semaphore, context, radio: dict, num: int) -> dic
                         continue
                     try:
                         f_html = await frame.content()
-                        m = re.search(r"""["'](https?://[^"']+(?:\.mp3|\.aac|\.m3u8|streamtheworld|powerapp|numberone|radyotvonline|:\d{2,5}/)[^"']*)["']""", f_html, re.I)
+                        m = re.search(r"""["'](https?://[^"']+(?:\.mp3|\.aac|\.m3u8|streamtheworld|powerapp|numberone|mediatriple|radyotvonline|:\d{2,5}/)[^"']*)["']""", f_html, re.I)
                         if m and is_valid_audio_url(m.group(1)):
                             captured_url = m.group(1).replace("\\/", "/")
                             break
@@ -206,7 +206,7 @@ async def capture_radio_stream(semaphore, context, radio: dict, num: int) -> dic
 
             if not captured_url:
                 content = await page.content()
-                m = re.search(r"""["'](https?://[^"']+(?:\.mp3|\.aac|\.m3u8|streamtheworld|powerapp|numberone|radyotvonline|:\d{2,5}/)[^"']*)["']""", content, re.I)
+                m = re.search(r"""["'](https?://[^"']+(?:\.mp3|\.aac|\.m3u8|streamtheworld|powerapp|numberone|mediatriple|radyotvonline|:\d{2,5}/)[^"']*)["']""", content, re.I)
                 if m and is_valid_audio_url(m.group(1)):
                     captured_url = m.group(1).replace("\\/", "/")
 
@@ -236,7 +236,7 @@ def write_m3u(streams: list[dict]) -> None:
     log.info(f"Toplam {len(streams)} radyo kanalı kendi kategorileriyle '{OUTPUT_FILE}' dosyasına kaydedildi.")
 
 async def main() -> None:
-    log.info(f'Tüm kategoriler taranıyor: "{BASE_URL}"')
+    log.info(f'Tüm kategoriler ve radyo grupları taranıyor: "{BASE_URL}"')
     async with async_playwright() as p:
         browser = await p.chromium.launch(
             headless=True,
