@@ -19,6 +19,7 @@ M3U8_RX = re.compile(r"""https?://live\.radyofenomen\.com/[a-z0-9_-]+/abr/playli
 async def scrape_fenomen() -> None:
     log.info(f"Taranıyor: {SITE}")
     results, seen = [], set()
+    skip_words = ("slider", "haber", "hediye", "video", "roportaj", "röportaj", "app", "play", "logo", "banner")
 
     async with async_playwright() as p:
         br = await p.chromium.launch(headless=True, args=["--disable-blink-features=AutomationControlled", "--no-sandbox"])
@@ -29,19 +30,16 @@ async def scrape_fenomen() -> None:
         await pg.goto(SITE, wait_until="domcontentloaded", timeout=30_000)
         await pg.wait_for_timeout(3000)
 
-        # Ana sayfadaki dairesel radyo kanalı kartlarını al
+        # Sayfadaki tüm kanal görsellerini ve kartlarını yakala
         cards = await pg.evaluate("""() => {
             const list = [];
-            document.querySelectorAll('a[href], div[onclick], li').forEach(el => {
-                const img = el.querySelector('img');
-                if (!img) return;
+            document.querySelectorAll('img').forEach(img => {
                 const src = img.getAttribute('data-src') || img.src || '';
-                const alt = (img.alt || el.getAttribute('title') || '').trim();
-                const href = el.getAttribute('href') || el.getAttribute('data-href') || '';
-                if (src.includes('/channels/') || src.includes('/radyolar/') || href.includes('/radyo-dinle/') || href.includes('/canli-dinle/')) {
-                    if (alt && alt.length >= 3 && !alt.toLowerCase().includes('slider')) {
-                        list.push({name: alt, logo: src, href: href});
-                    }
+                const alt = (img.alt || img.getAttribute('title') || '').trim();
+                const parent = img.closest('a, div, li');
+                const href = parent ? (parent.getAttribute('href') || parent.getAttribute('data-href') || '') : '';
+                if (src.includes('https://radyofenomen.com') && alt && alt.length >= 3 && alt.length <= 35) {
+                    list.push({name: alt, logo: src, href: href});
                 }
             });
             return list;
@@ -51,12 +49,13 @@ async def scrape_fenomen() -> None:
 
         for idx, card in enumerate(cards, 1):
             name = card["name"].replace("Dinle", "").replace("Canlı", "").strip()
-            if not name or name.lower() in seen:
+            low_check = (name + " " + card["logo"]).lower()
+            if not name or any(w in low_check for w in skip_words) or name.lower() in seen:
                 continue
             seen.add(name.lower())
 
             found_m3u8 = None
-            if card["href"]:
+            if card["href"] and not card["href"].startswith(("#", "javascript:")):
                 full_url = urljoin(SITE, card["href"])
                 try:
                     await pg.goto(full_url, wait_until="domcontentloaded", timeout=15_000)
@@ -68,8 +67,7 @@ async def scrape_fenomen() -> None:
                     pass
 
             if not found_m3u8:
-                # Türkçe karakterleri çevirip kanal kodunu üret (Örn: Fenomen Türk Yeniler -> fenomenturkyeniler)
-                tr_map = str.maketrans("çğıöşüÇĞİÖŞÜ ", "cgiosucgiosu-")
+                tr_map = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosucgiosu")
                 slug = name.translate(tr_map).lower()
                 slug = re.sub(r"[^a-z0-9]", "", slug)
                 if slug == "radyofenomen":
