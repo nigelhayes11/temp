@@ -74,9 +74,14 @@ async def scrape_numberone() -> None:
             pg.remove_listener("request", on_req)
 
             if found_m3u8:
-                title = item["name"] or urlsplit(item["url"]).path.strip("/").split("/")[-1].replace("-canli-radyo-dinle", "").replace("-dinle", "").replace("-", " ").title()
-                log.info(f"[{idx}] Yakalandı: {title} -> {found_m3u8}")
-                results.append({"name": title, "logo": item["logo"], "source": found_m3u8})
+                slug_title = urlsplit(item["url"]).path.strip("/").split("/")[-1]
+                slug_title = slug_title.replace("-canli-radyo-dinle", "").replace("-dinle", "").replace("-", " ").title()
+                raw_name = item["name"].strip()
+                title = slug_title if (not raw_name or raw_name.isdigit() or len(raw_name) < 3) else raw_name
+
+                if not any(r["source"] == found_m3u8 for r in results):
+                    log.info(f"[{idx}] Yakalandı: {title} -> {found_m3u8}")
+                    results.append({"name": title, "logo": item["logo"], "source": found_m3u8})
 
         await br.close()
 
