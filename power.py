@@ -1,6 +1,8 @@
 import asyncio
 import logging
+import re
 from pathlib import Path
+from urllib.parse import urljoin
 from playwright.async_api import async_playwright
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
@@ -10,13 +12,7 @@ SITE = "https://www.powerapp.com.tr/"
 OUT_FILE = Path("power.m3u")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 
-def is_stream(url: str) -> bool:
-    low = url.lower()
-    if not low.startswith("http"):
-        return False
-    if "chunks.m3u8" in low or "nimblesessionid" in low:
-        return False
-    return "https://powerapp.com.tr" in low or "https://powerapp.com.tr" in low or low.endswith(".m3u8")
+M3U8_REGEX = re.compile(r"""["'](https?://live\.powerapp\.com\.tr/[^"']+playlist\.m3u8[^"']*)["']""", re.I)
 async def scrape_power() -> None:
     log.info(f"Taranıyor: {SITE}")
     results, seen = [], set()
@@ -27,27 +23,20 @@ async def scrape_power() -> None:
         await ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
         pg = await ctx.new_page()
 
-        first_m3u8 = None
-        got = asyncio.Event()
-
-        def on_req(req):
-            nonlocal first_m3u8
-            if not first_m3u8 and is_stream(req.url):
-                first_m3u8 = req.url
-                got.set()
-
-        pg.on("request", on_req)
-
         await pg.goto(SITE, wait_until="domcontentloaded", timeout=30_000)
         await pg.wait_for_timeout(3000)
 
+        # Ana sayfadaki tüm radyo sayfalarının linklerini ve logolarını al
         cards = await pg.evaluate("""() => {
             const list = [];
-            document.querySelectorAll('img').forEach(img => {
+            document.querySelectorAll('a[href]').forEach(a => {
+                const img = a.querySelector('img');
+                if (!img) return;
                 const src = img.src || '';
                 const alt = (img.alt || '').trim();
-                if (src.includes('powerapp/channels/') && alt && !alt.includes(' - ')) {
-                    list.push({name: alt, logo: src});
+                const href = a.getAttribute('href') || '';
+                if (src.includes('powerapp/channels/') && alt && !alt.includes(' - ') && href) {
+                    list.push({name: alt, logo: src, href: href});
                 }
             });
             return list;
@@ -61,20 +50,31 @@ async def scrape_power() -> None:
                 continue
             seen.add(name)
 
-            first_m3u8 = None
-            got.clear()
+            page_url = urljoin(SITE, card["href"])
+            found_m3u8 = None
 
+            def on_req(req):
+                nonlocal found_m3u8
+                u = req.url
+                if not found_m3u8 and "https://powerapp.com.tr" in u and "playlist.m3u8" in u:
+                    found_m3u8 = u
+
+            pg.on("request", on_req)
             try:
-                el = pg.locator(f"img[alt='{name}']").first
-                await el.scroll_into_view_if_needed(timeout=2000)
-                await el.click(force=True, timeout=2000)
-                await asyncio.wait_for(got.wait(), timeout=4.0)
+                await pg.goto(page_url, wait_until="domcontentloaded", timeout=15_000)
+                await pg.wait_for_timeout(1500)
+                if not found_m3u8:
+                    html = await pg.content()
+                    m = M3U8_REGEX.search(html)
+                    if m:
+                        found_m3u8 = m.group(1).replace("\\/", "/")
             except Exception:
                 pass
+            pg.remove_listener("request", on_req)
 
-            if first_m3u8:
-                log.info(f"[{idx}] Yakalandı: {name} -> {first_m3u8}")
-                results.append({"name": name, "logo": card["logo"], "source": first_m3u8})
+            if found_m3u8:
+                log.info(f"[{idx}] Yakalandı: {name} -> {found_m3u8}")
+                results.append({"name": name, "logo": card["logo"], "source": found_m3u8})
 
         await br.close()
 
