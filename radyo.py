@@ -1,16 +1,17 @@
 import asyncio
+import html as html_lib
 import logging
 import re
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
 
 import httpx
-from selectolax.lexbor import LexborHTMLParser
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger("RADYO")
 
-BASE_URL = "https://www.canliradyodinle.fm"
+BASE_URL = "https://canliradyodinle.fm"
 OUTPUT_FILE = Path("radyo.m3u")
 GROUP_TITLE = "📻TÜRKİYE RADYOLARI📻"
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
@@ -20,6 +21,39 @@ SKIP_SLUGS = {
     "kategori", "radyo-gruplari", "sehir", "frekanslar", "yardim",
     "kunye", "iletisim", "gizlilik-politikasi", "dmca", "radyonu-ekle", "wp-content"
 }
+
+class LinkParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self._in_a = False
+        self._href = ""
+        self._text = []
+        self._img = ""
+
+    def handle_starttag(self, tag, attrs):
+        attr_dict = dict(attrs)
+        if tag == "a" and "href" in attr_dict:
+            self._in_a = True
+            self._href = attr_dict["href"]
+            self._text = []
+            self._img = ""
+        elif tag == "img" and self._in_a:
+            src = attr_dict.get("data-src") or attr_dict.get("src") or ""
+            if src and not src.startswith("data:"):
+                self._img = src
+            alt = attr_dict.get("alt", "")
+            if alt and not self._text:
+                self._text.append(alt)
+
+    def handle_data(self, data):
+        if self._in_a:
+            self._text.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._in_a:
+            self.links.append((self._href, " ".join("".join(self._text).split()), self._img))
+            self._in_a = False
 
 async def get_radio_pages(client: httpx.AsyncClient) -> list[dict]:
     radios, seen = [], set()
@@ -32,9 +66,11 @@ async def get_radio_pages(client: httpx.AsyncClient) -> list[dict]:
         log.error(f"Bağlantı hatası: {e}")
         return radios
 
-    soup = LexborHTMLParser(r.text)
-    for a in soup.css("a[href]"):
-        href = a.attributes.get("href", "").strip()
+    parser = LinkParser()
+    parser.feed(r.text)
+
+    for href, raw_text, img_src in parser.links:
+        href = href.strip()
         if not href or href.startswith(("#", "javascript:")):
             continue
 
@@ -46,20 +82,11 @@ async def get_radio_pages(client: httpx.AsyncClient) -> list[dict]:
         if not path or "/" in path or any(s in path.lower() for s in SKIP_SLUGS):
             continue
 
-        # Radyo adını ve logosunu çek
-        name = " ".join(a.text().split()).replace("Dinle", "").strip()
-        logo = ""
-        for img in a.css("img"):
-            src = img.attributes.get("data-src") or img.attributes.get("src") or ""
-            if src and not src.startswith("data:"):
-                logo = urljoin(BASE_URL, src)
-            if not name:
-                alt = img.attributes.get("alt", "").replace("Dinle", "").strip()
-                if alt:
-                    name = alt
-
+        name = html_lib.unescape(raw_text).replace("Dinle", "").strip()
         if not name:
             name = path.replace("-", " ").title()
+
+        logo = urljoin(BASE_URL, img_src) if img_src else ""
 
         if full_url not in seen:
             seen.add(full_url)
@@ -80,33 +107,24 @@ async def extract_stream(client: httpx.AsyncClient, radio: dict, num: int) -> di
                 return None
 
             html = r.text
-            soup = LexborHTMLParser(html)
-
-            # 1. HTML audio / source veya data özniteliklerinde ses akışı ara
             stream_url = None
-            audio_el = soup.css_first("audio source[src], audio[src], [data-stream], [data-url], [data-src]")
-            if audio_el:
-                for attr in ("src", "data-stream", "data-url", "data-src"):
-                    val = audio_el.attributes.get(attr, "").strip()
-                    if val.startswith("http") and not val.endswith((".js", ".css", ".png", ".jpg")):
-                        stream_url = val
-                        break
 
-            # 2. Sayfa içi JS/JSON içindeki Icecast/Shoutcast/HLS yayın adresini ara
-            if not stream_url:
-                patterns = [
-                    r"""["'](https?://[^"']+\.(?:mp3|aac|m3u8|pls|ogg)(?:\?[^"']*)?)["']""",
-                    r"""(?:stream|url|file|source|mp3|aac)\s*[:=]\s*["'](https?://[^"']+)["']""",
-                    r"""["'](https?://[^"']+:\d{2,5}/[^"']*)["']""",
-                ]
-                for pat in patterns:
-                    for m in re.finditer(pat, html, re.I):
-                        candidate = m.group(1).replace("\\/", "/")
-                        if not any(x in candidate.lower() for x in (".js", ".css", ".png", ".jpg", "google", "facebook", "wp-content")):
-                            stream_url = candidate
-                            break
-                    if stream_url:
+            patterns = [
+                r"""<(?:audio|source)[^>]+src=["'](https?://[^"']+)["']""",
+                r"""data-(?:stream|url|src)=["'](https?://[^"']+)["']""",
+                r"""["'](https?://[^"']+\.(?:mp3|aac|m3u8|pls|ogg)(?:\?[^"']*)?)["']""",
+                r"""(?:stream|url|file|source|mp3|aac)\s*[:=]\s*["'](https?://[^"']+)["']""",
+                r"""["'](https?://[^"']+:\d{2,5}/[^"']*)["']""",
+            ]
+
+            for pat in patterns:
+                for m in re.finditer(pat, html, re.I):
+                    candidate = m.group(1).replace("\\/", "/")
+                    if not any(x in candidate.lower() for x in (".js", ".css", ".png", ".jpg", ".svg", "google", "facebook", "wp-content")):
+                        stream_url = candidate
                         break
+                if stream_url:
+                    break
 
             if not stream_url:
                 return None
