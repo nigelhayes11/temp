@@ -4,7 +4,7 @@ import logging
 import re
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import httpx
 
@@ -18,8 +18,8 @@ USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 SEMAPHORE = asyncio.Semaphore(15)
 
 SKIP_SLUGS = {
-    "kategori", "radyo-gruplari", "sehir", "frekanslar", "yardim",
-    "kunye", "iletisim", "gizlilik-politikasi", "dmca", "radyonu-ekle", "wp-content"
+    "favoriler", "kategori", "radyo-gruplari", "sehir", "frekanslar", "yardim",
+    "kunye", "iletisim", "gizlilik-politikasi", "dmca", "radyonu-ekle", "wp-content", "feed"
 }
 
 class LinkParser(HTMLParser):
@@ -74,19 +74,20 @@ async def get_radio_pages(client: httpx.AsyncClient) -> list[dict]:
         if not href or href.startswith(("#", "javascript:")):
             continue
 
-        full_url = urljoin(BASE_URL, href)
-        if not full_url.startswith(BASE_URL) or full_url.rstrip("/") == BASE_URL:
+        full_url = urljoin(f"{BASE_URL}/", href)
+        parsed = urlsplit(full_url)
+        if "canliradyodinle.fm" not in parsed.netloc:
             continue
 
-        path = full_url.replace(BASE_URL, "").strip("/")
-        if not path or "/" in path or any(s in path.lower() for s in SKIP_SLUGS):
+        path = parsed.path.strip("/")
+        if not path or any(s in path.lower() for s in SKIP_SLUGS):
             continue
 
         name = html_lib.unescape(raw_text).replace("Dinle", "").strip()
         if not name:
-            name = path.replace("-", " ").title()
+            name = path.split("/")[-1].replace("-", " ").title()
 
-        logo = urljoin(BASE_URL, img_src) if img_src else ""
+        logo = urljoin(f"{BASE_URL}/", img_src) if img_src else ""
 
         if full_url not in seen:
             seen.add(full_url)
@@ -120,7 +121,7 @@ async def extract_stream(client: httpx.AsyncClient, radio: dict, num: int) -> di
             for pat in patterns:
                 for m in re.finditer(pat, html, re.I):
                     candidate = m.group(1).replace("\\/", "/")
-                    if not any(x in candidate.lower() for x in (".js", ".css", ".png", ".jpg", ".svg", "google", "facebook", "wp-content")):
+                    if not any(x in candidate.lower() for x in (".js", ".css", ".png", ".jpg", ".svg", "google", "facebook", "wp-content", "canliradyodinle.fm")):
                         stream_url = candidate
                         break
                 if stream_url:
