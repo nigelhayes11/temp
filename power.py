@@ -2,7 +2,7 @@ import asyncio
 import logging
 import re
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 from playwright.async_api import async_playwright
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
@@ -12,7 +12,7 @@ SITE = "https://www.powerapp.com.tr/"
 OUT_FILE = Path("power.m3u")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 
-M3U8_REGEX = re.compile(r"""["'](https?://live\.powerapp\.com\.tr/[^"']+playlist\.m3u8[^"']*)["']""", re.I)
+M3U8_ALL = re.compile(r"""https?://live\.powerapp\.com\.tr/[a-z0-9_-]+/(?:abr|[0-9]+)/playlist\.m3u8""", re.I)
 async def scrape_power() -> None:
     log.info(f"Taranıyor: {SITE}")
     results, seen = [], set()
@@ -26,7 +26,6 @@ async def scrape_power() -> None:
         await pg.goto(SITE, wait_until="domcontentloaded", timeout=30_000)
         await pg.wait_for_timeout(3000)
 
-        # Ana sayfadaki tüm radyo sayfalarının linklerini ve logolarını al
         cards = await pg.evaluate("""() => {
             const list = [];
             document.querySelectorAll('a[href]').forEach(a => {
@@ -51,13 +50,15 @@ async def scrape_power() -> None:
             seen.add(name)
 
             page_url = urljoin(SITE, card["href"])
+            slug = urlsplit(page_url).path.strip("/").split("/")[-1].lower()
             found_m3u8 = None
 
             def on_req(req):
                 nonlocal found_m3u8
-                u = req.url
+                u = req.url.split("|")[0].strip()
                 if not found_m3u8 and "https://powerapp.com.tr" in u and "playlist.m3u8" in u:
-                    found_m3u8 = u
+                    if slug == "powerfm" or "powerfmadver" not in u:
+                        found_m3u8 = u
 
             pg.on("request", on_req)
             try:
@@ -65,9 +66,15 @@ async def scrape_power() -> None:
                 await pg.wait_for_timeout(1500)
                 if not found_m3u8:
                     html = await pg.content()
-                    m = M3U8_REGEX.search(html)
-                    if m:
-                        found_m3u8 = m.group(1).replace("\\/", "/")
+                    matches = M3U8_ALL.findall(html)
+                    # Önce o kanala özel slug eşleşmesini ara, yoksa genel eşleşmeyi al
+                    for m in matches:
+                        clean_u = m.split("|")[0].strip()
+                        if slug in clean_u.lower() or (slug != "powerfm" and "powerfmadver" not in clean_u.lower()):
+                            found_m3u8 = clean_u
+                            break
+                    if not found_m3u8 and matches:
+                        found_m3u8 = matches[0].split("|")[0].strip()
             except Exception:
                 pass
             pg.remove_listener("request", on_req)
