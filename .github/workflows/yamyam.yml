@@ -35,9 +35,9 @@ jobs:
         continue-on-error: true
         run: python ppv.py
         
-      - name: Run power.py
+      - name: Run numberone.py
         continue-on-error: true
-        run: python power.py
+        run: python numberone.py
 
         
 
