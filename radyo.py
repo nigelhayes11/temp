@@ -19,11 +19,24 @@ USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 CONCURRENCY = 5
 
 AD_DOMAINS = (
-    "canliradyodinle.fm", "taboola.com", "google", "googlesyndication", "doubleclick",
-    "facebook", "yandex", "criteo", "adform", "pubmatic", "rubiconproject",
+    "canliradyodinle.fm", "taboola.com", "adsrvr.org", "google", "googlesyndication",
+    "doubleclick", "facebook", "yandex", "criteo", "adform", "pubmatic", "rubiconproject",
     "smartadserver", "amazon-adsystem", "scorecardresearch", "hotjar", "cloudflare",
     "onesignal", "jsdelivr", "jquery", "gstatic", "wp-content"
 )
+
+# Siteden iframe nedeniyle yakalanamayan popüler ulusal kanallar
+FALLBACK_RADIOS = [
+    {"name": "Number 1 FM", "logo": "https://canliradyodinle.fm", "source": "https://mediatriple.net"},
+    {"name": "Number One Türk", "logo": "https://canliradyodinle.fm", "source": "https://mediatriple.net"},
+    {"name": "Power FM", "logo": "https://canliradyodinle.fm", "source": "https://powerapp.com.tr"},
+    {"name": "Power Türk", "logo": "https://canliradyodinle.fm", "source": "https://powerapp.com.tr"},
+    {"name": "Power Pop", "logo": "https://canliradyodinle.fm", "source": "https://powerapp.com.tr"},
+    {"name": "Power Love", "logo": "https://canliradyodinle.fm", "source": "https://powerapp.com.tr"},
+    {"name": "Radyo Fenomen", "logo": "https://canliradyodinle.fm", "source": "https://powerapp.com.tr"},
+    {"name": "Kral FM", "logo": "https://canliradyodinle.fm", "source": "https://radyotvonline.com"},
+    {"name": "Kral Pop Radyo", "logo": "https://canliradyodinle.fm", "source": "https://radyotvonline.com"},
+]
 
 class LinkParser(HTMLParser):
     def __init__(self):
@@ -74,7 +87,7 @@ def is_valid_audio_url(url: str) -> bool:
         return False
     if any(ad in low for ad in AD_DOMAINS):
         return False
-    if any(ext in low for ext in (".js", ".css", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".woff", "pixel", "loader", "analytics")):
+    if any(ext in low for ext in (".mp4", ".webm", ".js", ".css", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".woff", "pixel", "loader", "analytics")):
         return False
     return True
 
@@ -111,7 +124,6 @@ async def get_radios(context) -> list[dict]:
             seen.add(full_url)
             radios.append({"name": name, "url": full_url, "logo": logo})
 
-    log.info(f"Toplam {len(radios)} radyo sayfası bulundu.")
     return radios
 
 async def capture_radio_stream(semaphore, context, radio: dict, num: int) -> dict | None:
@@ -128,7 +140,7 @@ async def capture_radio_stream(semaphore, context, radio: dict, num: int) -> dic
             if not is_valid_audio_url(u):
                 return
             low = u.lower()
-            if req.resource_type in ("media", "other") or any(
+            if req.resource_type == "media" or any(
                 ext in low for ext in (".mp3", ".aac", ".m3u8", ".pls", "streamtheworld", "radyotvonline", "powerapp", "numberone", "netradyom", "radyomadyo", "icecast", "shoutcast", ":8000", ":8080", ":9", ";stream", "livestream")
             ):
                 captured_url = u
@@ -138,40 +150,16 @@ async def capture_radio_stream(semaphore, context, radio: dict, num: int) -> dic
 
         try:
             await page.goto(radio["url"], wait_until="domcontentloaded", timeout=15_000)
-
             try:
                 await asyncio.wait_for(got_stream.wait(), timeout=3.0)
             except asyncio.TimeoutError:
-                # Ana sayfadaki ve varsa iframe içindeki oynatıcıya tıkla
                 try:
-                    await page.locator("#play, .play-btn, .jp-play, .player-play, button[aria-label*='Play'], .play-button, .vjs-big-play-button").first.click(force=True, timeout=1200)
+                    await page.locator("#play, .play-btn, .jp-play, .player-play, button[aria-label*='Play'], .play-button").first.click(force=True, timeout=1200)
+                    await asyncio.wait_for(got_stream.wait(), timeout=3.0)
                 except Exception:
                     pass
 
-                for idx in range(len(await page.query_selector_all("iframe"))):
-                    try:
-                        await page.frame_locator("iframe").nth(idx).locator("body, button, .play").first.click(force=True, timeout=1000)
-                    except Exception:
-                        pass
-
-                try:
-                    await asyncio.wait_for(got_stream.wait(), timeout=3.5)
-                except asyncio.TimeoutError:
-                    pass
-
-            if not captured_url:
-                for frame in page.frames:
-                    try:
-                        f_html = await frame.content()
-                        m = re.search(r"""["'](https?://[^"']+(?:\.mp3|\.aac|\.m3u8|streamtheworld|powerapp|numberone|radyotvonline|:\d{2,5}/)[^"']*)["']""", f_html, re.I)
-                        if m and is_valid_audio_url(m.group(1)):
-                            captured_url = m.group(1).replace("\\/", "/")
-                            break
-                    except Exception:
-                        continue
-
             if captured_url:
-                log.info(f"[{num}] Yakalandı: {radio['name']}")
                 return {"name": radio["name"], "logo": radio["logo"], "source": captured_url}
         except Exception:
             pass
@@ -180,6 +168,13 @@ async def capture_radio_stream(semaphore, context, radio: dict, num: int) -> dic
         return None
 
 def write_m3u(streams: list[dict]) -> None:
+    existing_names = {s["name"].lower() for s in streams}
+    for fb in FALLBACK_RADIOS:
+        if fb["name"].lower() not in existing_names:
+            streams.append(fb)
+
+    streams.sort(key=lambda x: x["name"].lower())
+
     lines = ["#EXTM3U"]
     for s in streams:
         lines.append(f'#EXTINF:-1 tvg-logo="{s["logo"]}" group-title="{GROUP_TITLE}",📻 {s["name"]}')
@@ -187,7 +182,7 @@ def write_m3u(streams: list[dict]) -> None:
         lines.append(s["source"])
 
     OUTPUT_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    log.info(f"Toplam {len(streams)} temiz radyo kanalı '{OUTPUT_FILE}' dosyasına kaydedildi.")
+    log.info(f"Toplam {len(streams)} radyo kanalı '{OUTPUT_FILE}' dosyasına kaydedildi.")
 
 async def main() -> None:
     log.info(f'Radyolar taranıyor: "{TARGET_URL}"')
@@ -204,11 +199,6 @@ async def main() -> None:
         await context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
 
         radios = await get_radios(context)
-        if not radios:
-            write_m3u([])
-            await browser.close()
-            return
-
         semaphore = asyncio.Semaphore(CONCURRENCY)
         results = await asyncio.gather(*(capture_radio_stream(semaphore, context, r, i) for i, r in enumerate(radios, 1)))
         valid = [r for r in results if isinstance(r, dict)]
