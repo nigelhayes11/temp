@@ -19,7 +19,7 @@ M3U8_RX = re.compile(r"""https?://live\.radyofenomen\.com/[a-z0-9_-]+/abr/playli
 async def scrape_fenomen() -> None:
     log.info(f"Taranıyor: {SITE}")
     results, seen = [], set()
-    skip_words = ("slider", "haber", "hediye", "video", "roportaj", "röportaj", "app", "play", "logo", "banner")
+    skip_words = ("slider", "haber", "hediye", "video", "roportaj", "app", "play", "tvbox", "facebook", "twitter", "instagram")
 
     async with async_playwright() as p:
         br = await p.chromium.launch(headless=True, args=["--disable-blink-features=AutomationControlled", "--no-sandbox"])
@@ -30,17 +30,16 @@ async def scrape_fenomen() -> None:
         await pg.goto(SITE, wait_until="domcontentloaded", timeout=30_000)
         await pg.wait_for_timeout(3000)
 
-        # Sayfadaki tüm kanal görsellerini ve kartlarını yakala
+        # alt şartı olmadan /image/0x0/u/ altındaki radyo görsellerini ve linklerini al
         cards = await pg.evaluate("""() => {
             const list = [];
             document.querySelectorAll('img').forEach(img => {
                 const src = img.getAttribute('data-src') || img.src || '';
-                const alt = (img.alt || img.getAttribute('title') || '').trim();
+                if (!src.includes('/image/0x0/u/')) return;
                 const parent = img.closest('a, div, li');
                 const href = parent ? (parent.getAttribute('href') || parent.getAttribute('data-href') || '') : '';
-                if (src.includes('https://radyofenomen.com') && alt && alt.length >= 3 && alt.length <= 35) {
-                    list.push({name: alt, logo: src, href: href});
-                }
+                const alt = (img.alt || img.getAttribute('title') || (parent ? parent.innerText : '') || '').trim();
+                list.push({name: alt, logo: src, href: href});
             });
             return list;
         }""")
@@ -48,11 +47,17 @@ async def scrape_fenomen() -> None:
         log.info(f"Bulunan ham kanal kartı: {len(cards)}")
 
         for idx, card in enumerate(cards, 1):
-            name = card["name"].replace("Dinle", "").replace("Canlı", "").strip()
-            low_check = (name + " " + card["logo"]).lower()
-            if not name or any(w in low_check for w in skip_words) or name.lower() in seen:
+            low_check = (card["name"] + " " + card["logo"] + " " + card["href"]).lower()
+            if any(w in low_check for w in skip_words):
                 continue
-            seen.add(name.lower())
+
+            # İsim boşsa resim dosya adından veya href'ten çıkar
+            raw_source = card["name"] or urlsplit(card["href"]).path.split("/")[-1] or urlsplit(card["logo"]).path.split("/")[-1]
+            clean_name = re.sub(r"\.(png|jpg|jpeg|webp)$", "", raw_source, flags=re.I)
+            clean_name = clean_name.replace("-", " ").replace("_", " ").strip().title()
+            if not clean_name or len(clean_name) < 3 or clean_name.lower() in seen:
+                continue
+            seen.add(clean_name.lower())
 
             found_m3u8 = None
             if card["href"] and not card["href"].startswith(("#", "javascript:")):
@@ -68,14 +73,14 @@ async def scrape_fenomen() -> None:
 
             if not found_m3u8:
                 tr_map = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosucgiosu")
-                slug = name.translate(tr_map).lower()
+                slug = clean_name.translate(tr_map).lower()
                 slug = re.sub(r"[^a-z0-9]", "", slug)
                 if slug == "radyofenomen":
                     slug = "fenomen"
                 found_m3u8 = f"{LIVE_HOST}/{slug}/abr/playlist.m3u8"
 
-            log.info(f"[{idx}] Eklendi: {name} -> {found_m3u8}")
-            results.append({"name": name, "logo": card["logo"], "source": found_m3u8})
+            log.info(f"[{idx}] Eklendi: {clean_name} -> {found_m3u8}")
+            results.append({"name": clean_name, "logo": card["logo"], "source": found_m3u8})
 
         await br.close()
 
