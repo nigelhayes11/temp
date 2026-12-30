@@ -27,9 +27,9 @@ jobs:
           pip install httpx playwright
           playwright install --with-deps chromium
 
-      - name: Run strm.py
+      - name: Run ondemand.py
         continue-on-error: true
-        run: python strm.py
+        run: python ondemand.py
 
       
 
