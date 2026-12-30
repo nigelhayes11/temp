@@ -10,7 +10,7 @@ from playwright.async_api import async_playwright
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger("RADYO")
 
-SITE = "https://canliradyodinle.fm"
+SITE = "https://www.canliradyodinle.fm"
 OUT_M3U = Path("radyo.m3u")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 WORKERS = 6
@@ -63,7 +63,7 @@ def check_audio(u: str) -> bool:
     low = u.lower()
     if not low.startswith("http") or any(x in low for x in ADS):
         return False
-    return not any(x in low for x in (".mp4", ".webm", ".js", ".css", ".png", ".jpg", ".gif", ".svg", ".woff", "pixel", "loader", "analytics"))
+    return not any(x in low for x in (".mp4", ".webm", ".js", ".css", ".png", ".jpg", ".gif", ".svg", ".woff", "pixel", "loader", "analytics", "schema.org", "w3.org"))
 async def collect_groups_and_stations(ctx) -> list[dict]:
     pg = await ctx.new_page()
     groups, seen_g = [], set()
@@ -93,6 +93,7 @@ async def collect_groups_and_stations(ctx) -> list[dict]:
             seen_g.add(full)
             groups.append({"group": gname, "url": full})
 
+    groups.sort(key=lambda x: 0 if any(k in x["group"] for k in ("NUMBER", "POWER", "FENOMEN", "PAL", "KARNAVAL")) else 1)
     log.info(f"Bulunan gruplar ({len(groups)}): {[g['group'] for g in groups]}")
 
     stations, seen_s = [], set()
@@ -133,12 +134,12 @@ async def grab_stream(sem, ctx, st: dict, idx: int) -> dict | None:
     async with sem:
         pg = await ctx.new_page()
         found = None
-        rx = re.compile(r"""["'](https?://[^"']+(?:\.mp3|\.aac|\.m3u8|\.pls|streamtheworld|powerapp|numberone|mediatriple|radyotvonline|netradyom|radyomadyo|icecast|shoutcast|/stream|/live|:\d{2,5}/)[^"']*)["']""", re.I)
+        rx = re.compile(r"""["'](https?://[^"']+(?:\.mp3|\.aac|\.m3u8|\.pls|icecast\.audio|mediatriple\.net/[a-z0-9_/-]+|powerapp\.com\.tr/[a-z0-9_/-]+|streamtheworld|radyotvonline|netradyom|radyomadyo|icecast|shoutcast|/stream|/live|:\d{2,5}/)[^"']*)["']""", re.I)
 
         def on_req(req):
             nonlocal found
             if not found and check_audio(req.url):
-                if req.resource_type == "media" or rx.search(f'"{req.url}"'):
+                if req.resource_type in ("media", "other") or rx.search(f'"{req.url}"'):
                     found = req.url
 
         async def on_resp(resp):
@@ -181,6 +182,13 @@ async def grab_stream(sem, ctx, st: dict, idx: int) -> dict | None:
                             break
                     except Exception:
                         continue
+            if not found:
+                main_html = await pg.content()
+                for m in rx.finditer(main_html):
+                    c = m.group(1).replace("\\/", "/")
+                    if check_audio(c):
+                        found = c
+                        break
             if found:
                 log.info(f"[{idx}] {st['group']} -> {st['name']}")
                 return {"group": st["group"], "name": st["name"], "logo": st["logo"], "source": hlib.unescape(found)}
