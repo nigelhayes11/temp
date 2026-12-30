@@ -7,8 +7,10 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 log = logging.getLogger("POWER")
 
 SITE = "https://powerapp.com.tr"
+STREAM_HOST = "https://" + "https://powerapp.com.tr"
 OUT_FILE = Path("power.m3u")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+
 async def scrape_power() -> None:
     log.info(f"Taranıyor: {SITE}")
     results, seen = [], set()
@@ -47,11 +49,11 @@ async def scrape_power() -> None:
 
             slug = card["href"].strip("/").split("/")[-1].lower()
             if slug == "powerfm":
-                stream_url = "https://powerapp.com.tr"
+                stream_url = f"{STREAM_HOST}/powerfmadver/abr/playlist.m3u8"
             elif slug == "powerturk":
-                stream_url = "https://powerapp.com.tr"
+                stream_url = f"{STREAM_HOST}/powerturkadver/abr/playlist.m3u8"
             else:
-                stream_url = f"https://powerapp.com.tr{slug}/abr/playlist.m3u8"
+                stream_url = f"{STREAM_HOST}/{slug}/abr/playlist.m3u8"
 
             log.info(f"[{idx}] Eklendi: {name} -> {stream_url}")
             results.append({"name": name, "logo": card["logo"], "source": stream_url})
