@@ -1,116 +1,124 @@
 import asyncio
 import logging
 import re
+import urllib.request
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin
 from playwright.async_api import async_playwright
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger("KARNAVAL")
 
-SITE_MAIN = "https://karnaval.com"
-SITE_RADIOS = "https://karnaval.com"
+SITE_RADIOS = "https://karnaval.com/radyolar"
 OUT_FILE = Path("karnaval.m3u")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 
-STREAM_RX = re.compile(
-    r"""https?://[^\s"'<>\\]+(?:streamtheworld\.com/api/livestream-redirect/[^\s"'<>\\]+|\.m3u8|\.mp3|\.aac)[^\s"'<>\\]*""",
-    re.I
-)
+# Karnaval Triton Digital (StreamTheWorld) kalıcı yayın kodları
+KARNAVAL_STATIONS = [
+    ("SUPER_FM", "Süper FM", "superfm"),
+    ("METRO_FM", "Metro FM", "metrofm"),
+    ("JOY_FM", "Joy FM", "joyfm"),
+    ("JOY_TURK", "Joy Türk", "joyturk"),
+    ("JOY_TURK_AKUSTIK", "Joy Türk Akustik", "joyturk-akustik"),
+    ("JOY_TURK_ROCK", "Joy Türk Rock", "joyturk-rock"),
+    ("JOY_JAZZ", "Joy Jazz", "joyjazz"),
+    ("VIRGIN_RADIO", "Virgin Radio Türkiye", "virginradio"),
+    ("POP90", "Pop 90", "pop90"),
+    ("RETRO_TURK", "Retro Türk", "retroturk"),
+    ("RADIO_MYDONOSE", "Radio Mydonose", "radiomydonose"),
+    ("MYDONOSE_TURK", "Mydonose Türk", "mydonoseturk"),
+    ("BORUSAN_KLASIK", "Borusan Klasik", "borusanklasik"),
+    ("EFKAR", "Efkar FM", "efkar"),
+    ("RADYO_GONUL", "Radyo Gönül", "radyogonul"),
+    ("KARADENIZ_RADYO", "Karadeniz Radyo", "karadeniz"),
+    ("MAKAM_RADYO", "Makam Radyo", "makam"),
+    ("BASKA_RADYO", "Başka Radyo", "baskaradyo"),
+    ("BABY_JOY", "Baby Joy", "babyjoy"),
+    ("MISIL_MISIL_NINNILER", "Mışıl Mışıl Ninniler", "misil-misil-ninniler"),
+    ("EFSANE_SEZEN", "Efsane Sezen", "efsane-sezen"),
+    ("EFSANE_KAYAHAN", "Efsane Kayahan", "efsane-kayahan"),
+    ("FLASHBACK", "Flashback", "flashback"),
+    ("DANS_TURK", "Dans Türk", "dansturk"),
+    ("METRO_80LER", "Metro 80'ler", "metro-80ler"),
+    ("POP_HITS", "Pop Hits", "pop-hits"),
+    ("POP_TR", "Pop TR", "pop-tr"),
+    ("POPBESK", "Popbesk", "popbesk"),
+    ("KPOP", "K-Pop", "kpop"),
+    ("KISS_FM", "Kiss FM", "kissfm"),
+    ("KISS_TURK", "Kiss Türk", "kissturk"),
+    ("LITERAL_RADIO", "Literal Radio", "literal-radio"),
+    ("ODEA_RADYO", "Odea Radyo", "odea-radyo"),
+    ("RADYO_SOLE", "Radyo Sole", "radyo-sole"),
+    ("GREATEST_HITS", "Greatest Hits of All Time", "greatest-hits"),
+    ("YOL_ARKADASIM", "Yol Arkadaşım", "yol-arkadasim"),
+]
 
-async def scrape_karnaval() -> None:
-    results, links, seen_urls = [], [], set()
-
-    async with async_playwright() as p:
-        br = await p.chromium.launch(headless=True, args=["--disable-blink-features=AutomationControlled", "--no-sandbox"])
-        ctx = await br.new_context(user_agent=UA, locale="tr-TR", timezone_id="Europe/Istanbul")
-        await ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
-        pg = await ctx.new_page()
-
+def resolve_permanent_stream(station_code: str) -> str | None:
+    """Kalıcı redirect linkini test eder, çalışıyorsa redirect URL'sini döner."""
+    for suffix in ("128AAC.aac", ".mp3", "AAC.aac"):
+        redirect_url = f"https://streamtheworld.com{station_code}{suffix}"
+        req = urllib.request.Request(redirect_url, method="HEAD", headers={"User-Agent": UA})
         try:
-            await pg.goto(SITE_RADIOS, wait_until="domcontentloaded", timeout=30_000)
-            await pg.wait_for_timeout(3000)
+            with urllib.request.urlopen(req, timeout=6) as resp:
+                if resp.status in (200, 302):
+                    return redirect_url
+        except Exception:
+            pass
+    return None
 
-            found_links = await pg.evaluate("""() => {
+async def scrape_logos() -> dict:
+    """karnaval.com/radyolar sayfasından resmi kanal logolarını çeker."""
+    logos = {}
+    async with async_playwright() as p:
+        br = await p.chromium.launch(headless=True, args=["--no-sandbox"])
+        ctx = await br.new_context(user_agent=UA, locale="tr-TR")
+        pg = await ctx.new_page()
+        try:
+            await pg.goto(SITE_RADIOS, wait_until="domcontentloaded", timeout=25_000)
+            await pg.wait_for_timeout(2500)
+            items = await pg.evaluate("""() => {
                 const list = [];
                 document.querySelectorAll('a[href*="/radyolar/"]').forEach(a => {
-                    const href = a.href || '';
-                    if (!href || href.endsWith('/radyolar') || href.endsWith('/radyolar/')) return;
+                    const href = a.getAttribute('href') || '';
+                    const slug = href.split('/').filter(Boolean).pop() || '';
                     const img = a.querySelector('img');
-                    const logo = img ? (img.getAttribute('data-src') || img.src || '') : '';
-                    const name = (img?.alt || a.getAttribute('title') || a.innerText || '').trim().split('\\n')[0].trim();
-                    if (name && name.length >= 2) {
-                        list.push({ name, url: href, logo });
+                    const src = img ? (img.getAttribute('data-src') || img.src || '') : '';
+                    if (slug && src && !src.includes('bg_transparent')) {
+                        list.push({ slug: slug.toLowerCase(), logo: src });
                     }
                 });
                 return list;
             }""")
-
-            for item in found_links:
-                if item["url"] not in seen_urls:
-                    seen_urls.add(item["url"])
-                    links.append(item)
+            for it in items:
+                logos[it["slug"]] = urljoin(SITE_RADIOS, it["logo"])
         except Exception as e:
-            log.warning(f"Karnaval ana sayfa okunamadı: {e}")
+            log.warning(f"Logo çekme uyarısı: {e}")
+        finally:
+            await br.close()
+    return logos
 
-        log.info(f"Bulunan Karnaval radyo sayfası: {len(links)}")
+async def build_karnaval_m3u() -> None:
+    log.info("Karnaval logoları ve kalıcı yayın akışları hazırlanıyor...")
+    scraped_logos = await scrape_logos()
+    default_logo = "https://karnaval.com"
 
-        for idx, item in enumerate(links, 1):
-            found_stream = None
-
-            def on_req(req):
-                nonlocal found_stream
-                u = req.url.split("|")[0].strip()
-                low = u.lower()
-                if not found_stream and not any(x in low for x in (".js", ".css", ".png", ".jpg", ".svg", "google", "analytics", "facebook")):
-                    if any(k in low for k in ("streamtheworld.com", ".m3u8", ".mp3", ".aac", "https://karnaval.com")):
-                        found_stream = u
-
-            pg.on("request", on_req)
-            try:
-                await pg.goto(item["url"], wait_until="domcontentloaded", timeout=15_000)
-                await pg.wait_for_timeout(1500)
-
-                # Sayfadaki Dinle / Play butonuna basarak yayını tetikle
-                for sel in ["button:has-text('Dinle')", "a:has-text('Dinle')", ".play-btn", ".btn-play", "[class*='play']"]:
-                    try:
-                        btn = pg.locator(sel).first
-                        if await btn.count() > 0 and await btn.is_visible():
-                            await btn.click(timeout=1500)
-                            await pg.wait_for_timeout(1500)
-                            if found_stream:
-                                break
-                    except Exception:
-                        pass
-
-                if not found_stream:
-                    html = await pg.content()
-                    m = STREAM_RX.search(html)
-                    if m:
-                        found_stream = m.group(0).replace("\\/", "/").strip()
-            except Exception:
-                pass
-            pg.remove_listener("request", on_req)
-
-            if found_stream:
-                slug_title = urlsplit(item["url"]).path.strip("/").split("/")[-1].replace("-", " ").title()
-                title = item["name"] if len(item["name"]) >= 3 else slug_title
-                logo_url = urljoin(SITE_MAIN, item["logo"]) if item["logo"] else ""
-
-                if not any(r["source"] == found_stream for r in results):
-                    log.info(f"[{idx}] Yakalandı: {title} -> {found_stream}")
-                    results.append({"name": title, "logo": logo_url, "source": found_stream})
-
-        await br.close()
-
+    loop = asyncio.get_running_loop()
     lines = ["#EXTM3U"]
-    for r in results:
-        lines.append(f'#EXTINF:-1 tvg-logo="{r["logo"]}" group-title="📻 KARNAVAL",📻 {r["name"]}')
-        lines.append(f"#EXTVLCOPT:http-user-agent={UA}")
-        lines.append(r["source"])
+    count = 0
+
+    for code, name, slug in KARNAVAL_STATIONS:
+        stream_url = await loop.run_in_executor(None, resolve_permanent_stream, code)
+        if stream_url:
+            logo_url = scraped_logos.get(slug, default_logo)
+            lines.append(f'#EXTINF:-1 tvg-logo="{logo_url}" group-title="📻 KARNAVAL GRUBU",📻 {name}')
+            lines.append(stream_url)
+            count += 1
+            log.info(f"[OK] {name} -> {stream_url}")
+        else:
+            log.warning(f"[ATLANDI] Akış doğrulanamadı: {name} ({code})")
 
     OUT_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    log.info(f"Toplam {len(results)} Karnaval kanalı '{OUT_FILE}' dosyasına kaydedildi.")
+    log.info(f"Tamamlandı: Toplam {count} Karnaval radyosu '{OUT_FILE}' dosyasına kaydedildi.")
 
 if __name__ == "__main__":
-    asyncio.run(scrape_karnaval())
+    asyncio.run(build_karnaval_m3u())
