@@ -1,9 +1,9 @@
 import asyncio
 import logging
 import re
+import urllib.request
 from pathlib import Path
 from urllib.parse import urljoin
-import aiohttp
 from playwright.async_api import async_playwright
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
@@ -14,13 +14,14 @@ LIVE_HOST = "https://live.radyofenomen.com"
 OUT_FILE = Path("fenomen.m3u")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 
-async def verify_stream(session: aiohttp.ClientSession, slug: str) -> str | None:
-    """Linke istek atıp gerçekten #EXT-X-STREAM-INF dönüp dönmediğini doğrular."""
+def check_stream_sync(slug: str) -> str | None:
+    """Standart urllib ile yayının gerçekten aktif olup olmadığını doğrular."""
     url = f"{LIVE_HOST}/{slug}/abr/playlist.m3u8"
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
-        async with session.get(url, timeout=8) as resp:
+        with urllib.request.urlopen(req, timeout=8) as resp:
             if resp.status == 200:
-                text = await resp.text()
+                text = resp.read().decode("utf-8", errors="ignore")
                 if "#EXTM3U" in text and "chunks.m3u8" in text:
                     return url
     except Exception:
@@ -36,13 +37,12 @@ async def scrape_fenomen() -> None:
         ctx = await br.new_context(user_agent=UA, locale="tr-TR", timezone_id="Europe/Istanbul")
         pg = await ctx.new_page()
 
-        # Arka planda yüklenen API/JSON verilerinden gerçek slug ve logoları yakala
+        # Arka plan API/JSON verilerinden gerçek slug ve logoları yakala
         async def handle_response(res):
             try:
                 if "json" in res.headers.get("content-type", ""):
                     data = await res.json()
-                    raw_str = str(data)
-                    if "fenomen" in raw_str.lower():
+                    if "fenomen" in str(data).lower():
                         def walk(obj):
                             if isinstance(obj, dict):
                                 slug = obj.get("slug") or obj.get("code") or obj.get("stream")
@@ -68,7 +68,7 @@ async def scrape_fenomen() -> None:
         await pg.goto(SITE, wait_until="networkidle", timeout=35_000)
         await pg.wait_for_timeout(2000)
 
-        # DOM üzerindeki tüm radyo kartlarını, logoları ve olası slug'ları topla
+        # Sayfadaki radyo kartlarını, logoları ve olası slug'ları topla
         dom_cards = await pg.evaluate("""() => {
             const list = [];
             document.querySelectorAll('a, div[data-slug], li[data-slug], [data-radio]').forEach(el => {
@@ -107,28 +107,28 @@ async def scrape_fenomen() -> None:
     log.info(f"Toplam {len(candidates)} aday kanal bulundu. Canlı yayınlar doğrulanıyor...")
 
     verified_results = []
-    async with aiohttp.ClientSession(headers={"User-Agent": UA}) as http_session:
-        for slug, info in candidates.items():
-            stream_url = await verify_stream(http_session, slug)
-            if stream_url:
-                display_name = info["name"]
-                if not display_name.lower().startswith("fenomen") and "radyo" not in display_name.lower():
-                    display_name = f"Fenomen {display_name}"
-                log.info(f"[OK] {display_name} -> {stream_url}")
-                verified_results.append({
-                    "name": display_name,
-                    "logo": info["logo"],
-                    "source": stream_url
-                })
+    loop = asyncio.get_running_loop()
+    for slug, info in candidates.items():
+        stream_url = await loop.run_in_executor(None, check_stream_sync, slug)
+        if stream_url:
+            display_name = info["name"]
+            if not display_name.lower().startswith("fenomen") and "radyo" not in display_name.lower():
+                display_name = f"Fenomen {display_name}"
+            log.info(f"[OK] {display_name} -> {stream_url}")
+            verified_results.append({
+                "name": display_name,
+                "logo": info["logo"],
+                "source": stream_url
+            })
 
     # Televizo ve VLC uyumlu sade M3U çıktısı
     lines = ["#EXTM3U"]
-    for r in verified_results:
+    for r in results_sorted := verified_results:
         lines.append(f'#EXTINF:-1 tvg-logo="{r["logo"]}" group-title="📻 FENOMEN RADYOLARI",📻 {r["name"]}')
         lines.append(r["source"])
 
     OUT_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    log.info(f"Tamamlandı: {len(verified_results)} çalışan kanal '{OUT_FILE}' dosyasına kaydedildi.")
+    log.info(f"Tamamlandı: {len(results_sorted)} çalışan kanal '{OUT_FILE}' dosyasına kaydedildi.")
 
 if __name__ == "__main__":
     asyncio.run(scrape_fenomen())
