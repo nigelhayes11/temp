@@ -1,19 +1,79 @@
 #EXTM3U
-#EXTINF:-1 tvg-chno="1" tvg-id="Live.Event.us" tvg-name="[Germany DEL] Kolner Haie vs Bremerhaven | DE (PLAY)" tvg-logo="" group-title="Live Events",[Germany DEL] Kolner Haie vs Bremerhaven | DE (PLAY)
+#EXTINF:-1 tvg-chno="1" tvg-id="Live.Event.us" tvg-name="[NHL] Colorado Avalanche vs Utah Mammoth | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Colorado Avalanche vs Utah Mammoth | CA (PLAY)
 #EXTVLCOPT:http-referrer=https://nexa.st/
 #EXTVLCOPT:http-origin=https://nexa.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=7bb9c8db145ddbf8b75a8f98223221b4%2Findex.m3u8&e=1798712576&sig=7UVBkziVEagjAVPyVoMB9ih9tOVpTImcBiBZnFE0tHQ&v=1798710776-2742
+https://hls.lshls.st/secure_hls.php?path=1a4e64d8dc4457909cdb26dabbadae3a%2Findex.m3u8&e=1798742351&sig=Gcj7JNkZrSrRLdCr5y0jZExuBxTIsZw0MBUNNimVft4&v=1798740551-9395
 
-#EXTINF:-1 tvg-chno="2" tvg-id="Live.Event.us" tvg-name="[Australia A-League] Central Coast Mariners vs Melbourne City | EN (PLAY)" tvg-logo="" group-title="Live Events",[Australia A-League] Central Coast Mariners vs Melbourne City | EN (PLAY)
+#EXTINF:-1 tvg-chno="2" tvg-id="Live.Event.us" tvg-name="[NHL] Pittsburgh Penguins vs Ottawa Senators | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Pittsburgh Penguins vs Ottawa Senators | CA (PLAY)
 #EXTVLCOPT:http-referrer=https://nexa.st/
 #EXTVLCOPT:http-origin=https://nexa.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=9ae3de4b40a6ecfdd03fc90be82c4535%2Findex.m3u8&e=1798712576&sig=SogSN9EqZfKnzbspqwFrG-a6c2NJO8tBb2K_vOFDGEQ&v=1798710776-6619
+https://hls.lshls.st/secure_hls.php?path=9ae3de4b40a6ecfdd03fc90be82c4535%2Findex.m3u8&e=1798742351&sig=A6nqDV1rROfUvKdKVYo04dnOtF2OpsRL4FxtbAhbbG8&v=1798740551-4268
 
-#EXTINF:-1 tvg-chno="3" tvg-id="Live.Event.us" tvg-name="[Portugal Taca de Portugal] Felgueiras 1932 vs Estrela | PT (PLAY)" tvg-logo="" group-title="Live Events",[Portugal Taca de Portugal] Felgueiras 1932 vs Estrela | PT (PLAY)
+#EXTINF:-1 tvg-chno="3" tvg-id="Live.Event.us" tvg-name="[NBA] Brooklyn Nets vs Sacramento Kings | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] Brooklyn Nets vs Sacramento Kings | EN (PLAY)
 #EXTVLCOPT:http-referrer=https://nexa.st/
 #EXTVLCOPT:http-origin=https://nexa.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=452e62197617eee2172de9c2a1c7e936%2Findex.m3u8&e=1798712576&sig=4_SNgDQlN4fJecmnpbcPhgsuGzT-4O6SQI37Jp8EteE&v=1798710776-7686
+https://hls.lshls.st/secure_hls.php?path=f0e34dbfd8cd7a28da4a9cf3ad4b0fd3%2Findex.m3u8&e=1798742351&sig=0pWWd2M94dw8LHkpnw52uUrGqiB4sqlgCK6-lLyWLRM&v=1798740551-9112
+
+#EXTINF:-1 tvg-chno="4" tvg-id="Live.Event.us" tvg-name="[NHL] Carolina Hurricanes vs Detroit Red Wings | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Carolina Hurricanes vs Detroit Red Wings | CA (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=f0e34dbfd8cd7a28da4a9cf3ad4b0fd3%2Findex.m3u8&e=1798742351&sig=0pWWd2M94dw8LHkpnw52uUrGqiB4sqlgCK6-lLyWLRM&v=1798740551-4264
+
+#EXTINF:-1 tvg-chno="5" tvg-id="Live.Event.us" tvg-name="[NHL] Montreal Canadiens vs Tampa Bay Lightning | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Montreal Canadiens vs Tampa Bay Lightning | CA (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=efcf0daf38c7d00d886c3002cea356e1%2Findex.m3u8&e=1798742353&sig=ewPQtJzHI0i9Ry3F7bgH5a_xt9t23HGEPEn7ewy_vNg&v=1798740553-5115
+
+#EXTINF:-1 tvg-chno="6" tvg-id="Live.Event.us" tvg-name="[NHL] Washington Capitals vs Columbus Blue Jackets | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Washington Capitals vs Columbus Blue Jackets | CA (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=58c61f4546642149cd5f3f5b0c508dff%2Findex.m3u8&e=1798742353&sig=7EujdtPbASFt8BllpHUmCOVo-Z3aZo5A0dynZ-ydYqA&v=1798740553-6803
+
+#EXTINF:-1 tvg-chno="7" tvg-id="Live.Event.us" tvg-name="[NHL] St. Louis Blues vs Vegas Golden Knights | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] St. Louis Blues vs Vegas Golden Knights | CA (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=a2eb767a63c0646e710447c54083b3e4%2Findex.m3u8&e=1798742353&sig=TTRo_XEPO3CIvrRJmBQzBfE7aXFsfVz_ppOMauhi_dw&v=1798740553-6828
+
+#EXTINF:-1 tvg-chno="8" tvg-id="Live.Event.us" tvg-name="[NBA] San Antonio Spurs vs Charlotte Hornets | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] San Antonio Spurs vs Charlotte Hornets | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=75711b4c58321ffe37e598d58e779e2b%2Findex.m3u8&e=1798742353&sig=o1xMA0LoZgq6muw_7ee-dDlShmH-UxtOjG7oXBUC4JM&v=1798740553-9440
+
+#EXTINF:-1 tvg-chno="9" tvg-id="Live.Event.us" tvg-name="[NBA] Milwaukee Bucks vs Atlanta Hawks | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] Milwaukee Bucks vs Atlanta Hawks | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=5825d9248e99dddf41b59f26c2e66424%2Findex.m3u8&e=1798742354&sig=kZgSuPmPB1LlO0wLbtFfonqM_7g9QaDoAk69-uZ9tiM&v=1798740554-2419
+
+#EXTINF:-1 tvg-chno="10" tvg-id="Live.Event.us" tvg-name="[NBA] Los Angeles Clippers vs Cleveland Cavaliers | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] Los Angeles Clippers vs Cleveland Cavaliers | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=f6a214cf886d35a5591087d6a8ca8d58%2Findex.m3u8&e=1798742354&sig=jxY2ZW9IhYHCUD1pBARBDXoggj1sBEA6mbuYdGRwZpM&v=1798740554-8965
+
+#EXTINF:-1 tvg-chno="11" tvg-id="Live.Event.us" tvg-name="[NBA] Orlando Magic vs Indiana Pacers | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] Orlando Magic vs Indiana Pacers | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=7b145bbd4bf206f377e4cb4a72e4ab03%2Findex.m3u8&e=1798742355&sig=h09UDK9xp_a3vMwMRjs_jBBLkKyFLuXqVuLulzWYJrw&v=1798740555-4036
+
+#EXTINF:-1 tvg-chno="12" tvg-id="Live.Event.us" tvg-name="[NBA] Denver Nuggets vs Minnesota Timberwolves | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] Denver Nuggets vs Minnesota Timberwolves | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=ab65a2596ab462ff14bdfd6ee1055085%2Findex.m3u8&e=1798742355&sig=QHGu999uq3f77Yg1KJjJPsPze4bpk9W9nWL-ckyhDVk&v=1798740555-8256
+
+#EXTINF:-1 tvg-chno="13" tvg-id="Live.Event.us" tvg-name="[Saudi Arabia Pro League] Al Ittihad vs Al Taawon | EN (PLAY)" tvg-logo="" group-title="Live Events",[Saudi Arabia Pro League] Al Ittihad vs Al Taawon | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=07ae5785d9f5ce3acbd1e831e4c023ec%2Findex.m3u8&e=1798742356&sig=F5UO8fiHExq1abm7zxTASgArCviqP0jdk7753a-7Rj0&v=1798740556-7745
 

@@ -1,6 +1,11 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/nbl/401875344.jpg?v=3nf" group-title="🔥ONDEMAND LİVE🔥",[NBL] Cairns Taipans vs New Zealand Breakers (ONDEMAND)
-#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=mm-au-nbl-401875344
+#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/college-football/401874429.jpg?v=nf2nf" group-title="🔥ONDEMAND LİVE🔥",[NCAA - Football] Nebraska Cornhuskers vs Florida Gators (ONDEMAND)
+#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=espn-401874429
 #EXTVLCOPT:http-origin=https://ondemand.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://messi.damitv.st/live-hls/channel/nbl/2026-12-31/cns-nzl/playlist.m3u8?tk=UakwsCj-pnAYNMRoe_Gq2w&e=1798753961
+https://messi.damitv.st/live-hls/channel/cfb/2026-12-31/fla-neb/playlist.m3u8?tk=AvHlSM-5dmdwnv6L7qruJw&e=1798783747
+#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/nba/401910226.jpg?v=ghst2nf" group-title="🔥ONDEMAND LİVE🔥",[National Basketball Association] Charlotte Hornets vs San Antonio Spurs (ONDEMAND)
+#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=espn-401910226
+#EXTVLCOPT:http-origin=https://ondemand.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+https://messi.damitv.st/live-hls/channel/nba/2026-12-31/sa-cha/playlist.m3u8?tk=2w2vtSDm2E0C9MZFyWOc8A&e=1798783748
