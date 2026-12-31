@@ -1,6 +1,5 @@
 import asyncio
 import logging
-import re
 import urllib.request
 from pathlib import Path
 from urllib.parse import urljoin
@@ -9,11 +8,10 @@ from playwright.async_api import async_playwright
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger("KARNAVAL")
 
-SITE_RADIOS = "https://karnaval.com/radyolar"
+SITE_RADIOS = "https://karnaval.com"
 OUT_FILE = Path("karnaval.m3u")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 
-# Karnaval Triton Digital (StreamTheWorld) kalıcı yayın kodları
 KARNAVAL_STATIONS = [
     ("SUPER_FM", "Süper FM", "superfm"),
     ("METRO_FM", "Metro FM", "metrofm"),
@@ -54,20 +52,21 @@ KARNAVAL_STATIONS = [
 ]
 
 def resolve_permanent_stream(station_code: str) -> str | None:
-    """Kalıcı redirect linkini test eder, çalışıyorsa redirect URL'sini döner."""
-    for suffix in ("128AAC.aac", ".mp3", "AAC.aac"):
-        redirect_url = f"https://streamtheworld.com{station_code}{suffix}"
-        req = urllib.request.Request(redirect_url, method="HEAD", headers={"User-Agent": UA})
+    """GET isteğiyle ilk baytları kontrol ederek çalışan kalıcı streamtheworld linkini bulur."""
+    for suffix in ("128AAC.aac", ".aac", ".mp3"):
+        url = f"https://streamtheworld.com{station_code}{suffix}"
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
         try:
-            with urllib.request.urlopen(req, timeout=6) as resp:
-                if resp.status in (200, 302):
-                    return redirect_url
+            with urllib.request.urlopen(req, timeout=7) as resp:
+                if resp.status in (200, 206):
+                    chunk = resp.read(64)
+                    if chunk:
+                        return url
         except Exception:
             pass
     return None
 
 async def scrape_logos() -> dict:
-    """karnaval.com/radyolar sayfasından resmi kanal logolarını çeker."""
     logos = {}
     async with async_playwright() as p:
         br = await p.chromium.launch(headless=True, args=["--no-sandbox"])
@@ -75,7 +74,7 @@ async def scrape_logos() -> dict:
         pg = await ctx.new_page()
         try:
             await pg.goto(SITE_RADIOS, wait_until="domcontentloaded", timeout=25_000)
-            await pg.wait_for_timeout(2500)
+            await pg.wait_for_timeout(2000)
             items = await pg.evaluate("""() => {
                 const list = [];
                 document.querySelectorAll('a[href*="/radyolar/"]').forEach(a => {
@@ -91,8 +90,8 @@ async def scrape_logos() -> dict:
             }""")
             for it in items:
                 logos[it["slug"]] = urljoin(SITE_RADIOS, it["logo"])
-        except Exception as e:
-            log.warning(f"Logo çekme uyarısı: {e}")
+        except Exception:
+            pass
         finally:
             await br.close()
     return logos
@@ -115,7 +114,7 @@ async def build_karnaval_m3u() -> None:
             count += 1
             log.info(f"[OK] {name} -> {stream_url}")
         else:
-            log.warning(f"[ATLANDI] Akış doğrulanamadı: {name} ({code})")
+            log.warning(f"[ATLANDI] {name} ({code})")
 
     OUT_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
     log.info(f"Tamamlandı: Toplam {count} Karnaval radyosu '{OUT_FILE}' dosyasına kaydedildi.")
