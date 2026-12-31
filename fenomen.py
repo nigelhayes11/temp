@@ -123,12 +123,12 @@ async def scrape_fenomen() -> None:
 
     # Televizo ve VLC uyumlu sade M3U çıktısı
     lines = ["#EXTM3U"]
-    for r in results_sorted := verified_results:
+    for r in verified_results:
         lines.append(f'#EXTINF:-1 tvg-logo="{r["logo"]}" group-title="📻 FENOMEN RADYOLARI",📻 {r["name"]}')
         lines.append(r["source"])
 
     OUT_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    log.info(f"Tamamlandı: {len(results_sorted)} çalışan kanal '{OUT_FILE}' dosyasına kaydedildi.")
+    log.info(f"Tamamlandı: {len(verified_results)} çalışan kanal '{OUT_FILE}' dosyasına kaydedildi.")
 
 if __name__ == "__main__":
     asyncio.run(scrape_fenomen())
