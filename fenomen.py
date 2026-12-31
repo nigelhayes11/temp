@@ -9,11 +9,11 @@ from playwright.async_api import async_playwright
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger("FENOMEN")
 
-SITE = "https://www.radyofenomen.com/"
+SITE = "https://radyofenomen.com"
 OUT_FILE = Path("fenomen.m3u")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 
-# Yeni ve klasik tüm bilinen Fenomen kanalları (site taramasıyla birleşir)
+# Bilinen tüm Fenomen web radyoları (site taramasıyla birleşir)
 BASE_STATIONS = {
     "fenomen": "Radyo Fenomen",
     "fenomenturk": "Fenomen Türk",
@@ -33,10 +33,12 @@ BASE_STATIONS = {
     "fenomenchill": "Fenomen Chill",
     "fenomenrock": "Fenomen Rock",
     "fenomenhits": "Fenomen Hits",
+    "fenomenlounge": "Fenomen Lounge",
+    "fenomenjazzy": "Fenomen Jazzy",
 }
 
 def check_url(url: str, is_m3u8: bool = False) -> bool:
-    """Yayın linkinin gerçekten aktif olup olmadığını doğrular."""
+    """Yayın linkinin veya logonun gerçekten aktif olup olmadığını doğrular."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
         with urllib.request.urlopen(req, timeout=6) as resp:
@@ -50,7 +52,7 @@ def check_url(url: str, is_m3u8: bool = False) -> bool:
     return False
 
 def find_best_stream(slug: str) -> str | None:
-    """Önce takılmasız Icecast (mediatriple), yoksa sabit 128 kbps M3U8 döner."""
+    """Önce takılmasız Icecast (rdfenlive.mediatriple.net), yoksa sabit 128 kbps HLS döner."""
     icecast_url = f"https://mediatriple.net{slug}/icecast.audio"
     if check_url(icecast_url, is_m3u8=False):
         return icecast_url
@@ -59,12 +61,16 @@ def find_best_stream(slug: str) -> str | None:
     if check_url(hls_128_url, is_m3u8=True):
         return hls_128_url
 
+    hls_abr_url = f"https://radyofenomen.com{slug}/abr/playlist.m3u8"
+    if check_url(hls_abr_url, is_m3u8=True):
+        return hls_abr_url
+
     return None
 
 async def scrape_all_fenomen() -> None:
     log.info(f"Taranıyor: {SITE}")
     candidates = {
-        slug: {"name": name, "logo": f"https://cdn.radyofenomen.com/artwork/{slug}.png"}
+        slug: {"name": name, "logo": f"https://radyofenomen.com{slug}.png"}
         for slug, name in BASE_STATIONS.items()
     }
     candidates["fenomen"]["logo"] = "https://radyofenomen.com"
@@ -74,11 +80,36 @@ async def scrape_all_fenomen() -> None:
         ctx = await br.new_context(user_agent=UA, locale="tr-TR", timezone_id="Europe/Istanbul")
         pg = await ctx.new_page()
 
+        # Arka plandaki ağ isteklerinden gerçek stream URL'lerini ve API yanıtlarını yakala
+        direct_streams = {}
+
+        async def on_response(res):
+            url = res.url
+            m = re.search(r"https?://(?:rdfenlive\.mediatriple\.net/fenomen|live\.radyofenomen\.com)/([a-z0-9_-]+)/", url, re.I)
+            if m:
+                s = m.group(1).lower()
+                if "icecast.audio" in url or "playlist.m3u8" in url or "chunks.m3u8" in url:
+                    direct_streams[s] = url
+
+            try:
+                if "json" in res.headers.get("content-type", ""):
+                    txt = await res.text()
+                    for found_slug in re.findall(r'"(?:slug|code|stream_name|seo_url)"\s*:\s*"([a-z0-9_-]{4,25})"', txt, re.I):
+                        fs = found_slug.lower()
+                        if fs.startswith("fenomen") and fs not in candidates:
+                            candidates[fs] = {
+                                "name": fs.replace("fenomen", "Fenomen ").strip().title(),
+                                "logo": f"https://radyofenomen.com{fs}.png"
+                            }
+            except Exception:
+                pass
+
+        pg.on("response", on_response)
+
         try:
             await pg.goto(SITE, wait_until="domcontentloaded", timeout=30_000)
             await pg.wait_for_timeout(3000)
 
-            # Gizli menüleri açarak tüm radyo kartlarını DOM'a yüklet
             for label in ["Tüm Radyolar", "Web Radyolar", "Tümünü Gör"]:
                 try:
                     btn = pg.locator(f"text={label}").first
@@ -88,7 +119,6 @@ async def scrape_all_fenomen() -> None:
                 except Exception:
                     pass
 
-            # Sayfadaki gerçek logoları ve olası yeni kanal kodlarını topla
             raw_items = await pg.evaluate("""() => {
                 const list = [];
                 document.querySelectorAll('img').forEach(img => {
@@ -100,7 +130,6 @@ async def scrape_all_fenomen() -> None:
                 });
                 return list;
             }""")
-
             html_content = await pg.content()
         except Exception as e:
             log.warning(f"Sayfa tarama uyarısı: {e}")
@@ -110,7 +139,7 @@ async def scrape_all_fenomen() -> None:
 
     tr_map = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosucgiosu")
 
-    # 1. Sayfadan çekilen gerçek logoları eşleştir
+    # Sayfadaki gerçek logoları eşleştir
     for item in raw_items:
         clean_logo = re.sub(r"^https?://(www\.)?radyofenomen\.com/i/", "", item["src"])
         if not clean_logo.startswith("http"):
@@ -121,7 +150,7 @@ async def scrape_all_fenomen() -> None:
             if slug in key_text and "artwork" in clean_logo:
                 candidates[slug]["logo"] = clean_logo
 
-    # 2. Sayfa HTML/JS içindeki bilinmeyen yeni "fenomen..." kodlarını da havuza ekle
+    # HTML/JS kaynak kodundaki tüm yeni "fenomen..." kodlarını da ekle
     ignore_words = ("com", "cdn", "live", "app", "tv", "haber", "video", "muzik", "player", "image", "artwork", "facebook", "twitter", "instagram", "youtube", "tiktok")
     for m in re.findall(r"fenomen[a-z0-9]{0,20}", html_content.lower()):
         if m not in candidates and not any(x in m for x in ignore_words):
@@ -133,9 +162,8 @@ async def scrape_all_fenomen() -> None:
     results = []
 
     for slug, info in candidates.items():
-        stream_url = await loop.run_in_executor(None, find_best_stream, slug)
+        stream_url = direct_streams.get(slug) or await loop.run_in_executor(None, find_best_stream, slug)
         if stream_url:
-            # Logo kırık ise ana logoya düş
             logo_ok = await loop.run_in_executor(None, check_url, info["logo"], False)
             final_logo = info["logo"] if logo_ok else "https://radyofenomen.com"
 
@@ -146,7 +174,6 @@ async def scrape_all_fenomen() -> None:
                 "source": stream_url
             })
 
-    # Televizo ve VLC uyumlu M3U çıktısı
     lines = ["#EXTM3U"]
     for r in results:
         lines.append(f'#EXTINF:-1 tvg-logo="{r["logo"]}" group-title="📻 FENOMEN RADYOLARI",📻 {r["name"]}')
