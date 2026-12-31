@@ -25,14 +25,25 @@ OTOMATIK_ADAYLAR = {
     "fenomenkpop": "Fenomen K-Pop",
     "fenomenakustik": "Fenomen Akustik",
     "fenomenafro": "Fenomen Afro",
+    "fenomen2010": "Fenomen 2010'lar",
     "fenomen2010lar": "Fenomen 2010'lar",
+    "fenomenturkcerap": "Fenomen Türkçe Rap",
     "fenomenturkrap": "Fenomen Türkçe Rap",
     "fenomenoriental": "Fenomen Oriental",
+    "fenomenorient": "Fenomen Oriental",
     "fenomenchill": "Fenomen Chill",
     "fenomenrock": "Fenomen Rock",
     "fenomenhits": "Fenomen Hits",
     "fenomenlounge": "Fenomen Lounge",
     "fenomenjazzy": "Fenomen Jazzy",
+    "fenomenslow": "Fenomen Slow",
+    "fenomen90lar": "Fenomen 90'lar",
+    "fenomen90s": "Fenomen 90'lar",
+    "fenomen2000ler": "Fenomen 2000'ler",
+    "fenomen2000s": "Fenomen 2000'ler",
+    "fenomenarabesk": "Fenomen Arabesk",
+    "fenomenlatin": "Fenomen Latin",
+    "fenomenrnb": "Fenomen R&B",
 }
 
 EKSTRA_KANALLAR = [
@@ -41,7 +52,7 @@ EKSTRA_KANALLAR = [
 def check_url(url: str, is_m3u8: bool = False) -> bool:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
-        with urllib.request.urlopen(req, timeout=6) as resp:
+        with urllib.request.urlopen(req, timeout=5) as resp:
             if resp.status in (200, 206):
                 if not is_m3u8:
                     return True
@@ -62,17 +73,38 @@ def find_stream(slug: str) -> str | None:
 
     return None
 
+def find_custom_logo(slug: str, default_logo: str) -> str:
+    """Kanalın kendi özel logosunu (.png / .jpg ve tireli varyasyonlarla) CDN'de arar."""
+    if slug == "fenomen":
+        return default_logo
+
+    dashed = slug.replace("fenomen", "fenomen-")
+    variants = [
+        f"{CDN_BASE}/{slug}.png",
+        f"{CDN_BASE}/{slug}.jpg",
+        f"{CDN_BASE}/{dashed}.png",
+        f"{CDN_BASE}/{dashed}.jpg",
+        f"{CDN_BASE}/{slug}_logo.png",
+    ]
+    for v in variants:
+        if check_url(v, is_m3u8=False):
+            return v
+    return default_logo
+
 def build_m3u() -> None:
     results = []
+    seen_names = set()
     default_logo = f"{CDN_BASE}/logo20.png"
 
-    log.info("Fenomen sunucuları taranıyor...")
+    log.info("Fenomen sunucuları ve kanal logoları taranıyor...")
     for slug, name in OTOMATIK_ADAYLAR.items():
+        if name in seen_names:
+            continue
         stream_url = find_stream(slug)
         if stream_url:
-            logo_candidate = default_logo if slug == "fenomen" else f"{CDN_BASE}/{slug}.png"
-            logo_url = logo_candidate if check_url(logo_candidate, is_m3u8=False) else default_logo
-            log.info(f"[OK] {name} -> {stream_url}")
+            seen_names.add(name)
+            logo_url = find_custom_logo(slug, default_logo)
+            log.info(f"[OK] {name} | Logo: {logo_url.split('/')[-1]} -> {stream_url}")
             results.append((name, logo_url, stream_url))
 
     for name, logo_url, stream_url in EKSTRA_KANALLAR:
