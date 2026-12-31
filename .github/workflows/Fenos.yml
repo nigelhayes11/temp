@@ -30,13 +30,13 @@ jobs:
       
         
       
-      - name: Run fenomen.py
+      - name: Run radyo.py
         continue-on-error: true
-        run: python fenomen.py
+        run: python radyo.py
         
-      - name: Run karnaval.py
+      - name: Run ulusal.py
         continue-on-error: true
-        run: python karnaval.py
+        run: python ulusal.py
 
         
 
