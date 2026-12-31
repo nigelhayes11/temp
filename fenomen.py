@@ -2,96 +2,133 @@ import asyncio
 import logging
 import re
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin
+import aiohttp
 from playwright.async_api import async_playwright
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger("FENOMEN")
 
-DOMAIN = "radyofenomen" + ".com"
-SITE = "https://www." + DOMAIN + "/"
-LIVE_HOST = "https://live." + DOMAIN
+SITE = "https://www.radyofenomen.com/"
+LIVE_HOST = "https://live.radyofenomen.com"
 OUT_FILE = Path("fenomen.m3u")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 
-M3U8_RX = re.compile(r"""https?://live\.radyofenomen\.com/[a-z0-9_-]+/abr/playlist\.m3u8""", re.I)
+async def verify_stream(session: aiohttp.ClientSession, slug: str) -> str | None:
+    """Linke istek atıp gerçekten #EXT-X-STREAM-INF dönüp dönmediğini doğrular."""
+    url = f"{LIVE_HOST}/{slug}/abr/playlist.m3u8"
+    try:
+        async with session.get(url, timeout=8) as resp:
+            if resp.status == 200:
+                text = await resp.text()
+                if "#EXTM3U" in text and "chunks.m3u8" in text:
+                    return url
+    except Exception:
+        pass
+    return None
 
 async def scrape_fenomen() -> None:
     log.info(f"Taranıyor: {SITE}")
-    results, seen = [], set()
-    skip_words = ("slider", "haber", "hediye", "video", "roportaj", "app", "play", "tvbox", "facebook", "twitter", "instagram")
+    candidates = {}
 
     async with async_playwright() as p:
-        br = await p.chromium.launch(headless=True, args=["--disable-blink-features=AutomationControlled", "--no-sandbox"])
+        br = await p.chromium.launch(headless=True, args=["--no-sandbox"])
         ctx = await br.new_context(user_agent=UA, locale="tr-TR", timezone_id="Europe/Istanbul")
-        await ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
         pg = await ctx.new_page()
 
-        await pg.goto(SITE, wait_until="domcontentloaded", timeout=30_000)
-        await pg.wait_for_timeout(3000)
+        # Arka planda yüklenen API/JSON verilerinden gerçek slug ve logoları yakala
+        async def handle_response(res):
+            try:
+                if "json" in res.headers.get("content-type", ""):
+                    data = await res.json()
+                    raw_str = str(data)
+                    if "fenomen" in raw_str.lower():
+                        def walk(obj):
+                            if isinstance(obj, dict):
+                                slug = obj.get("slug") or obj.get("code") or obj.get("stream")
+                                name = obj.get("title") or obj.get("name")
+                                logo = obj.get("logo") or obj.get("image") or obj.get("cover")
+                                if slug and name and isinstance(slug, str) and len(slug) < 30:
+                                    s_clean = re.sub(r"[^a-z0-9]", "", slug.lower())
+                                    if s_clean:
+                                        candidates[s_clean] = {
+                                            "name": str(name).strip(),
+                                            "logo": urljoin(SITE, str(logo)) if logo else ""
+                                        }
+                                for v in obj.values():
+                                    walk(v)
+                            elif isinstance(obj, list):
+                                for i in obj:
+                                    walk(i)
+                        walk(data)
+            except Exception:
+                pass
 
-        # alt şartı olmadan /image/0x0/u/ altındaki radyo görsellerini ve linklerini al
-        cards = await pg.evaluate("""() => {
+        pg.on("response", handle_response)
+        await pg.goto(SITE, wait_until="networkidle", timeout=35_000)
+        await pg.wait_for_timeout(2000)
+
+        # DOM üzerindeki tüm radyo kartlarını, logoları ve olası slug'ları topla
+        dom_cards = await pg.evaluate("""() => {
             const list = [];
-            document.querySelectorAll('img').forEach(img => {
+            document.querySelectorAll('a, div[data-slug], li[data-slug], [data-radio]').forEach(el => {
+                const img = el.querySelector('img');
+                if (!img) return;
                 const src = img.getAttribute('data-src') || img.src || '';
-                if (!src.includes('/image/0x0/u/')) return;
-                const parent = img.closest('a, div, li');
-                const href = parent ? (parent.getAttribute('href') || parent.getAttribute('data-href') || '') : '';
-                const alt = (img.alt || img.getAttribute('title') || (parent ? parent.innerText : '') || '').trim();
-                list.push({name: alt, logo: src, href: href});
+                if (!src || src.includes('/Contents/') || src.includes('icon')) return;
+
+                const href = el.getAttribute('href') || '';
+                const dataSlug = el.getAttribute('data-slug') || el.getAttribute('data-radio') || '';
+                const name = (img.alt || el.getAttribute('title') || el.innerText || '').split('\\n')[0].trim();
+                list.push({ name, logo: src, href, dataSlug });
             });
             return list;
         }""")
 
-        log.info(f"Bulunan ham kanal kartı: {len(cards)}")
-
-        for idx, card in enumerate(cards, 1):
-            low_check = (card["name"] + " " + card["logo"] + " " + card["href"]).lower()
-            if any(w in low_check for w in skip_words):
-                continue
-
-            # İsim boşsa resim dosya adından veya href'ten çıkar
-            raw_source = card["name"] or urlsplit(card["href"]).path.split("/")[-1] or urlsplit(card["logo"]).path.split("/")[-1]
-            clean_name = re.sub(r"\.(png|jpg|jpeg|webp)$", "", raw_source, flags=re.I)
-            clean_name = clean_name.replace("-", " ").replace("_", " ").strip().title()
-            if not clean_name or len(clean_name) < 3 or clean_name.lower() in seen:
-                continue
-            seen.add(clean_name.lower())
-
-            found_m3u8 = None
-            if card["href"] and not card["href"].startswith(("#", "javascript:")):
-                full_url = urljoin(SITE, card["href"])
-                try:
-                    await pg.goto(full_url, wait_until="domcontentloaded", timeout=15_000)
-                    await pg.wait_for_timeout(1200)
-                    m = M3U8_RX.search(await pg.content())
-                    if m:
-                        found_m3u8 = m.group(0).strip()
-                except Exception:
-                    pass
-
-            if not found_m3u8:
-                tr_map = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosucgiosu")
-                slug = clean_name.translate(tr_map).lower()
-                slug = re.sub(r"[^a-z0-9]", "", slug)
-                if slug == "radyofenomen":
-                    slug = "fenomen"
-                found_m3u8 = f"{LIVE_HOST}/{slug}/abr/playlist.m3u8"
-
-            log.info(f"[{idx}] Eklendi: {clean_name} -> {found_m3u8}")
-            results.append({"name": clean_name, "logo": card["logo"], "source": found_m3u8})
-
         await br.close()
 
+    tr_map = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosucgiosu")
+    for card in dom_cards:
+        raw_slug = card["dataSlug"] or card["href"].strip("/").split("/")[-1] or card["name"]
+        if not raw_slug:
+            continue
+        slug = re.sub(r"[^a-z0-9]", "", raw_slug.translate(tr_map).lower())
+        if slug == "radyofenomen":
+            slug = "fenomen"
+        if not slug or len(slug) < 4:
+            continue
+
+        clean_name = re.sub(r"\s+", " ", card["name"]).strip() or slug.title()
+        logo_url = urljoin(SITE, card["logo"]) if card["logo"] else ""
+
+        if slug not in candidates or (not candidates[slug]["logo"] and logo_url):
+            candidates[slug] = {"name": clean_name, "logo": logo_url}
+
+    log.info(f"Toplam {len(candidates)} aday kanal bulundu. Canlı yayınlar doğrulanıyor...")
+
+    verified_results = []
+    async with aiohttp.ClientSession(headers={"User-Agent": UA}) as http_session:
+        for slug, info in candidates.items():
+            stream_url = await verify_stream(http_session, slug)
+            if stream_url:
+                display_name = info["name"]
+                if not display_name.lower().startswith("fenomen") and "radyo" not in display_name.lower():
+                    display_name = f"Fenomen {display_name}"
+                log.info(f"[OK] {display_name} -> {stream_url}")
+                verified_results.append({
+                    "name": display_name,
+                    "logo": info["logo"],
+                    "source": stream_url
+                })
+
+    # Televizo ve VLC uyumlu sade M3U çıktısı
     lines = ["#EXTM3U"]
-    for r in results:
-        lines.append(f'#EXTINF:-1 tvg-logo="{r["logo"]}" group-title="📻 FENOMEN GRUBU",📻 {r["name"]}')
-        lines.append(f"#EXTVLCOPT:http-user-agent={UA}")
+    for r in verified_results:
+        lines.append(f'#EXTINF:-1 tvg-logo="{r["logo"]}" group-title="📻 FENOMEN RADYOLARI",📻 {r["name"]}')
         lines.append(r["source"])
 
     OUT_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    log.info(f"Toplam {len(results)} Fenomen kanalı '{OUT_FILE}' dosyasına kaydedildi.")
+    log.info(f"Tamamlandı: {len(verified_results)} çalışan kanal '{OUT_FILE}' dosyasına kaydedildi.")
 
 if __name__ == "__main__":
     asyncio.run(scrape_fenomen())
