@@ -1,11 +1,16 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/college-football/401874429.jpg?v=nf2nf" group-title="🔥ONDEMAND LİVE🔥",[NCAA - Football] Nebraska Cornhuskers vs Florida Gators (ONDEMAND)
-#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=espn-401874429
+#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/nba/401910230.jpg?v=ghst2nf" group-title="🔥ONDEMAND LİVE🔥",[National Basketball Association] Minnesota Timberwolves vs Denver Nuggets (ONDEMAND)
+#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=espn-401910230
 #EXTVLCOPT:http-origin=https://ondemand.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://messi.damitv.st/live-hls/channel/cfb/2026-12-31/fla-neb/playlist.m3u8?tk=AvHlSM-5dmdwnv6L7qruJw&e=1798783747
-#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/nba/401910226.jpg?v=ghst2nf" group-title="🔥ONDEMAND LİVE🔥",[National Basketball Association] Charlotte Hornets vs San Antonio Spurs (ONDEMAND)
-#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=espn-401910226
+https://messi.damitv.st/live-hls/channel/nba/2026-12-31/den-min/playlist.m3u8?tk=jewMe_Bs4qykloW6Jo5w1w&e=1798804463
+#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/nba/401910231.jpg?v=ghst2nf" group-title="🔥ONDEMAND LİVE🔥",[National Basketball Association] Sacramento Kings vs Brooklyn Nets (ONDEMAND)
+#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=espn-401910231
 #EXTVLCOPT:http-origin=https://ondemand.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://messi.damitv.st/live-hls/channel/nba/2026-12-31/sa-cha/playlist.m3u8?tk=2w2vtSDm2E0C9MZFyWOc8A&e=1798783748
+https://messi.damitv.st/live-hls/channel/nba/2026-12-31/bkn-sac/playlist.m3u8?tk=jewMe_Bs4qykloW6Jo5w1w&e=1798804463
+#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/nhl/401891812.jpg?v=spl2nf" group-title="🔥ONDEMAND LİVE🔥",[National Hockey League] Utah Mammoth vs Colorado Avalanche (ONDEMAND)
+#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=espn-401891812
+#EXTVLCOPT:http-origin=https://ondemand.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+https://messi.damitv.st/live-hls/channel/nhl/2026-12-31/col-uta/playlist.m3u8?tk=jewMe_Bs4qykloW6Jo5w1w&e=1798804463
