@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install httpx && python radyo2.py
+      - run: pip install httpx && python radyo.py
       - run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
