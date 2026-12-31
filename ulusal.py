@@ -12,39 +12,49 @@ OUT_FILE = Path("takviye_radyolar.m3u")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 
 HEDEF_SAYFALAR = [
-    f"{BASE_SITE}/radyolar/medya/pal-medya",
-    f"{BASE_SITE}/radyolar/medya/pal-medya-radyolari",
     f"{BASE_SITE}/radyolar/populer",
     f"{BASE_SITE}/radyolar/populer/page/2",
-    f"{BASE_SITE}/radyolar/populer/page/3",
 ]
 
 ARANACAK_KELIMELER = [
+    "baba radyo",
+    "kral fm",
+    "kral pop",
+    "alem fm",
+    "best fm",
+    "radyo d",
+    "radyo viva",
+    "radyo seymen",
+    "pal fm",
+    "pal station",
+    "pal nostalji",
     "kiss",
     "sari tramvay",
     "kafa radyo",
     "radyo eksen",
     "radyo voyage",
-    "baba radyo",
     "show radyo",
 ]
 
 HARIC_TUTULACAKLAR = (
+    # Zaten elinizde olan 4 ana grup
     "fenomen", "super fm", "süper fm", "metro fm", "joy", "virgin", "pop 90",
     "retro türk", "mydonose", "borusan", "efkar", "power", "number one", "number1", "nr1",
     "flashback", "dans türk", "pop hits", "pop tr", "popbesk", "baby joy",
+    # Dini / Tasavvuf
     "diyanet", "kuran", "kur'an", "ilahi", "lalegül", "moral", "akra", "semerkand",
     "risalet", "erkam", "dost fm", "isra", "mekke", "medine", "tasavvuf", "vaaz",
     "huzur pınarı", "burç fm", "samanyolu", "furkan", "ribat", "çağrı", "enderun",
     "mesaj", "hikmet", "vuslat", "rahmet", "bereket", "nida", "fetih", "ehlibeyt", "islam",
+    # Haber & Spor
     "haber", "ntv", "cnn", "spor", "lig", "tgrt", "habertürk", "a haber", "trt 1", "radyo 1",
     "ekonomi", "bloomberg", "bbc", "voa", "dw", "sputnik", "rs fm", "cri türk", "polis", "meteoroloji",
+    # Kampüs & Üniversite
     "kampüs", "kampus", "üniversite", "universite", "üni", "akademi", "okul", "gençlik"
 )
 
-# Türkiye'deki tüm radyo sunucu kalıplarını yakalayan geniş regex
 STREAM_RX = re.compile(
-    r"""https?://[^\s"'<>\\]+(?:\.m3u8|\.mp3|\.aac|\.ogg|;stream\.mp3|/stream|/live|/icecast|radyotvonline|radyogrup|yayin\.com\.tr|netradyom|kesintisizyayin|anadoluhost|radyotelekom)[^\s"'<>\\]*""",
+    r"""https?://[^\s"'<>\\]+(?:\.m3u8|\.mp3|\.aac|\.ogg|;stream\.mp3|/stream|/live|/icecast|radyotvonline|radyogrup|yayin\.com\.tr|netradyom|kesintisizyayin|anadoluhost|radyotelekom|dygdigital|babaradyo)[^\s"'<>\\]*""",
     re.I
 )
 
@@ -109,7 +119,7 @@ async def scrape_all_takviye() -> None:
             except Exception:
                 pass
 
-        log.info(f"Toplam {len(links)} takviye radyo sayfası bulundu. Yayınlar çekiliyor...")
+        log.info(f"Toplam {len(links)} radyo sayfası bulundu. Yayınlar çekiliyor...")
 
         for idx, item in enumerate(links, 1):
             found_stream = None
@@ -120,7 +130,7 @@ async def scrape_all_takviye() -> None:
                 low = u.lower()
                 if found_stream or any(x in low for x in (".js", ".css", ".png", ".jpg", ".svg", ".woff", "google", "facebook", "analytics", "canliradyodinle")):
                     return
-                if any(k in low for k in (".m3u8", ".mp3", ".aac", "/stream", "/live", "icecast", "shoutcast", "radyotvonline", "radyogrup", "mediatriple", "trt.com.tr", "dygdigital", "yayin.com.tr", "netradyom")):
+                if any(k in low for k in (".m3u8", ".mp3", ".aac", "/stream", "/live", "icecast", "shoutcast", "radyotvonline", "radyogrup", "mediatriple", "trt.com.tr", "dygdigital", "yayin.com.tr", "netradyom", "babaradyo")):
                     found_stream = u
 
             pg.on("request", on_req)
@@ -128,7 +138,6 @@ async def scrape_all_takviye() -> None:
                 await pg.goto(item["url"], wait_until="domcontentloaded", timeout=15_000)
                 await pg.wait_for_timeout(2000)
 
-                # Hem ana sayfada hem de tüm iframe'lerin içinde oynatıcıyı ara ve tıkla
                 for frame in pg.frames:
                     if found_stream:
                         break
@@ -136,11 +145,10 @@ async def scrape_all_takviye() -> None:
                         btn = frame.locator(".jp-play, .play-button, .btn-play, #play, [class*='play'], button").first
                         if await btn.count() > 0 and await btn.is_visible():
                             await btn.click(timeout=1500)
-                            await pg.wait_for_timeout(1500)
+                            await pg.wait_for_timeout(1800)
                     except Exception:
                         pass
 
-                # Ağdan yakalanamadıysa tüm frame'lerin HTML kaynağını ve <audio> etiketlerini tara
                 if not found_stream:
                     for frame in pg.frames:
                         try:
@@ -168,17 +176,18 @@ async def scrape_all_takviye() -> None:
                 log.info(f"[{idx}/{len(links)}] [OK] {item['name']} -> {found_stream}")
                 results.append({"name": item["name"], "logo": item["logo"], "source": found_stream})
             else:
-                log.warning(f"[{idx}/{len(links)}] [ATLANDI] Yayın yakalanamadı: {item['name']}")
+                log.warning(f"[{idx}/{len(links)}] [ATLANDI] {item['name']}")
 
         await br.close()
 
     lines = ["#EXTM3U"]
     for r in results:
         lines.append(f'#EXTINF:-1 tvg-logo="{r["logo"]}" group-title="📻 MÜZİK RADYOLARI",📻 {r["name"]}')
+        lines.append(f"#EXTVLCOPT:http-user-agent={UA}")
         lines.append(r["source"])
 
     OUT_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    log.info(f"Tamamlandı: Toplam {len(results)} takviye radyo '{OUT_FILE}' dosyasına kaydedildi.")
+    log.info(f"Tamamlandı: Toplam {len(results)} radyo '{OUT_FILE}' dosyasına kaydedildi.")
 
 if __name__ == "__main__":
     asyncio.run(scrape_all_takviye())
