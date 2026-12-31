@@ -26,18 +26,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install httpx playwright
           playwright install --with-deps chromium
-
-      
-        
-      
-      - name: Run radyo.py
-        continue-on-error: true
-        run: python radyo.py
-        
       - name: Run ulusal.py
         continue-on-error: true
         run: python ulusal.py
 
+        
+      
+   
+        
+      
         
 
       
