@@ -1,11 +1,26 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/eng.2/401880563.jpg?v=3nf" group-title="🔥ONDEMAND LİVE🔥",[Championship] West Bromwich Albion vs Stoke City (ONDEMAND)
-#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=mm-own-316859be2c
+#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/eng.1/401879182.jpg?v=grn2nf" group-title="🔥ONDEMAND LİVE🔥",[Premier League] Leeds United vs Everton (ONDEMAND)
+#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=mm-own-85b21081eb
 #EXTVLCOPT:http-origin=https://ondemand.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://messi.damitv.st/live-hls/channel/efl-championship/2027-01-01/wba-stk/playlist.m3u8?tk=4rnyw2zl84M0AdnnQ81osw&e=1798865777
-#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/college-football/401874320.jpg?v=nf2nf" group-title="🔥ONDEMAND LİVE🔥",[NCAA - Football] Notre Dame Fighting Irish vs Iowa Hawkeyes (ONDEMAND)
-#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=espn-401874320
+https://messi.damitv.st/live-hls/channel/pl/2027-01-01/lee-eve/playlist.m3u8?tk=2OuhNkbT3J1a-VUlBjUnOA&e=1798885422
+#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/college-football/401874342.jpg?v=nf2nf" group-title="🔥ONDEMAND LİVE🔥",[NCAA - Football] Georgia Bulldogs vs BYU Cougars (ONDEMAND)
+#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=espn-401874342
 #EXTVLCOPT:http-origin=https://ondemand.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-https://messi.damitv.st/live-hls/channel/cfb/2027-01-01/iowa-nd/playlist.m3u8?tk=4rnyw2zl84M0AdnnQ81osw&e=1798865777
+https://messi.damitv.st/live-hls/channel/cfb/2027-01-01/byu-uga/playlist.m3u8?tk=2OuhNkbT3J1a-VUlBjUnOA&e=1798885422
+#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/nhl/401893044.jpg?v=spl2nf" group-title="🔥ONDEMAND LİVE🔥",[National Hockey League] Anaheim Ducks vs New Jersey Devils (ONDEMAND)
+#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=espn-401893044
+#EXTVLCOPT:http-origin=https://ondemand.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+https://messi.damitv.st/live-hls/channel/nhl/2027-01-01/nj-ana/playlist.m3u8?tk=LlIOPsSRAvm5ZApHEeL1WQ&e=1798885423
+#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/nhl/401893045.jpg?v=spl2nf" group-title="🔥ONDEMAND LİVE🔥",[National Hockey League] San Jose Sharks vs Philadelphia Flyers (ONDEMAND)
+#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=espn-401893045
+#EXTVLCOPT:http-origin=https://ondemand.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+https://messi.damitv.st/live-hls/channel/nhl/2027-01-01/phi-sj/playlist.m3u8?tk=2OuhNkbT3J1a-VUlBjUnOA&e=1798885422
+#EXTINF:-1 tvg-id="Live.Event.us" tvg-logo="https://ondemand.st/img/cards/nba/401910235.jpg?v=ghst2nf" group-title="🔥ONDEMAND LİVE🔥",[National Basketball Association] Washington Wizards vs San Antonio Spurs (ONDEMAND)
+#EXTVLCOPT:http-referrer=https://ondemand.st/embed/?id=espn-401910235
+#EXTVLCOPT:http-origin=https://ondemand.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+https://messi.damitv.st/live-hls/channel/nba/2027-01-01/sa-wsh/playlist.m3u8?tk=2OuhNkbT3J1a-VUlBjUnOA&e=1798885422
