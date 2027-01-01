@@ -1,13 +1,127 @@
 #EXTM3U
-#EXTINF:-1 tvg-chno="1" tvg-id="Live.Event.us" tvg-name="[Australia A-League] Western Sydney Wanderers vs Macarthur | EN (PLAY)" tvg-logo="" group-title="Live Events",[Australia A-League] Western Sydney Wanderers vs Macarthur | EN (PLAY)
+#EXTINF:-1 tvg-chno="1" tvg-id="Live.Event.us" tvg-name="[NHL] Florida Panthers vs Nashville Predators | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Florida Panthers vs Nashville Predators | CA (PLAY)
 #EXTVLCOPT:http-referrer=https://nexa.st/
 #EXTVLCOPT:http-origin=https://nexa.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=9ae3de4b40a6ecfdd03fc90be82c4535%2Findex.m3u8&e=1798790935&sig=38F1sbBI5YOHPgC00pdHNFET5gMiOZLEu14qmHqsOdk&v=1798789135-5806
+https://hls.lshls.st/secure_hls.php?path=9ae3de4b40a6ecfdd03fc90be82c4535%2Findex.m3u8&e=1798824381&sig=HU_D1W3AMutXf2wGoPc_wYmQx7saW3QBm7hqtSEt8-Q&v=1798822581-3188
 
-#EXTINF:-1 tvg-chno="2" tvg-id="Live.Event.us" tvg-name="[England Championship] Millwall vs Wolverhampton Wanderers | EN (PLAY)" tvg-logo="" group-title="Live Events",[England Championship] Millwall vs Wolverhampton Wanderers | EN (PLAY)
+#EXTINF:-1 tvg-chno="2" tvg-id="Live.Event.us" tvg-name="[NHL] New Jersey Devils vs Anaheim Ducks | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] New Jersey Devils vs Anaheim Ducks | CA (PLAY)
 #EXTVLCOPT:http-referrer=https://nexa.st/
 #EXTVLCOPT:http-origin=https://nexa.st
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-https://hls.lshls.st/secure_hls.php?path=a2eb767a63c0646e710447c54083b3e4%2Findex.m3u8&e=1798790935&sig=yftIi0OYL7S0Hj_XC3s19C0PSiQ6sYRKW64LxGif92c&v=1798789135-3356
+https://hls.lshls.st/secure_hls.php?path=efcf0daf38c7d00d886c3002cea356e1%2Findex.m3u8&e=1798824381&sig=JYBpNjywGRpv-H-uLJfcIh4BOq76DVxO2y_BKLnPuuQ&v=1798822581-8371
+
+#EXTINF:-1 tvg-chno="3" tvg-id="Live.Event.us" tvg-name="[NHL] Philadelphia Flyers vs San Jose Sharks | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Philadelphia Flyers vs San Jose Sharks | CA (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=58c61f4546642149cd5f3f5b0c508dff%2Findex.m3u8&e=1798824381&sig=qklZPFUNFbk-sr0N_rU5XKept2y0MAPw89QEpEWDVnY&v=1798822581-8473
+
+#EXTINF:-1 tvg-chno="4" tvg-id="Live.Event.us" tvg-name="[NHL] Boston Bruins vs Chicago Blackhawks | CA (PLAY)" tvg-logo="" group-title="Live Events",[NHL] Boston Bruins vs Chicago Blackhawks | CA (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=f0e34dbfd8cd7a28da4a9cf3ad4b0fd3%2Findex.m3u8&e=1798824381&sig=O59WucvqodZ6IU1ulMEUwPc88ob4dSFRNONhtJW3TpY&v=1798822581-5100
+
+#EXTINF:-1 tvg-chno="5" tvg-id="Live.Event.us" tvg-name="[England Championship] Burnley vs Sheffield United | EN (PLAY)" tvg-logo="" group-title="Live Events",[England Championship] Burnley vs Sheffield United | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=a2eb767a63c0646e710447c54083b3e4%2Findex.m3u8&e=1798824383&sig=Olls_q9XTF1vQWKUBVPqF_vLcCPu7QSbKWSr6f7GI_Y&v=1798822583-1548
+
+#EXTINF:-1 tvg-chno="6" tvg-id="Live.Event.us" tvg-name="[England Championship] Bristol City vs West Ham United | EN (PLAY)" tvg-logo="" group-title="Live Events",[England Championship] Bristol City vs West Ham United | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=634a1c2817f51944e01c462d32db815f%2Findex.m3u8&e=1798824383&sig=RPVlWeE2kL_Ft6asQpg_8dC5rwF0fqn8feAbrT5iEDY&v=1798822583-2023
+
+#EXTINF:-1 tvg-chno="7" tvg-id="Live.Event.us" tvg-name="[England Premier League] Leeds United vs Everton | EN (PLAY)" tvg-logo="" group-title="Live Events",[England Premier League] Leeds United vs Everton | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=550c2debe1b5d60f7c00801422ff9c2e%2Findex.m3u8&e=1798824383&sig=GWgSwxSStXkhWhokPW1JGqxue75v1YsKgtERWVeVLW0&v=1798822583-1130
+
+#EXTINF:-1 tvg-chno="8" tvg-id="Live.Event.us" tvg-name="[Saudi Arabia Pro League] Al Nassr vs Al Hilal | DE (PLAY)" tvg-logo="" group-title="Live Events",[Saudi Arabia Pro League] Al Nassr vs Al Hilal | DE (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=63adbc7962c412ee814438d257acede7%2Findex.m3u8&e=1798824383&sig=bo1Nq24V8zM_R48s4TsR9i3icETdbbJiAu0AMVHL-Qg&v=1798822583-6699
+
+#EXTINF:-1 tvg-chno="9" tvg-id="Live.Event.us" tvg-name="[Saudi Arabia Pro League] Al Nassr vs Al Hilal | EN (PLAY)" tvg-logo="" group-title="Live Events",[Saudi Arabia Pro League] Al Nassr vs Al Hilal | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=c0848baa0fff7dcc32acb6e770f6cfc4%2Findex.m3u8&e=1798824384&sig=Dobw3PGC_QJr06QSrUxiDtR6s1PjczPD4EvLZURHsSM&v=1798822584-3984
+
+#EXTINF:-1 tvg-chno="10" tvg-id="Live.Event.us" tvg-name="[England Championship] Birmingham City vs Portsmouth | EN (PLAY)" tvg-logo="" group-title="Live Events",[England Championship] Birmingham City vs Portsmouth | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=75711b4c58321ffe37e598d58e779e2b%2Findex.m3u8&e=1798824384&sig=q5bL7hYZ_DpnCNgIC4Ij71XfffMJOEphpmWlBRWfNzI&v=1798822584-2518
+
+#EXTINF:-1 tvg-chno="11" tvg-id="Live.Event.us" tvg-name="[England Championship] Derby County vs Blackburn Rovers | EN (PLAY)" tvg-logo="" group-title="Live Events",[England Championship] Derby County vs Blackburn Rovers | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=5825d9248e99dddf41b59f26c2e66424%2Findex.m3u8&e=1798824385&sig=JfSj6ysqhiAdhjStMjU5um86whB8kDDvlivEXNVEWXY&v=1798822585-6286
+
+#EXTINF:-1 tvg-chno="12" tvg-id="Live.Event.us" tvg-name="[England Championship] Middlesbrough vs Preston North End | EN (PLAY)" tvg-logo="" group-title="Live Events",[England Championship] Middlesbrough vs Preston North End | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=f6a214cf886d35a5591087d6a8ca8d58%2Findex.m3u8&e=1798824385&sig=E7lzvahbHj3pBOKW1z4KC_Ls6muGUkGPigkGdQb6lV0&v=1798822585-5589
+
+#EXTINF:-1 tvg-chno="13" tvg-id="Live.Event.us" tvg-name="[England Championship] Norwich City vs Lincoln City | EN (PLAY)" tvg-logo="" group-title="Live Events",[England Championship] Norwich City vs Lincoln City | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=7b145bbd4bf206f377e4cb4a72e4ab03%2Findex.m3u8&e=1798824385&sig=Ma_lAC6zqeDnd3xRxR1I8kZAKcMvMTftXRt9V3xh7ms&v=1798822585-4941
+
+#EXTINF:-1 tvg-chno="14" tvg-id="Live.Event.us" tvg-name="[England Championship] Southampton vs Cardiff City | EN (PLAY)" tvg-logo="" group-title="Live Events",[England Championship] Southampton vs Cardiff City | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=ab65a2596ab462ff14bdfd6ee1055085%2Findex.m3u8&e=1798824386&sig=7RAgE1HtYl3Dur_BEUtTAW7dQX49fIOhifCu8VCuhyE&v=1798822586-7519
+
+#EXTINF:-1 tvg-chno="15" tvg-id="Live.Event.us" tvg-name="[England Championship] Swansea City vs Charlton Athletic | EN (PLAY)" tvg-logo="" group-title="Live Events",[England Championship] Swansea City vs Charlton Athletic | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=3ce16cae309ca17fb913e24603663305%2Findex.m3u8&e=1798824386&sig=XIQYfV4MZRVotwwZA_dvoVUJx5iC_LOvW4l4NZMZ_iI&v=1798822586-3472
+
+#EXTINF:-1 tvg-chno="16" tvg-id="Live.Event.us" tvg-name="[England Championship] Watford vs Queens Park Rangers | EN (PLAY)" tvg-logo="" group-title="Live Events",[England Championship] Watford vs Queens Park Rangers | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=eed330e6c07b8be08b20dbccdba8d599%2Findex.m3u8&e=1798824386&sig=K4VyguGQN8Aq9MLG-HNXT9_VuYVL-QBes8SDFCa41MU&v=1798822586-6157
+
+#EXTINF:-1 tvg-chno="17" tvg-id="Live.Event.us" tvg-name="[England Championship] West Bromwich Albion vs Stoke City | EN (PLAY)" tvg-logo="" group-title="Live Events",[England Championship] West Bromwich Albion vs Stoke City | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=d2cf4a545b7a79d529e7139a668540f7%2Findex.m3u8&e=1798824387&sig=Vrh95quLSzoYpK-fIKowglrcRQG5mGAfPk7anZsGPyI&v=1798822587-8899
+
+#EXTINF:-1 tvg-chno="18" tvg-id="Live.Event.us" tvg-name="[England Championship] Wrexham vs Bolton Wanderers | EN (PLAY)" tvg-logo="" group-title="Live Events",[England Championship] Wrexham vs Bolton Wanderers | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=5f58ccc896c81d5fefdf94d70070c622%2Findex.m3u8&e=1798824387&sig=hegjLdNTc55LMTJpJkKkKc_lYlfXc6fDEyV-6w0JcZw&v=1798822587-4646
+
+#EXTINF:-1 tvg-chno="19" tvg-id="Live.Event.us" tvg-name="[NCAA] Notre Dame vs Iowa | EN (PLAY)" tvg-logo="" group-title="Live Events",[NCAA] Notre Dame vs Iowa | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=ae48836381ea1dc4e923da3a418649bb%2Findex.m3u8&e=1798824387&sig=AvPUHSFtmxW6HwjH0_h_kVTWF7vrEZn2hQauhNrJQyA&v=1798822587-2064
+
+#EXTINF:-1 tvg-chno="20" tvg-id="Live.Event.us" tvg-name="[NCAA] University of Georgia vs BYU | EN (PLAY)" tvg-logo="" group-title="Live Events",[NCAA] University of Georgia vs BYU | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=ae48836381ea1dc4e923da3a418649bb%2Findex.m3u8&e=1798824388&sig=vVEQDauwbmFgc-Ng-ZCpSJpiHHpfo8XLU5BTmyn3ytI&v=1798822588-6852
+
+#EXTINF:-1 tvg-chno="21" tvg-id="Live.Event.us" tvg-name="[NBA] San Antonio Spurs vs Washington Wizards | EN (PLAY)" tvg-logo="" group-title="Live Events",[NBA] San Antonio Spurs vs Washington Wizards | EN (PLAY)
+#EXTVLCOPT:http-referrer=https://nexa.st/
+#EXTVLCOPT:http-origin=https://nexa.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://hls.lshls.st/secure_hls.php?path=75711b4c58321ffe37e598d58e779e2b%2Findex.m3u8&e=1798824388&sig=qCLnuVqQ4YMePWyDfNtSlM8GyLnIVshwP75eqAxAFRw&v=1798822588-4135
 
